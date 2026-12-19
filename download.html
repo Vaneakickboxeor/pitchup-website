@@ -569,5 +569,25 @@ footer .bottom{margin-top:40px;padding-top:22px;border-top:1px solid var(--line)
   new IntersectionObserver(function(es){e=es[0].isIntersecting;upd()},{threshold:0}).observe(end);
 })();
 </script>
+  
+<script>
+document.querySelectorAll('.store[data-p="ios"]').forEach(function(button) {
+  button.addEventListener('click', function() {
+    gtag('event', 'ios_click', {
+      link_url: button.href,
+      transport_type: 'beacon'
+    });
+  });
+});
+
+document.querySelectorAll('.store[data-p="android"]').forEach(function(button) {
+  button.addEventListener('click', function() {
+    gtag('event', 'android_click', {
+      link_url: button.href,
+      transport_type: 'beacon'
+    });
+  });
+});
+</script>
 </body>
 </html>
