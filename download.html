@@ -4,24 +4,75 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PitchUP – Casual football in Dublin</title>
+<meta name="description" content="Find casual football games in Dublin, join a match and pay in the app.">
+<meta property="og:title" content="PitchUP – Casual football in Dublin">
+<meta property="og:description" content="Find casual football games in Dublin, join a match and pay in the app.">
+<meta property="og:image" content="https://pitchup.life/logo.png">
+<link rel="icon" href="logo.png">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#111B32;color:#fff;font-family:system-ui,sans-serif;text-align:center}
-  .card{max-width:420px;padding:32px}
-  img.logo{width:96px;height:96px;border-radius:22px}
-  h1{margin:16px 0 8px}
-  p{opacity:.8;margin:0 0 28px}
-  a.btn{display:block;margin:12px 0;padding:16px;border-radius:12px;
-        background:#FFD400;color:#111B32;font-weight:700;text-decoration:none}
+  :root{--navy:#0B1B3A;--navy2:#13264D;--yellow:#FFD400;--white:#fff;--muted:#B8C2D9}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--navy);color:var(--white);line-height:1.5}
+  a{color:inherit}
+  header,main,footer{max-width:960px;margin:0 auto;padding:0 24px}
+  header{display:flex;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:1.25rem;text-decoration:none}
+  .brand img{width:40px;height:40px;border-radius:10px}
+  nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+  nav a:hover{color:var(--yellow)}
+  .hero{text-align:center;padding:56px 0 40px}
+  .hero h1{font-size:clamp(2rem,6vw,3.25rem);line-height:1.1;margin:0 0 16px}
+  .hero h1 span{color:var(--yellow)}
+  .hero p{max-width:520px;margin:0 auto 32px;color:var(--muted);font-size:1.1rem}
+  .buttons{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:12px;
+       font-weight:700;text-decoration:none;font-size:1rem;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--yellow);color:var(--navy)}
+  .btn.secondary{border:2px solid var(--yellow);color:var(--yellow)}
+  .note{margin-top:16px;font-size:.85rem;color:var(--muted)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:40px 0}
+  .card{background:var(--navy2);border-radius:16px;padding:24px}
+  .num{width:36px;height:36px;border-radius:50%;background:var(--yellow);color:var(--navy);
+       font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .card h3{margin:0 0 6px}
+  .card p{margin:0;color:var(--muted)}
+  h2{text-align:center;font-size:1.75rem;margin:24px 0 0}
+  footer{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:24px;padding-bottom:32px;
+         display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+  footer a{text-decoration:none}
+  footer a:hover{color:var(--yellow)}
 </style>
 </head>
 <body>
-  <div class="card">
-    <img class="logo" src="logo.png" alt="PitchUP logo">
-    <h1>PitchUP</h1>
-    <p>Find casual football games in Dublin and join in a few taps.</p>
-    <a class="btn" href="YOUR_APP_STORE_LINK">Download for iPhone</a>
-    <a class="btn" href="YOUR_GOOGLE_PLAY_LINK">Download for Android</a>
-  </div>
+<header>
+  <a class="brand" href="download.html"><img src="logo.png" alt="PitchUP logo">PitchUP</a>
+  <nav><a href="/">Privacy Policy</a></nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Casual football in Dublin, <span>sorted.</span></h1>
+    <p>Find a game near you, see the time, location and price, then join and pay in the app.</p>
+    <div class="buttons">
+      <a class="btn primary" href="YOUR_APP_STORE_LINK">Download for iPhone</a>
+      <a class="btn secondary" href="YOUR_GOOGLE_PLAY_LINK">Download for Android</a>
+    </div>
+    <p class="note">Free to download.</p>
+  </section>
+
+  <h2>How it works</h2>
+  <section class="steps">
+    <div class="card"><div class="num">1</div><h3>Browse games</h3><p>See casual football games across Dublin with the time, place and price.</p></div>
+    <div class="card"><div class="num">2</div><h3>Join a match</h3><p>Pick a game that suits you and grab your spot in a few taps.</p></div>
+    <div class="card"><div class="num">3</div><h3>Show up and play</h3><p>Pay in the app, turn up, and enjoy the game.</p></div>
+  </section>
+</main>
+
+<footer>
+  <span>&copy; 2026 PitchUP. Dublin, Ireland.</span>
+  <span><a href="/">Privacy Policy</a></span>
+</footer>
 </body>
 </html>
