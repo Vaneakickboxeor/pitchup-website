@@ -1,176 +1,301 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111B32">
-  <meta name="description" content="PitchUP – local football in Dublin. Find games, host your own, join the squad and pay in the app. Download for iPhone and Android.">
-  <meta property="og:title" content="PitchUP – Good football. Great company.">
-  <meta property="og:description" content="Find games, host your own and join the squad. Download PitchUP for iPhone and Android.">
-  <meta property="og:url" content="https://pitchup.life/download.html">
-  <title>Download PitchUP | Local football in Dublin</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111B32">
+<title>PitchUP – Local football in Dublin | Download</title>
+<meta name="description" content="Find games, host your own and join the squad. PitchUP is local football in Dublin. Download for iPhone and Android.">
+<meta property="og:title" content="PitchUP – Good football. Great company.">
+<meta property="og:description" content="Find games, host your own and join the squad. Download PitchUP for iPhone and Android.">
+<meta property="og:url" content="https://pitchup.life/download.html">
+<meta property="og:image" content="https://pitchup.life/shot1.png">
+<style>
+:root{
+  --navy:#111b32;--navy2:#0c1426;--navy3:#1a2847;--yellow:#f4f537;--blue:#208aef;
+  --white:#fff;--muted:#a9b6cf;--line:rgba(255,255,255,.09);--ink:#152039;--soft:#f4f6fa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--navy);color:var(--white);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1120px,calc(100% - 40px));margin:0 auto}
+.eyebrow{color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:2.2px;text-transform:uppercase}
 
-  <style>
-    :root{
-      --navy:#111b32; --navy2:#1a2847; --yellow:#f4f537; --blue:#208aef;
-      --bg:#f7f8fa; --text:#152039; --muted:#59677d; --line:#e5e9ef;
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);line-height:1.7;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1000px,calc(100% - 40px));margin:0 auto}
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(17,27,50,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.brand{font-size:26px;font-weight:900;letter-spacing:-1.2px}
+.brand span{color:var(--yellow)}
+.nav ul{display:flex;gap:30px;list-style:none;align-items:center;font-size:14.5px;color:var(--muted)}
+.nav ul a:hover{color:var(--yellow)}
+.nav .cta-s{background:var(--yellow);color:var(--navy);font-weight:800;padding:10px 20px;border-radius:999px}
+.nav ul a.cta-s:hover{color:var(--navy);filter:brightness(1.05)}
 
-    /* HERO */
-    header{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding:28px 0 110px}
-    header::before{content:"";position:absolute;inset:0;pointer-events:none;
-      background:
-        radial-gradient(circle at 85% 10%,rgba(244,245,55,.14),transparent 45%),
-        repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 90px,transparent 90px 180px)}
-    header .wrap{position:relative}
-    .top{display:flex;justify-content:space-between;align-items:center}
-    .brand{font-size:27px;font-weight:900;letter-spacing:-1.2px}
-    .brand span{color:var(--yellow)}
-    .top a.link{font-size:14px;color:#c9d3e4}
-    .top a.link:hover{color:var(--yellow)}
-    .eyebrow{margin:64px 0 12px;color:var(--yellow);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
-    h1{margin:0;font-size:clamp(40px,8vw,68px);line-height:1.05;letter-spacing:-2.2px;max-width:760px}
-    h1 span{color:var(--yellow)}
-    .intro{max-width:600px;margin:22px 0 36px;color:#c9d3e4;font-size:18px}
+/* BUTTONS */
+.stores{display:flex;flex-wrap:wrap;gap:14px}
+.store{display:flex;align-items:center;gap:14px;min-width:222px;padding:13px 26px 13px 20px;border-radius:15px;
+  transition:transform .18s,box-shadow .18s,border-color .18s;font-weight:800}
+.store:hover{transform:translateY(-3px)}
+.store svg{width:30px;height:30px;flex:none}
+.store small{display:block;font-size:11px;font-weight:600;line-height:1.2;letter-spacing:.3px;opacity:.75}
+.store strong{display:block;font-size:19px;line-height:1.25}
+.store.fill{background:var(--yellow);color:var(--navy)}
+.store.fill:hover{box-shadow:0 16px 36px rgba(244,245,55,.25)}
+.store.line{border:2px solid #3a4866;color:#fff}
+.store.line:hover{border-color:var(--yellow)}
 
-    .stores{display:flex;flex-wrap:wrap;gap:14px}
-    .store{display:flex;align-items:center;gap:14px;min-width:230px;padding:13px 26px 13px 20px;
-      background:var(--yellow);color:var(--navy);border-radius:14px;font-weight:800;
-      transition:transform .15s,box-shadow .15s}
-    .store:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.35)}
-    .store svg{width:30px;height:30px;flex:none}
-    .store small{display:block;font-size:11px;font-weight:600;opacity:.75;line-height:1.2;letter-spacing:.3px}
-    .store strong{display:block;font-size:19px;line-height:1.2}
-    .store.alt{background:transparent;color:#fff;border:2px solid #45516a}
-    .store.alt:hover{border-color:var(--yellow)}
-    .tag{margin-top:20px;font-size:13px;color:#9fb0cc}
+/* HERO */
+.hero{position:relative;overflow:hidden;padding:84px 0 96px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(900px 500px at 82% 20%,rgba(244,245,55,.13),transparent 60%),
+   radial-gradient(700px 500px at 5% 90%,rgba(32,138,239,.16),transparent 60%)}
+.pitch{position:absolute;inset:0;opacity:.07;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(244,245,55,.35);background:rgba(244,245,55,.07);
+  color:var(--yellow);padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.5px;margin-bottom:26px}
+.pill i{width:7px;height:7px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 4px rgba(244,245,55,.2)}
+h1{font-size:clamp(42px,6.6vw,76px);line-height:1.02;letter-spacing:-2.6px;font-weight:900}
+h1 span{color:var(--yellow)}
+.lead{max-width:520px;margin:24px 0 36px;color:var(--muted);font-size:18.5px}
+.note{margin-top:20px;font-size:13px;color:#8393b1}
 
-    /* CONTENT */
-    main{position:relative;margin-top:-50px;margin-bottom:50px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:22px;
-      box-shadow:0 12px 35px rgba(17,27,50,.06);padding:clamp(24px,5vw,48px)}
-    .label{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin:0 0 8px}
-    h2{margin:0 0 10px;color:var(--navy);font-size:clamp(26px,4vw,34px);letter-spacing:-1px;line-height:1.2}
-    .sub{color:var(--muted);max-width:560px;margin:0 0 32px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-    .feat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:24px}
-    .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);color:var(--yellow);
-      display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
-    .feat h3{margin:0 0 6px;color:var(--navy);font-size:18px}
-    .feat p{margin:0;color:var(--muted);font-size:15px}
-    section{padding:34px 0}
-    section+section{border-top:1px solid var(--line)}
-    section:first-child{padding-top:0}
-    section:last-child{padding-bottom:0}
+/* PHONES */
+.phones{position:relative;height:560px}
+.phone{position:absolute;width:250px;aspect-ratio:9/19;border-radius:38px;padding:9px;
+  background:linear-gradient(145deg,#2a3858,#0c1426);box-shadow:0 40px 80px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(255,255,255,.14)}
+.phone .screen{position:relative;width:100%;height:100%;border-radius:30px;overflow:hidden;
+  background:linear-gradient(160deg,var(--navy3),var(--navy2));display:flex;align-items:center;justify-content:center}
+.phone .screen b{font-size:22px;font-weight:900;letter-spacing:-1px;color:#fff}
+.phone .screen b span{color:var(--yellow)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.phone::before{content:"";position:absolute;top:15px;left:50%;transform:translateX(-50%);width:76px;height:20px;border-radius:12px;background:#05080f;z-index:3}
+.p1{left:2%;top:50px;transform:rotate(-6deg);animation:float 7s ease-in-out infinite}
+.p2{right:2%;top:0;transform:rotate(5deg);animation:float 7s ease-in-out -3.5s infinite}
+@keyframes float{50%{translate:0 -14px}}
 
-    .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-    .step .n{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:var(--navy);
-      font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
-    .step h3{margin:0 0 4px;color:var(--navy);font-size:18px}
-    .step p{margin:0;color:var(--muted);font-size:15px}
+/* SECTIONS */
+section{padding:100px 0}
+.light{background:var(--soft);color:var(--ink)}
+.head{max-width:640px;margin-bottom:54px}
+.head h2{font-size:clamp(30px,4.4vw,48px);line-height:1.1;letter-spacing:-1.6px;font-weight:900;margin:12px 0 14px}
+.head p{color:var(--muted);font-size:17.5px}
+.light .head p{color:#59677d}
+.light .eyebrow{color:var(--blue)}
 
-    .cta{background:var(--navy);color:#fff;border-radius:18px;padding:34px;text-align:center}
-    .cta h2{color:#fff}
-    .cta p{color:#c9d3e4;margin:0 0 26px}
-    .cta .stores{justify-content:center}
+/* FEATURES */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.tile{background:var(--navy3);border:1px solid var(--line);border-radius:24px;padding:30px;position:relative;overflow:hidden;
+  transition:transform .2s,border-color .2s}
+.tile:hover{transform:translateY(-4px);border-color:rgba(244,245,55,.4)}
+.tile .ic{width:50px;height:50px;border-radius:14px;background:var(--yellow);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:23px;margin-bottom:20px}
+.tile h3{font-size:21px;letter-spacing:-.4px;margin-bottom:8px}
+.tile p{color:var(--muted);font-size:15.5px}
+.t-a{grid-column:span 3}.t-b{grid-column:span 3}
+.t-c,.t-d,.t-e{grid-column:span 2}
+.t-a{background:linear-gradient(135deg,#1d3260,var(--navy3))}
 
-    footer{padding:0 20px 40px;text-align:center;color:var(--muted);font-size:13px}
-    footer a{color:#0964b9;text-underline-offset:4px;text-decoration:underline}
-    footer p{margin:4px 0}
+/* STEPS */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{background:#fff;border:1px solid #e5e9ef;border-radius:22px;padding:32px;box-shadow:0 12px 30px rgba(17,27,50,.05);position:relative}
+.step::before{counter-increment:s;content:counter(s);display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;border-radius:50%;background:var(--navy);color:var(--yellow);font-weight:900;font-size:19px;margin-bottom:18px}
+.step h3{font-size:21px;letter-spacing:-.4px;margin-bottom:6px;color:var(--navy)}
+.step p{color:#59677d;font-size:15.5px}
 
-    @media(max-width:600px){
-      .store{width:100%}
-      header{padding-bottom:90px}
-      .eyebrow{margin-top:44px}
-    }
-  </style>
+/* SCREENS */
+.shots{display:flex;gap:30px;justify-content:center;flex-wrap:wrap}
+.shots .phone{position:relative;width:240px;animation:none;transform:none;left:auto;right:auto;top:auto}
+.shots .phone:nth-child(2){margin-top:46px}
+
+/* FAQ */
+.faq{max-width:780px;margin:0 auto}
+details{border:1px solid var(--line);background:var(--navy3);border-radius:16px;padding:20px 24px;margin-bottom:12px;transition:border-color .2s}
+details[open]{border-color:rgba(244,245,55,.4)}
+summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--yellow);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:15.5px}
+details a{color:var(--yellow);text-decoration:underline;text-underline-offset:4px}
+
+/* FINAL CTA */
+.final{padding:30px 0 100px}
+.box{border-radius:34px;padding:76px 30px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--yellow),#e6e72c);color:var(--navy)}
+.box h2{font-size:clamp(32px,5vw,56px);letter-spacing:-2px;line-height:1.05;font-weight:900;margin-bottom:14px}
+.box p{font-size:18px;opacity:.78;margin-bottom:34px}
+.box .stores{justify-content:center}
+.box .store.fill{background:var(--navy);color:#fff}
+.box .store.line{border-color:rgba(17,27,50,.35);color:var(--navy)}
+.box .store.line:hover{border-color:var(--navy)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--line);padding:44px 0;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand{font-size:22px;color:#fff}
+footer .links{display:flex;gap:26px;flex-wrap:wrap}
+footer a:hover{color:var(--yellow)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero .wrap{grid-template-columns:1fr}
+  .phones{height:500px;max-width:420px;margin:20px auto 0;width:100%}
+  .phone{width:210px}
+  .bento{grid-template-columns:1fr}
+  .t-a,.t-b,.t-c,.t-d,.t-e{grid-column:auto}
+  .steps{grid-template-columns:1fr}
+  .nav ul li:not(:last-child){display:none}
+  section{padding:70px 0}
+}
+@media(max-width:520px){.store{width:100%}.hero{padding-top:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="wrap">
-      <div class="top">
-        <div class="brand">PITCH<span>UP.</span></div>
-        <a class="link" href="/">Privacy policy</a>
-      </div>
 
-      <p class="eyebrow">Local football · Dublin</p>
-      <h1>Good football. <span>Great company.</span></h1>
-      <p class="intro">
-        Find a game, host your own and join the squad. Book your spot
-        and pay in the app, then just turn up and play.
-      </p>
+<div class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">PITCH<span>UP.</span></a>
+    <ul>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a class="cta-s" href="#download">Download</a></li>
+    </ul>
+  </div>
+</div>
 
-      <div class="stores">
-        <a class="store" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" rel="noopener">
+<header class="hero" id="top">
+  <svg class="pitch" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#fff" stroke-width="3">
+    <rect x="60" y="40" width="1080" height="620" rx="6"/><line x1="600" y1="40" x2="600" y2="660"/>
+    <circle cx="600" cy="350" r="95"/><rect x="60" y="210" width="170" height="280"/><rect x="970" y="210" width="170" height="280"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="pill"><i></i>Local football · Dublin</div>
+      <h1>Good football.<br><span>Great company.</span></h1>
+      <p class="lead">Find a game, host your own and join the squad. Book your spot, pay in the app, then turn up and play.</p>
+      <div class="stores" id="download">
+        <a class="store fill" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></svg>
           <span><small>Download on the</small><strong>App Store</strong></span>
         </a>
-        <a class="store alt" href="https://play.google.com/apps/internaltest/4700434442642082464/join?hl=en-US" rel="noopener">
+        <a class="store line" href="https://play.google.com/apps/internaltest/4700434442642082464/join?hl=en-US" rel="noopener">
           <svg viewBox="0 0 24 24"><path fill="#00C3FF" d="M3.6 1.6c-.3.3-.5.8-.5 1.4v18c0 .6.2 1.1.5 1.4l.1.1L13.8 12.4v-.2L3.7 1.5z"/><path fill="#FFD400" d="M17.2 15.8l-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.2z"/><path fill="#FF3A44" d="M17.3 15.7L13.8 12.3 3.6 22.4c.4.4 1 .4 1.7.1l12-6.8"/><path fill="#00F076" d="M17.3 8.9L5.3 2.1c-.7-.4-1.3-.3-1.7.1l10.2 10.1z"/></svg>
           <span><small>Android · Join on</small><strong>Google Play</strong></span>
         </a>
       </div>
-      <p class="tag">Available for iPhone and Android.</p>
+      <p class="note">Available for iPhone and Android.</p>
     </div>
-  </header>
 
-  <main class="wrap">
-    <article class="card">
+    <div class="phones" aria-hidden="true">
+      <div class="phone p1"><div class="screen"><b>PITCH<span>UP.</span></b><img src="shot1.png" alt="" onerror="this.remove()"></div></div>
+      <div class="phone p2"><div class="screen"><b>PITCH<span>UP.</span></b><img src="shot2.png" alt="" onerror="this.remove()"></div></div>
+    </div>
+  </div>
+</header>
 
-      <section>
-        <p class="label">What you can do</p>
-        <h2>Built for the beautiful game</h2>
-        <p class="sub">Everything you need to get on the pitch, in one app.</p>
-        <div class="grid">
-          <div class="feat"><div class="ico">⚽</div><h3>Find games</h3><p>Browse football games around Dublin and see the details before you join.</p></div>
-          <div class="feat"><div class="ico">📋</div><h3>Host your own</h3><p>Set up a game, invite players and manage who is coming.</p></div>
-          <div class="feat"><div class="ico">💳</div><h3>Book and pay</h3><p>Reserve your spot and pay securely in the app with Stripe.</p></div>
-          <div class="feat"><div class="ico">👤</div><h3>Player profiles</h3><p>Add your position, level and city so teammates know who they are playing with.</p></div>
-          <div class="feat"><div class="ico">💬</div><h3>Game chat</h3><p>Talk to the other players in each game before kick-off.</p></div>
-          <div class="feat"><div class="ico">🏆</div><h3>Awards</h3><p>Nominate and recognise standout players after a match.</p></div>
-        </div>
-      </section>
+<section id="features">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need to get on the pitch.</h2>
+      <p>From finding a game to the final whistle, PitchUP keeps it simple.</p>
+    </div>
+    <div class="bento">
+      <div class="tile t-a rv"><div class="ic">⚽</div><h3>Find games</h3><p>Browse football games around Dublin and see the details before you decide to join.</p></div>
+      <div class="tile t-b rv"><div class="ic">📋</div><h3>Host your own</h3><p>Set up a game, invite players and keep track of who is coming.</p></div>
+      <div class="tile t-c rv"><div class="ic">💳</div><h3>Book and pay</h3><p>Reserve your spot and pay securely in the app with Stripe.</p></div>
+      <div class="tile t-d rv"><div class="ic">👤</div><h3>Player profiles</h3><p>Add your position, level and city so teammates know who they are playing with.</p></div>
+      <div class="tile t-e rv"><div class="ic">💬</div><h3>Game chat</h3><p>Talk to the other players in each game before kick-off.</p></div>
+      <div class="tile t-a rv"><div class="ic">🔔</div><h3>Stay in the loop</h3><p>Get booking updates and reminders for your games and the ones you host.</p></div>
+      <div class="tile t-b rv"><div class="ic">🏆</div><h3>Player awards</h3><p>Nominate and recognise standout players after a match.</p></div>
+    </div>
+  </div>
+</section>
 
-      <section>
-        <p class="label">How it works</p>
-        <h2>From download to kick-off</h2>
-        <div class="steps" style="margin-top:24px">
-          <div class="step"><div class="n">1</div><h3>Download</h3><p>Get PitchUP on iPhone or Android and create your account.</p></div>
-          <div class="step"><div class="n">2</div><h3>Pick a game</h3><p>Choose a match, or host your own.</p></div>
-          <div class="step"><div class="n">3</div><h3>Play</h3><p>Book, pay in the app and meet the squad on the pitch.</p></div>
-        </div>
-      </section>
+<section class="light" id="how">
+  <div class="wrap">
+    <div class="head rv">
+      <p class="eyebrow">How it works</p>
+      <h2>From download to kick-off in three steps.</h2>
+    </div>
+    <div class="steps">
+      <div class="step rv"><h3>Download and sign up</h3><p>Get PitchUP on iPhone or Android and create your account.</p></div>
+      <div class="step rv"><h3>Pick or host a game</h3><p>Choose a match that suits you, or set up your own.</p></div>
+      <div class="step rv"><h3>Pay and play</h3><p>Book your spot in the app, then meet the squad on the pitch.</p></div>
+    </div>
+  </div>
+</section>
 
-      <section>
-        <div class="cta">
-          <h2>Ready for your next game?</h2>
-          <p>Download PitchUP and get on the pitch.</p>
-          <div class="stores">
-            <a class="store" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></svg>
-              <span><small>Download on the</small><strong>App Store</strong></span>
-            </a>
-            <a class="store alt" href="https://play.google.com/apps/internaltest/4700434442642082464/join?hl=en-US" rel="noopener">
-              <svg viewBox="0 0 24 24"><path fill="#00C3FF" d="M3.6 1.6c-.3.3-.5.8-.5 1.4v18c0 .6.2 1.1.5 1.4l.1.1L13.8 12.4v-.2L3.7 1.5z"/><path fill="#FFD400" d="M17.2 15.8l-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.2z"/><path fill="#FF3A44" d="M17.3 15.7L13.8 12.3 3.6 22.4c.4.4 1 .4 1.7.1l12-6.8"/><path fill="#00F076" d="M17.3 8.9L5.3 2.1c-.7-.4-1.3-.3-1.7.1l10.2 10.1z"/></svg>
-              <span><small>Android · Join on</small><strong>Google Play</strong></span>
-            </a>
-          </div>
-        </div>
-      </section>
+<section id="screens">
+  <div class="wrap">
+    <div class="head rv" style="margin-inline:auto;text-align:center">
+      <p class="eyebrow">Inside the app</p>
+      <h2>Clean, quick and made for players.</h2>
+    </div>
+    <div class="shots">
+      <div class="phone rv"><div class="screen"><b>PITCH<span>UP.</span></b><img src="shot1.png" alt="PitchUP app screenshot" onerror="this.remove()"></div></div>
+      <div class="phone rv"><div class="screen"><b>PITCH<span>UP.</span></b><img src="shot2.png" alt="PitchUP app screenshot" onerror="this.remove()"></div></div>
+      <div class="phone rv"><div class="screen"><b>PITCH<span>UP.</span></b><img src="shot3.png" alt="PitchUP app screenshot" onerror="this.remove()"></div></div>
+    </div>
+  </div>
+</section>
 
-    </article>
-  </main>
+<section id="faq" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head rv" style="margin-inline:auto;text-align:center">
+      <p class="eyebrow">FAQ</p>
+      <h2>Questions, answered.</h2>
+    </div>
+    <div class="faq rv">
+      <details><summary>Which devices does PitchUP support?</summary><p>PitchUP is available for iPhone from the App Store and for Android through Google Play.</p></details>
+      <details><summary>How do I pay for a game?</summary><p>You book and pay inside the app. Card payments are processed securely by Stripe.</p></details>
+      <details><summary>Can I host my own game?</summary><p>Yes. You can set up a game, invite players and manage bookings from the app.</p></details>
+      <details><summary>How do I delete my account or ask about my data?</summary><p>Email <a href="mailto:support@pitchup.life">support@pitchup.life</a>. You can also read our <a href="/">privacy policy</a>.</p></details>
+    </div>
+  </div>
+</section>
 
-  <footer>
-    <p>PITCHUP · Good football. Great company.</p>
-    <p><a href="/">Privacy policy</a> · <a href="mailto:support@pitchup.life">support@pitchup.life</a></p>
-  </footer>
+<div class="final">
+  <div class="wrap">
+    <div class="box rv">
+      <h2>Your next game is waiting.</h2>
+      <p>Download PitchUP and get on the pitch.</p>
+      <div class="stores">
+        <a class="store fill" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></svg>
+          <span><small>Download on the</small><strong>App Store</strong></span>
+        </a>
+        <a class="store line" href="https://play.google.com/apps/internaltest/4700434442642082464/join?hl=en-US" rel="noopener">
+          <svg viewBox="0 0 24 24"><path fill="#00C3FF" d="M3.6 1.6c-.3.3-.5.8-.5 1.4v18c0 .6.2 1.1.5 1.4l.1.1L13.8 12.4v-.2L3.7 1.5z"/><path fill="#FFD400" d="M17.2 15.8l-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4l-4 2.2z"/><path fill="#FF3A44" d="M17.3 15.7L13.8 12.3 3.6 22.4c.4.4 1 .4 1.7.1l12-6.8"/><path fill="#00F076" d="M17.3 8.9L5.3 2.1c-.7-.4-1.3-.3-1.7.1l10.2 10.1z"/></svg>
+          <span><small>Android · Join on</small><strong>Google Play</strong></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><div class="brand">PITCH<span>UP.</span></div><div style="margin-top:6px">Good football. Great company.</div></div>
+    <div class="links">
+      <a href="/">Privacy policy</a>
+      <a href="mailto:support@pitchup.life">support@pitchup.life</a>
+      <span>&copy; 2026 PitchUP</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
 </body>
 </html>
