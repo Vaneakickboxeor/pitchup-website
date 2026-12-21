@@ -357,6 +357,21 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
   .y .w{background:none;-webkit-text-fill-color:currentColor}
   .hl{background-size:100% .34em}
 }
+
+/* live games list (filled from Supabase) */
+.more{margin-top:28px}
+.more h3{font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+.mlist{display:grid;gap:10px}
+.mg{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--lline);border-radius:18px;background:#fff}
+.mg .wd{min-width:58px;text-align:center;padding:8px 6px;border-radius:12px;background:var(--n);color:#fff;font-weight:800;line-height:1.15}
+.mg .wd b{display:block;font-size:12px;letter-spacing:.12em;color:var(--y)}
+.mg .wd span{font-size:13px}
+.mg .tx b{display:block;font-size:15px}
+.mg .tx small{display:block;color:var(--ml);font-size:13px}
+.mg .lf{display:block;font-size:12px;font-weight:800;color:#b86e00;margin-top:2px}
+.mg .go{padding:10px 14px;border-radius:12px;background:var(--y);color:var(--n);font-weight:800;font-size:13px;white-space:nowrap}
+.mg.full .lf{color:var(--ml)}
+@media (max-width:420px){.mg{grid-template-columns:auto 1fr}.mg .go{grid-column:1/-1;text-align:center}}
 </style>
 </head>
 
@@ -400,7 +415,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
           <span class="y" aria-hidden="true"><i class="w" style="--i:3">Play</i> <i class="w" style="--i:4">anyway.</i></span>
         </h1>
         <p class="lead">Pick a game in Dublin, book your spot in a few taps and turn up. <b>No group chat. No chasing. No team needed.</b></p>
-        <a class="pill" id="pill" href="#game"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e" style="--k:0"></i><i class="e" style="--k:1"></i><i class="e" style="--k:2"></i><i class="e" style="--k:3"></i></span><span>Tue 20:00 · Coolock · 4 spots left</span></a>
+        <a class="pill" id="pill" href="#game"><span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="e" style="--k:0"></i><i class="e" style="--k:1"></i><i class="e" style="--k:2"></i><i class="e" style="--k:3"></i></span><span id="pillTxt">Tue 20:00 · Coolock · 4 spots left</span></a>
 
         <div class="dl" id="download">
           <a class="st ios pri mag" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" aria-label="Download PitchUP on the App Store">
@@ -422,7 +437,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
       <div class="vis" aria-label="PitchUP app preview">
         <div class="chip c1"><i>⚽</i><span>6-a-side<small>Tue 22 Dec · 20:00</small></span></div>
         <div class="chip c2"><i>📍</i><span>Coolock Astro Park<small>North Dublin</small></span></div>
-        <div class="chip c3"><i>👥</i><span>8/12 joined<small>4 spots left</small></span></div>
+        <div class="chip c3"><i>👥</i><span id="chipTxt">8/12 joined<small>4 spots left</small></span></div>
         <div class="pa" id="ph"><img class="fb" src="assets/app-1.jpg" width="640" height="1391" alt="PitchUP app showing a 6-a-side game at Coolock Astro Park" fetchpriority="high" decoding="async"></div>
         <p class="cap">Real screens from the app</p>
       </div>
@@ -469,7 +484,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
               <p class="m them"><b>Mick</b>Knee’s at me 🤕</p>
               <p class="m them"><b>Conor</b>Actually it’s my mam’s birthday</p>
               <p class="m sys">Game cancelled</p>
-              <a class="note" id="note" href="#game" tabindex="-1"><span class="nl">PITCHUP · NOW</span><b>4 spots left. Tue 20:00, Coolock.</b><small>Skip the chat. Take a spot →</small></a>
+              <a class="note" id="note" href="#game" tabindex="-1"><span class="nl">PITCHUP · NOW</span><b id="noteTxt">4 spots left. Tue 20:00, Coolock.</b><small>Skip the chat. Take a spot →</small></a>
             </div>
             <p class="ch-f">Dramatised, but you’ve been there.</p>
           </div>
@@ -485,23 +500,24 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
     <section id="game">
       <div class="wrap">
         <span class="eb rv">Next game</span>
-        <h2 class="rv">Tuesday night in Coolock. 4 spots left.</h2>
+        <h2 class="rv" id="gH">Tuesday night in Coolock. 4 spots left.</h2>
         <p class="sub rv">A real game, live in the app. Here’s what joining feels like.</p>
         <div class="gc rv">
-          <div class="gm"><img src="assets/coolock.jpg" width="1200" height="395" alt="Floodlit pitch at Coolock Astro Park" loading="lazy"><span class="b1">6-a-side</span><span class="b2">4 left</span><span class="b3">TUE 22 DEC · 20:00</span></div>
+          <div class="gm"><img id="gImg" src="assets/coolock.jpg" width="1200" height="395" alt="Floodlit pitch at Coolock Astro Park" loading="lazy"><span class="b1" id="gFmt">6-a-side</span><span class="b2" id="gLeft">4 left</span><span class="b3" id="gWhen">TUE 22 DEC · 20:00</span></div>
           <div class="gd">
-            <div class="gh"><h3>Midweek Game in Coolock</h3><span class="pr2">€7.99</span></div>
-            <p class="vn">Coolock Astro Park</p>
-            <p class="mt">North Dublin · Mixed · Outdoor 3G · Hosted by Ion</p>
+            <div class="gh"><h3 id="gTitle">Midweek Game in Coolock</h3><span class="pr2" id="gPrice">€7.99</span></div>
+            <p class="vn" id="gVenue">Coolock Astro Park</p>
+            <p class="mt" id="gMeta">North Dublin · Mixed · Outdoor 3G · Hosted by Ion</p>
             <div class="cd" id="cd"><div><b>00</b><small>days</small></div><div><b>00</b><small>hrs</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>sec</small></div></div>
             <div class="sl" id="sl"></div>
-            <p class="sc2"><span>8/12 players joined</span><em>4 left</em></p>
+            <p class="sc2"><span id="gJoined">8/12 players joined</span><em id="gLeft2">4 left</em></p>
             <div class="dl">
               <a class="st ios pri mag" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" aria-label="Download PitchUP on the App Store"><svg aria-hidden="true"><use href="#ap"/></svg><span><small>Join in the app</small><b>App Store</b></span></a>
               <a class="st android mag" data-platform="android" href="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94" aria-label="Download the PitchUP Android APK"><svg aria-hidden="true"><use href="#an"/></svg><span><small>Join in the app</small><b>Android APK</b></span></a>
             </div>
           </div>
         </div>
+        <div class="more" id="more" hidden><h3>More games coming up</h3><div class="mlist" id="mlist"></div></div>
         <div class="lu rv" id="lu">
           <div class="lu-t">
             <span class="eb">Try it</span>
@@ -514,7 +530,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
           <div class="after">
             <span class="eb">You’re in</span>
             <h3>That’s all it takes. 🎉</h3>
-            <p>That was just a demo. Tuesday’s real game still has 4 spots.</p>
+            <p id="afterTxt">That was just a demo. Tuesday’s real game still has 4 spots.</p>
             <div class="dl">
               <a class="st ios pri mag" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" aria-label="Download PitchUP on the App Store"><svg aria-hidden="true"><use href="#ap"/></svg><span><small>Do it for real</small><b>App Store</b></span></a>
               <a class="st android mag" data-platform="android" href="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94" aria-label="Download the PitchUP Android APK"><svg aria-hidden="true"><use href="#an"/></svg><span><small>Do it for real</small><b>Download APK</b></span></a>
@@ -584,7 +600,9 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
 var IOS="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144",
 AND="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94",
 PAGE="https://pitchup.life/download.html",
-KICK=Date.UTC(2026,11,22,20,0,0),            /* Tue 22 Dec 2026, 20:00 Dublin (GMT) */
+KICK=Date.UTC(2026,11,22,20,0,0),            /* fallback if the live feed fails */
+LIVE={place:"Coolock",left:4},
+SB="https://serybtndcyzzsfuuzpwn.supabase.co/rest/v1/",SBK="sb_publishable_-oQfZ2xr3gu1RktoIBJ_Nw_z7oHR8kz",
 STATS={games:0,players:0},                   /* put REAL numbers here; the block stays hidden at 0 */
 SH=["assets/app-1.jpg","assets/app-2.jpg","assets/app-3.jpg","assets/app-4.jpg"],
 ua=navigator.userAgent||"",d=document,root=d.documentElement,
@@ -657,10 +675,90 @@ function tick(){
     if(v!==last[i]){cds[i].textContent=v;last[i]=v;if(!reduce){cds[i].classList.remove("t");void cds[i].offsetWidth;cds[i].classList.add("t")}}
   });
   var lt=d.getElementById("livetxt");
-  if(lt){var mm=Math.floor(t/6e4),dd=Math.floor(mm/1440),tx="Coolock kicks off in "+(dd?dd+"d ":"")+Math.floor(mm%1440/60)+"h "+mm%60+"m · 4 spots left";if(lt.textContent!==tx)lt.textContent=tx}
+  if(lt){var mm=Math.floor(t/6e4),dd=Math.floor(mm/1440),tx=LIVE.place+" kicks off in "+(dd?dd+"d ":"")+Math.floor(mm%1440/60)+"h "+mm%60+"m · "+(LIVE.left>0?LIVE.left+(LIVE.left===1?" spot left":" spots left"):"game full");if(lt.textContent!==tx)lt.textContent=tx}
   return true;
 }
-if(tick()){var ti=setInterval(function(){if(!tick())clearInterval(ti)},1000)}
+var ti=null;
+function startTick(){if(ti)clearInterval(ti);ti=null;if(tick())ti=setInterval(function(){if(!tick()){clearInterval(ti);ti=null}},1000)}
+startTick();
+
+/* ---- live games from the app (Supabase, public read-only data) ---- */
+function byId(i){return d.getElementById(i)}
+function setT(i,t){var e=byId(i);if(e)e.textContent=t}
+function tzOff(ms){
+  try{var f=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}),o={};
+  f.formatToParts(new Date(ms)).forEach(function(x){o[x.type]=x.value});
+  return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second)-ms}catch(e){return 0}
+}
+function kickOf(g){
+  var p=String(g.game_date||"").split("-"),h=String(g.time||"20:00").split(":");
+  if(p.length<3)return NaN;
+  var w=Date.UTC(+p[0],p[1]-1,+p[2],+h[0]||0,+h[1]||0);
+  return w-tzOff(w-tzOff(w));
+}
+function fmt(ms,o){try{o.timeZone="Europe/Dublin";return new Intl.DateTimeFormat("en-IE",o).format(new Date(ms)).replace(/,/g,"")}catch(e){return ""}}
+function placeOf(g){var t=String(g.title||""),i=t.toLowerCase().lastIndexOf(" in ");return i>0?t.slice(i+4):String(g.venue||g.area||"Dublin")}
+function spots(n){return n+(n===1?" spot":" spots")}
+function bookHref(){return isA?AND:(isI?IOS:"#get")}
+function fillMain(g){
+  var cap=g.capacity||0,bk=g.booked||0,left=Math.max(0,cap-bk),pl=placeOf(g),
+      wd=fmt(g.kick,{weekday:"short"}),wl=fmt(g.kick,{weekday:"long"}),tm=String(g.time||"").slice(0,5),
+      hr=+(tm.split(":")[0]||0),part=hr>=17?" night":(hr<12?" morning":" afternoon");
+  KICK=g.kick;LIVE={place:pl,left:left};
+  setT("pillTxt",wd+" "+tm+" · "+pl+" · "+(left?spots(left)+" left":"game full"));
+  setT("gH",wl+part+" in "+pl+". "+(left?spots(left)+" left.":"Game full."));
+  setT("gTitle",g.title||"");setT("gVenue",g.venue||"");
+  setT("gPrice","€"+Number(g.price||0).toFixed(2));
+  setT("gFmt",g.format||"");setT("gLeft",left?left+" left":"Full");
+  setT("gWhen",fmt(g.kick,{weekday:"short",day:"numeric",month:"short"}).toUpperCase()+" · "+tm);
+  setT("gMeta",[g.area,g.level,g.surface,g.host?"Hosted by "+g.host:""].filter(Boolean).join(" · "));
+  setT("gJoined",bk+"/"+cap+" players joined");setT("gLeft2",left?left+" left":"Full");
+  setT("noteTxt",(left?spots(left)+" left. ":"Full. ")+wd+" "+tm+", "+pl+".");
+  setT("afterTxt","That was just a demo. "+wl+"’s real game "+(left?"still has "+spots(left)+".":"is full, but more games are coming."));
+  var ch=byId("chipTxt");if(ch){ch.textContent=bk+"/"+cap+" joined";var sm=d.createElement("small");sm.textContent=left?spots(left)+" left":"Game full";ch.appendChild(sm)}
+  var im=byId("gImg");if(im&&g.cover_image_url&&/^https:\/\//.test(g.cover_image_url)){im.src=g.cover_image_url;im.alt="Pitch at "+(g.venue||"the venue")}
+  if(sle&&cap>0&&cap<=24){sle.innerHTML="";for(var k2=0;k2<cap;k2++){var s2=d.createElement("i");s2.style.setProperty("--i",k2);if(k2<bk)s2.className="f";sle.appendChild(s2)}}
+  ["game","pill","live"].forEach(function(id){var e=byId(id);if(e)e.style.display=""});
+  startTick();
+}
+function fillMore(list){
+  var box=byId("more"),ml=byId("mlist");if(!box||!ml)return;
+  ml.innerHTML="";
+  list.slice(0,4).forEach(function(g){
+    var cap=g.capacity||0,left=Math.max(0,cap-(g.booked||0)),tm=String(g.time||"").slice(0,5),
+        row=d.createElement("div"),wd=d.createElement("div"),tx=d.createElement("div"),go=d.createElement("a");
+    row.className="mg"+(left?"":" full");
+    wd.className="wd";var b=d.createElement("b");b.textContent=fmt(g.kick,{weekday:"short"}).toUpperCase();var sp=d.createElement("span");sp.textContent=fmt(g.kick,{day:"numeric",month:"short"});wd.appendChild(b);wd.appendChild(sp);
+    tx.className="tx";var t1=d.createElement("b");t1.textContent=g.title||"";var t2=d.createElement("small");t2.textContent=[tm,g.venue,g.format,"€"+Number(g.price||0).toFixed(2)].filter(Boolean).join(" · ");var t3=d.createElement("span");t3.className="lf";t3.textContent=left?spots(left)+" left":"Full";tx.appendChild(t1);tx.appendChild(t2);tx.appendChild(t3);
+    go.className="go";go.href=bookHref();go.textContent=left?"Book in app":"Join waitlist";
+    go.addEventListener("click",function(){track("more_game_click",{game:g.title||"",link_url:go.href,transport_type:"beacon"})});
+    row.appendChild(wd);row.appendChild(tx);row.appendChild(go);ml.appendChild(row);
+  });
+  box.hidden=!list.length;
+}
+function noGames(){
+  ["game","pill"].forEach(function(id){var e=byId(id);if(e)e.style.display="none"});
+  setT("livetxt","New games drop every week · get the app to hear first");
+  var lv=byId("live");if(lv)lv.style.display="";
+}
+(function loadLive(){
+  if(!window.fetch)return;
+  var today=fmt(Date.now(),{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),
+      H={apikey:SBK,"Content-Type":"application/json"},
+      cols="id,title,game_date,time,area,venue,format,level,price,capacity,host,surface,cover_image_url";
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(today))today=new Date().toISOString().slice(0,10);
+  Promise.all([
+    fetch(SB+"games?select="+cols+"&status=eq.upcoming&game_date=gte."+today+"&order=game_date.asc,time.asc",{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),
+    fetch(SB+"rpc/get_game_availability",{method:"POST",headers:H,body:"{}"}).then(function(r){return r.ok?r.json():[]}).catch(function(){return[]})
+  ]).then(function(res){
+    var av={};(res[1]||[]).forEach(function(a){av[a.game_id]=+a.booked_count||0});
+    var now=Date.now(),games=(res[0]||[]).filter(function(g){return !/demo/i.test(g.title||"")&&!/demo/i.test(g.venue||"")}).map(function(g){g.kick=kickOf(g);g.booked=av[g.id]||0;return g}).filter(function(g){return g.kick>now}).sort(function(a,b){return a.kick-b.kick});
+    if(!games.length){noGames();track("live_games",{count:0});return}
+    var main=games.filter(function(g){return (g.capacity||0)>(g.booked||0)})[0]||games[0];
+    fillMain(main);fillMore(games.filter(function(g){return g!==main}));
+    track("live_games",{count:games.length});
+  }).catch(function(){/* keep the built-in fallback card */});
+})();
 
 /* ---- real numbers only ---- */
 if(STATS.games>0||STATS.players>0){
