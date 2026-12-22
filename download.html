@@ -372,6 +372,10 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
 .mg .go{padding:10px 14px;border-radius:12px;background:var(--y);color:var(--n);font-weight:800;font-size:13px;white-space:nowrap}
 .mg.full .lf{color:var(--ml)}
 @media (max-width:420px){.mg{grid-template-columns:auto 1fr}.mg .go{grid-column:1/-1;text-align:center}}
+.web{display:flex;align-items:center;justify-content:center;gap:8px;max-width:540px;min-height:52px;margin-top:12px;padding:12px 20px;border-radius:15px;border:2px solid var(--y);color:var(--y);font-weight:900;font-size:16px;text-align:center}
+.web.dk{margin-top:18px;background:var(--y);color:var(--n)}
+.fin .web{margin:12px auto 0}
+@media(max-width:850px){.nav a.bk{display:inline;margin-left:auto}.nav{gap:14px}}
 </style>
 </head>
 
@@ -393,6 +397,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
       <a href="#story">How it works</a>
       <a href="#game">Next game</a>
       <a href="#faq">FAQ</a>
+      <a class="bk" href="book.html">Book online</a>
       <a class="nb mag" href="#download">Get the app</a>
     </nav>
   </div>
@@ -428,7 +433,8 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
           </a>
         </div>
 
-        <div class="ticks"><span>Free to download</span><span>Join solo</span><span>Book in the app</span></div>
+        <a class="web" href="book.html">Book online, no app needed <span aria-hidden="true">→</span></a>
+        <div class="ticks"><span>Free to download</span><span>Join solo</span><span>Book online or in the app</span></div>
         <p class="help"><b>On Android?</b> Tap Download APK, then Install. Android may ask you to allow installs from your browser. That’s normal: it’s a direct download, not a Play Store app.</p>
         <p class="iab"><b>Using Instagram?</b> Tap ⋯ and choose “Open in browser” first, or the Android download may not start.</p>
         <div class="qr"><div class="code" aria-hidden="true"></div><div><b>On a computer?</b>Scan with your phone camera and you’ll get the right download for your phone.</div></div>
@@ -511,6 +517,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
             <div class="cd" id="cd"><div><b>00</b><small>days</small></div><div><b>00</b><small>hrs</small></div><div><b>00</b><small>min</small></div><div><b>00</b><small>sec</small></div></div>
             <div class="sl" id="sl"></div>
             <p class="sc2"><span id="gJoined">8/12 players joined</span><em id="gLeft2">4 left</em></p>
+            <a class="web dk" id="gBook" href="book.html">Book this game online <span aria-hidden="true">→</span></a>
             <div class="dl">
               <a class="st ios pri mag" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" aria-label="Download PitchUP on the App Store"><svg aria-hidden="true"><use href="#ap"/></svg><span><small>Join in the app</small><b>App Store</b></span></a>
               <a class="st android mag" data-platform="android" href="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94" aria-label="Download the PitchUP Android APK"><svg aria-hidden="true"><use href="#an"/></svg><span><small>Join in the app</small><b>Android APK</b></span></a>
@@ -548,13 +555,13 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
         <div class="faq-list rv">
           <details><summary>What is PitchUP?</summary><p>A football app for Dublin. Find a game, take a spot, turn up and play. You can also host your own.</p></details>
           <details><summary>Do I need a team?</summary><p>No team, no problem. Join a game on your own. Got mates? Tell them to grab a spot too.</p></details>
-          <details><summary>What if I’m not very good?</summary><p>Every game shows its level before you book (Tuesday’s game in Coolock is Mixed). Pick one that suits you.</p></details>
-          <details><summary>What does it cost, and how do I pay?</summary><p>The app is free to download. Each game shows its price on the card before you book (Tuesday’s game is €7.99). You pay by card in the app, processed through Stripe.</p></details>
+          <details><summary>What if I’m not very good?</summary><p>Every game shows its level before you book. Pick one that suits you.</p></details>
+          <details><summary>What does it cost, and how do I pay?</summary><p>The app is free to download. Each game shows its price on the card before you book. You pay by card in the app or on the booking page, processed through Stripe.</p></details>
           <details><summary>What happens on the night?</summary><p>Check the game page for the venue and details, and use the game chat to say hello or sort a lift. Then turn up and play.</p></details>
           <details><summary>Can I run my own game?</summary><p>Yes. Host a game, invite players and keep track of bookings in PitchUP. Short a player? You can recruit people straight from the app.</p></details>
           <details><summary>Is it on iPhone and Android?</summary><p>iPhone users get it on the App Store. Android users can use the Android APK download link above.</p></details>
           <details><summary>Is the Android download safe to install?</summary><p>It’s the official PitchUP build, hosted on Expo. Because it isn’t a Play Store app, Android may ask you to allow installs from your browser. Open the link in Chrome, tap Install and accept the prompt.</p></details>
-          <details><summary>How can I contact PitchUP?</summary><p>Email <a href="mailto:contact@pitchup.life">contact@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup.dublin/">@pitchup.dublin</a>.</p></details>
+          <details><summary>How can I contact PitchUP?</summary><p>Email <a href="mailto:contact@pitchup.life">contact@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup_dublin/">@pitchup_dublin</a>.</p></details>
         </div>
       </div>
     </section>
@@ -571,6 +578,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
         <a class="st ios pri mag" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" aria-label="Download PitchUP on the App Store"><svg aria-hidden="true"><use href="#ap"/></svg><span><small>iPhone · free</small><b>App Store</b></span></a>
         <a class="st android mag" data-platform="android" href="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94" aria-label="Download the PitchUP Android APK"><svg aria-hidden="true"><use href="#an"/></svg><span><small>Android · free</small><b>Download APK</b></span></a>
       </div>
+      <div class="rv"><a class="web" href="book.html">Book online, no app needed <span aria-hidden="true">→</span></a></div>
       <div class="qr"><div class="code" aria-hidden="true"></div><div><b>On a computer?</b>Scan with your phone camera.</div></div>
     </div>
   </section>
@@ -583,7 +591,7 @@ footer{padding:38px 0 40px;background:var(--n3);border-top:1px solid var(--line)
     <div class="fl">
       <a href="mailto:contact@pitchup.life">Contact</a>
       <a href="https://pitchup.life/">Privacy policy</a>
-      <a href="https://www.instagram.com/pitchup.dublin/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a>
     </div>
     <p class="fc">© 2026 PitchUP. All rights reserved.</p>
   </div>
@@ -639,6 +647,7 @@ all("[data-platform]").forEach(function(a){
   a.addEventListener("click",function(){track(a.getAttribute("data-platform")+"_click",{link_url:a.href,transport_type:"beacon"})});
 });
 sl.addEventListener("click",function(){track("sticky_download_click",{link_url:sl.href,transport_type:"beacon"})});
+all('a[href^="book.html"]').forEach(function(a){a.addEventListener("click",function(){track("web_book_click",{link_url:a.href,transport_type:"beacon"})})});
 all(".nb").forEach(function(a){a.addEventListener("click",function(){track("header_cta_click")})});
 all("details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{question:x.querySelector("summary").textContent})})});
 
@@ -705,6 +714,7 @@ function fillMain(g){
       wd=fmt(g.kick,{weekday:"short"}),wl=fmt(g.kick,{weekday:"long"}),tm=String(g.time||"").slice(0,5),
       hr=+(tm.split(":")[0]||0),part=hr>=17?" night":(hr<12?" morning":" afternoon");
   KICK=g.kick;LIVE={place:pl,left:left};
+  var gb=byId("gBook");if(gb){gb.href="book.html?g="+encodeURIComponent(g.id);gb.textContent=left?"Book this game online →":"See this game →"}
   setT("pillTxt",wd+" "+tm+" · "+pl+" · "+(left?spots(left)+" left":"game full"));
   setT("gH",wl+part+" in "+pl+". "+(left?spots(left)+" left.":"Game full."));
   setT("gTitle",g.title||"");setT("gVenue",g.venue||"");
@@ -730,7 +740,7 @@ function fillMore(list){
     row.className="mg"+(left?"":" full");
     wd.className="wd";var b=d.createElement("b");b.textContent=fmt(g.kick,{weekday:"short"}).toUpperCase();var sp=d.createElement("span");sp.textContent=fmt(g.kick,{day:"numeric",month:"short"});wd.appendChild(b);wd.appendChild(sp);
     tx.className="tx";var t1=d.createElement("b");t1.textContent=g.title||"";var t2=d.createElement("small");t2.textContent=[tm,g.venue,g.format,"€"+Number(g.price||0).toFixed(2)].filter(Boolean).join(" · ");var t3=d.createElement("span");t3.className="lf";t3.textContent=left?spots(left)+" left":"Full";tx.appendChild(t1);tx.appendChild(t2);tx.appendChild(t3);
-    go.className="go";go.href=bookHref();go.textContent=left?"Book in app":"Join waitlist";
+    go.className="go";go.href="book.html?g="+encodeURIComponent(g.id);go.textContent=left?"Book":"View";
     go.addEventListener("click",function(){track("more_game_click",{game:g.title||"",link_url:go.href,transport_type:"beacon"})});
     row.appendChild(wd);row.appendChild(tx);row.appendChild(go);ml.appendChild(row);
   });
