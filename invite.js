@@ -19,6 +19,8 @@
   var from = text('f', 20), title = text('t', 50), venue = text('v', 60);
   var kick = parseInt(q.get('k'), 10) * 1000 || 0;
   var taken = number('n'), capacity = number('c');
+  var code = text('x', 12).replace(/[^A-Za-z0-9]/g, '').toUpperCase();
+  var id = text('g', 80);
   var game = !!(title && kick);
   var over = game && Date.now() > kick + 75 * 60000;
   var left = game && capacity !== null && taken !== null ? Math.max(capacity - taken, 0) : null;
@@ -62,6 +64,8 @@
     '#invite .iv-s.iv-you{background:#fff;border:3px solid var(--y);color:var(--n);font-size:11px;animation:you 1.6s ease-in-out infinite}' +
     '@keyframes you{50%{transform:scale(1.18)}}' +
     '#invite .iv-count{background:var(--y);padding:12px 20px;font-weight:900;text-align:center}' +
+    '#invite .iv-code{margin-top:22px;border:2px dashed var(--y);border-radius:16px;padding:14px;color:var(--md)}' +
+    '#invite .iv-code b{display:block;color:var(--y);font-size:34px;letter-spacing:.14em;user-select:all}' +
     '#invite .iv-btns{display:grid;gap:10px;margin-top:28px}' +
     '#invite .iv-btn{display:block;border-radius:16px;padding:16px;font-weight:900;font-size:17px;background:var(--y);color:var(--n)}' +
     '#invite .iv-btn.iv-alt{background:transparent;color:var(--w);border:1px solid var(--line)}' +
@@ -110,9 +114,19 @@
     });
     add(btns, a);
   }
-  if (!android) button(IOS, left === 0 || over || !game ? 'Get PitchUP on iPhone' : 'Claim your spot on iPhone', 'ios');
-  if (!apple) button(AND, 'Download for Android', 'android', !android);
-  add(box, btns, el('p', 'iv-after', 'Free to download. Come on your own, no team needed.' + (game && !over ? ' Then open the game and book.' : '')));
+  // Booking on the website comes first: it works on any phone and needs nothing installed.
+  var canBook = !!id && !over && left !== 0;
+  if (canBook) button('book.html?g=' + encodeURIComponent(id) + (code ? '&x=' + code : ''), 'Book here, no app needed', 'web');
+  if (!android) button(IOS, left === 0 || over || !game ? 'Get PitchUP on iPhone' : 'Claim your spot on iPhone', 'ios', canBook);
+  if (!apple) button(AND, 'Download for Android', 'android', canBook || !android);
+  add(box, btns, el('p', 'iv-after', canBook ? 'Come on your own, no team needed. Book on this page, or get the app for chat alerts and friends.'
+    : 'Free to download. Come on your own, no team needed.' + (game && !over ? ' Then open the game and book.' : '')));
+
+  if (code && !over && !canBook) {
+    var pass = el('div', 'iv-code');
+    add(pass, el('span', '', 'Invite only. In the app, tap “Got an invite code?”'), el('b', '', code));
+    box.insertBefore(pass, btns);
+  }
 
   add(section, box);
   hero.parentNode.insertBefore(section, hero);
