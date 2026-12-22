@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Book a game · PitchUP</title>
+<meta name="description" content="Book your place in a social football game in Dublin. No team needed, no app needed.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{--n:#101b33;--y:#f4f537;--bg:#f3f4f7;--m:#59677d;--line:#eef0f5;--g:#2f6b4f;--r:#b93c50}
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  body{background:var(--bg);color:var(--n);font-family:Archivo,Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;padding-bottom:48px}
+  a{color:inherit}
+  header{background:var(--n);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center}
+  header a{text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.04em}
+  header a span{color:var(--y)}
+  header button{background:none;border:0;color:#c3cde2;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
+  main{max-width:520px;margin:0 auto;display:grid;gap:12px;padding:0 12px}
+  .hero{background:var(--n);color:#fff;margin:0 -12px;padding:12px 20px 26px;border-radius:0 0 26px 26px}
+  .pill{display:inline-block;background:var(--y);color:var(--n);border-radius:99px;padding:4px 12px;font-weight:900;font-size:13px}
+  .hero .time{font-size:56px;font-weight:900;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
+  .hero .day{font-weight:700;color:#c3cde2}
+  h1{font-size:28px;font-weight:900;letter-spacing:-.02em;line-height:1.1;margin-top:8px}
+  .hero p{color:#c3cde2}
+  .card{background:#fff;border-radius:20px;padding:18px;animation:up .45s cubic-bezier(.2,.8,.2,1) both}
+  .card.navy{background:var(--n);color:#fff}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}}
+  h2{font-size:19px;font-weight:900;margin-bottom:10px}
+  .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .muted{color:var(--m);font-size:14px}
+  .navy .muted{color:#c3cde2}
+  .pitch{position:relative;background:var(--g);border-radius:16px;padding:16px 10px;margin-top:4px}
+  .pitch:before{content:"";position:absolute;left:50%;top:10px;bottom:10px;width:2px;background:rgba(255,255,255,.3)}
+  .pitch:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-33px 0 0 -33px;border:2px solid rgba(255,255,255,.3);border-radius:50%}
+  .spots{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:12px;justify-items:center}
+  .spot{width:36px;height:36px;border-radius:50%;border:2px dashed rgba(255,255,255,.8);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px}
+  .spot.on{background:#fff;border:2px solid #fff;color:var(--n);animation:pop .4s cubic-bezier(.3,1.6,.5,1) both}
+  .spot.you{background:var(--y)}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  .names{margin-top:10px;font-size:14px;color:var(--m)}
+  label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+  input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d9dee8;border-radius:14px;background:#fff;color:var(--n)}
+  button.btn,a.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:900;font-size:16px;min-height:52px;line-height:22px;padding:15px;border-radius:16px;border:0;background:var(--y);color:var(--n);cursor:pointer;margin-top:12px;transition:transform .12s}
+  .btn:active{transform:scale(.97)}
+  .btn.dark{background:var(--n);color:#fff}
+  .btn.quiet{background:#fff;border:1px solid #d9dee8;color:var(--n)}
+  .navy .btn.quiet{background:transparent;border-color:rgba(255,255,255,.25);color:#fff}
+  .btn[disabled]{opacity:.55;cursor:default}
+  .link{background:none;border:0;font:inherit;font-size:14px;color:var(--m);text-decoration:underline;cursor:pointer;min-height:44px;width:100%}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .msg{border-radius:14px;padding:12px 14px;font-size:14px;font-weight:700;margin-top:10px;background:#fbfbd6}
+  .msg.bad{background:#fdecef;color:var(--r)}
+  .chat{max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}
+  .bubble{align-self:flex-start;background:var(--bg);border-radius:16px;padding:8px 12px;max-width:85%;overflow-wrap:anywhere}
+  .bubble.me{align-self:flex-end;background:var(--n);color:#fff}
+  .bubble b{display:block;font-size:12px;opacity:.7}
+  .send{display:flex;gap:8px;margin-top:10px}
+  .send .btn{width:auto;margin:0;min-height:48px;padding:12px 18px}
+  .games{display:block;text-decoration:none}
+  .foot{text-align:center;color:var(--m);font-size:13px;padding:8px}
+  .load{height:120px;border-radius:20px;background:#e3e7ef;animation:breathe 1.2s ease-in-out infinite alternate}
+  @keyframes breathe{to{opacity:.45}}
+  :focus-visible{outline:3px solid #6b7cff;outline-offset:2px}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><a href="book.html">PITCH<span>UP</span></a><button id="signout" type="button" hidden>Sign out</button></header>
+<main id="app" aria-live="polite"><div class="load" style="margin-top:12px"></div><div class="load"></div></main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+(function () {
+  'use strict';
+  // Both keys are the public ones, already shipped inside the app. Never put a secret key here.
+  var SUPABASE_URL = 'https://serybtndcyzzsfuuzpwn.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_-oQfZ2xr3gu1RktoIBJ_Nw_z7oHR8kz';
+  var STRIPE_KEY = 'pk_live_51UVycxF2aU2AkrUqWdpR49oJ46QcEIITI0Zk8LDhrjrLWSwsTUL00dxkR0yL6UpstVBRbz7lDiE06nKJuCvLmueV00lDexGX9N';
+  var APP_STORE = 'https://apps.apple.com/ie/app/pitchup-local-football/id6834001144';
+
+  var app = document.getElementById('app');
+  var signOutButton = document.getElementById('signout');
+  if (!window.supabase) { app.textContent = 'The page could not load. Check your connection and refresh.'; return; }
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  var params = new URLSearchParams(location.search);
+  var gameId = params.get('g') || '';
+  var code = (params.get('x') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
+  var returned = params.get('payment_intent_client_secret');
+  // The bank's return details must not stay in the address, where analytics or a copied link would pick them up.
+  if (returned) history.replaceState(null, '', 'book.html?g=' + encodeURIComponent(gameId) + (code ? '&x=' + code : ''));
+  var user = null, details = null, notice = '', chatTimer = 0, renderId = 0;
+
+  /* Everything from the server or a link is added as text, never as HTML. */
+  function h(tag, props) {
+    var node = document.createElement(tag);
+    Object.keys(props || {}).forEach(function (key) {
+      var value = props[key];
+      if (value === undefined || value === null || value === false) return;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key.slice(0, 2) === 'on') node.addEventListener(key.slice(2), value);
+      else node.setAttribute(key, value === true ? '' : value);
+    });
+    for (var i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(function (child) {
+        if (child || child === 0) node.appendChild(typeof child === 'object' ? child : document.createTextNode(child));
+      });
+    }
+    return node;
+  }
+  function show(nodes) {
+    app.textContent = '';
+    [].concat(nodes).forEach(function (node) { if (node) app.appendChild(node); });
+    app.appendChild(h('div', { class: 'foot' },
+      'Questions? ', h('a', { href: 'https://instagram.com/pitchup_dublin', text: '@pitchup_dublin' }),
+      ' · ', h('a', { href: 'https://pitchup.life/', text: 'Privacy' })));
+  }
+  function message(node, text, bad) {
+    node.textContent = text || '';
+    node.className = 'msg' + (bad ? ' bad' : '');
+    node.hidden = !text;
+  }
+  function words(error) {
+    return (error && error.message) || 'Something went wrong. Please try again.';
+  }
+  // Same Google Analytics property as the download page. Loaded only once sign-in details have left the address.
+  function analytics() {
+    var id = 'G-1KHSZJMJ2T';
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id, { page_location: location.origin + location.pathname + (gameId ? '?g=' + encodeURIComponent(gameId) : '') });
+    document.head.appendChild(h('script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=' + id }));
+  }
+  function track(name) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, { transport_type: 'beacon' });
+  }
+
+  /* ---------- Dates are Irish time, whatever the visitor's clock says ---------- */
+  function dublinOffset(ms) {
+    var parts = {};
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Dublin', hour12: false, year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' })
+      .formatToParts(new Date(ms)).forEach(function (p) { parts[p.type] = Number(p.value); });
+    return Date.UTC(parts.year, parts.month - 1, parts.day, parts.hour % 24, parts.minute) - Math.floor(ms / 60000) * 60000;
+  }
+  function kickoffOf(game) {
+    var time = /(\d{1,2}):(\d{2})\s*([AaPp][Mm])?/.exec(game.time || '');
+    var hour = time ? Number(time[1]) : 0;
+    if (time && time[3]) hour = (hour % 12) + (time[3].toLowerCase() === 'pm' ? 12 : 0);
+    var day = game.game_date ||
+      new Date(Date.now() + Number(game.day_offset || 0) * 86400000).toLocaleDateString('en-CA', { timeZone: 'Europe/Dublin' });
+    var d = day.split('-').map(Number);
+    var guess = Date.UTC(d[0], d[1] - 1, d[2], hour, time ? Number(time[2]) : 0);
+    return guess - dublinOffset(guess);
+  }
+  function dublin(ms, options) {
+    return new Intl.DateTimeFormat('en-IE', Object.assign({ timeZone: 'Europe/Dublin' }, options)).format(new Date(ms));
+  }
+  function dayText(ms) { return dublin(ms, { weekday: 'long', day: 'numeric', month: 'long' }); }
+  function timeText(ms) { return dublin(ms, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); }
+  function money(n) { return '€' + Number(n).toFixed(2); }
+
+  /* ---------- Loading ---------- */
+  async function start() {
+    var session = (await sb.auth.getSession()).data.session;
+    user = session ? session.user : null;
+    signOutButton.hidden = !user;
+    analytics();
+    if (!gameId) return listGames();
+    if (user) await ensureProfile();
+    await load();
+    if (returned && user) await finishRedirect();
+  }
+
+  signOutButton.addEventListener('click', async function () {
+    // Only this browser: the default would also sign them out of the app on their phone.
+    await sb.auth.signOut({ scope: 'local' });
+    location.reload();
+  });
+
+  async function ensureProfile() {
+    var meta = user.user_metadata || {};
+    var name = String(meta.display_name || meta.full_name || meta.name || localStorage.getItem('pitchup_name') || '').trim().slice(0, 50);
+    if (!name) return;
+    if (!meta.display_name) {
+      var updated = await sb.auth.updateUser({ data: { display_name: name } });
+      if (updated.data.user) user = updated.data.user;
+    }
+    // Never overwrites a profile made in the app.
+    await sb.from('pitchup_social_players').upsert({ id: user.id, display_name: name }, { onConflict: 'id', ignoreDuplicates: true });
+  }
+
+  async function load() {
+    if (user && code) await sb.rpc('pitchup_redeem_invite', { p_code: code });
+    var result = await sb.rpc('pitchup_game_details', { p_game_id: gameId });
+    if (result.error) return unavailable();
+    details = result.data;
+    render();
+  }
+
+  function unavailable() {
+    clearInterval(chatTimer);
+    var locked = code && !user;
+    show([
+      h('div', { class: 'card', style: 'margin-top:12px' },
+        h('h2', { text: locked ? 'This one is invite only' : 'This game isn’t available' }),
+        h('p', { class: 'muted', text: locked ? 'Sign in to open it with your invite.' : 'It may have been removed, or it is private.' }),
+        h('a', { class: 'btn', href: 'book.html', text: 'See open games' })),
+      locked ? signInCard() : null,
+    ]);
+  }
+
+  async function listGames() {
+    var result = await sb.from('games').select('id,title,venue,area,game_date,day_offset,time,price,format,status').eq('status', 'upcoming');
+    var games = (result.data || [])
+      .map(function (g) { return { game: g, at: kickoffOf(g) }; })
+      .filter(function (g) { return g.at > Date.now(); })
+      .sort(function (a, b) { return a.at - b.at; });
+    show([
+      h('div', { class: 'hero' }, h('h1', { text: 'Open games' }), h('p', { text: 'Come on your own. No team needed, no app needed.' })),
+      result.error ? h('div', { class: 'card', text: 'Games could not be loaded. Refresh to try again.' }) : null,
+      !result.error && !games.length ? h('div', { class: 'card', text: 'No games open right now. Check back soon.' }) : null,
+    ].concat(games.map(function (item) {
+      var g = item.game;
+      return h('a', { class: 'card games', href: 'book.html?g=' + encodeURIComponent(g.id) },
+        h('div', { class: 'row' }, h('b', { text: dayText(item.at) + ' · ' + timeText(item.at) }), h('span', { class: 'pill', text: g.price > 0 ? money(g.price) : 'Free' })),
+        h('h2', { text: g.title, style: 'margin:8px 0 2px' }),
+        h('p', { class: 'muted', text: [g.venue, g.area, g.format].filter(Boolean).join(' · ') }));
+    })));
+  }
+
+  /* ---------- The game ---------- */
+  function render() {
+    clearInterval(chatTimer);
+    var mine = ++renderId;
+    var game = details.game;
+    var at = kickoffOf(game);
+    var taken = Number(game.taken), capacity = Number(game.capacity);
+    var left = Math.max(capacity - taken, 0);
+    var cancelled = game.status === 'cancelled';
+    var over = game.status === 'finished' || Date.now() > at;
+    var joined = !!details.joined;
+    var roster = details.roster || [];
+    document.title = game.title + ' · PitchUP';
+
+    var status = cancelled ? 'Cancelled' : over ? 'Kicked off' : joined ? 'You’re in ✓' : left === 0 ? 'Full' : left === 1 ? '1 spot left' : left + ' spots left';
+    var spots = [];
+    for (var i = 0; i < capacity && i < 30; i++) {
+      var player = roster[i];
+      var on = i < taken;
+      spots.push(h('div', {
+        class: 'spot' + (on ? ' on' : '') + (player && player.is_you ? ' you' : ''),
+        style: on ? 'animation-delay:' + i * 40 + 'ms' : null,
+        title: player ? player.display_name : null,
+        text: on ? (player ? initials(player.display_name) : '') : '+',
+      }));
+    }
+
+    show([
+      h('div', { class: 'hero' },
+        h('span', { class: 'pill', text: status }),
+        h('div', { class: 'time', text: timeText(at) }),
+        h('div', { class: 'day', text: dayText(at) }),
+        h('h1', { text: game.title }),
+        h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') })),
+      notice ? h('div', { class: 'msg', text: notice }) : null,
+      cancelled ? h('div', { class: 'card' }, h('h2', { text: 'This game has been cancelled' }), h('p', { class: 'muted', text: game.cancellation_reason || 'This game will not go ahead.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
+      joined && !cancelled ? bookedCard(game, at, over) : null,
+      !joined && !cancelled && (over || left === 0) ? h('div', { class: 'card' }, h('h2', { text: over ? 'This game has started' : 'Every spot is taken' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
+      !joined && !cancelled && !over && left > 0 ? (user ? payCard(game) : signInCard(game)) : null,
+      h('div', { class: 'card' },
+        h('div', { class: 'row' }, h('h2', { text: 'Who’s going' }), h('span', { class: 'muted', text: taken + ' of ' + capacity })),
+        h('div', { class: 'pitch' }, h('div', { class: 'spots' }, spots)),
+        roster.length && joined
+          ? h('p', { class: 'names', text: roster.map(function (p) { return p.is_you ? 'You' : p.display_name.split(' ')[0]; }).join(', ') })
+          : h('p', { class: 'names', text: 'Teams are picked on the night.' })),
+      joined && !cancelled ? chatCard() : null,
+      h('div', { class: 'card' },
+        h('h2', { text: 'Good to know' }),
+        h('p', { text: [game.format, game.level, game.surface].filter(Boolean).join(' · ') }),
+        game.facilities && game.facilities.length ? h('p', { class: 'muted', text: game.facilities.filter(Boolean).join(' · ') }) : null,
+        joined && game.arrival_instructions ? h('p', { class: 'muted', text: game.arrival_instructions }) : null,
+        h('p', { class: 'muted', text: 'Arrive 10 minutes early. Bring water and the right boots.' }),
+        h('a', { class: 'btn quiet', target: '_blank', rel: 'noopener', href: mapsLink(game), text: 'Directions' })),
+      h('div', { class: 'card navy' },
+        h('h2', { text: 'There’s more in the app' }),
+        h('p', { class: 'muted', text: 'Friends, player votes, the leaderboard and alerts when a new game opens.' + (joined ? ' Sign in with ' + (user && user.email) + ' and this booking is already there.' : '') }),
+        h('a', { class: 'btn', href: APP_STORE, text: 'Get PitchUP', onclick: function () { track('web_get_app'); } })),
+      joined && !over && !cancelled ? cancelLink(game, at) : null,
+    ]);
+    if (joined && !cancelled) startChat(mine);
+  }
+
+  function initials(name) {
+    return String(name || 'P').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
+  }
+  function mapsLink(game) {
+    var where = game.latitude && game.longitude
+      ? game.latitude + ',' + game.longitude
+      : [game.venue, game.venue_address, game.venue_eircode || game.area].filter(Boolean).join(', ');
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(where);
+  }
+
+  function bookedCard(game, at, over) {
+    function calendar() {
+      function stamp(ms) { return new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+      function safe(text) { return String(text || '').replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, ' '); }
+      var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PitchUP//EN', 'BEGIN:VEVENT', 'UID:' + gameId + '@pitchup.life',
+        'DTSTAMP:' + stamp(Date.now()), 'DTSTART:' + stamp(at), 'DTEND:' + stamp(at + 3600000),
+        'SUMMARY:' + safe(game.title), 'LOCATION:' + safe(game.venue), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+      var link = h('a', { href: URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })), download: 'pitchup-game.ics' });
+      document.body.appendChild(link); link.click(); link.remove();
+    }
+    return h('div', { class: 'card navy' },
+      h('h2', { text: over ? 'You’re on the team sheet' : 'You’re in' }),
+      h('p', { class: 'muted', text: 'A confirmation is on its way to ' + (user.email || 'your email') + '.' }),
+      h('div', { class: 'two' },
+        h('a', { class: 'btn', target: '_blank', rel: 'noopener', href: mapsLink(game), text: 'Directions' }),
+        h('button', { class: 'btn quiet', type: 'button', onclick: calendar, text: 'Add to calendar' })));
+  }
+
+  /* ---------- Sign in: a code by email, no password ---------- */
+  function signInCard(game) {
+    var box = h('div', { class: 'card' });
+    var note = h('div', { class: 'msg', hidden: true });
+    var name = h('input', { id: 'name', autocomplete: 'name', maxlength: 50, placeholder: 'e.g. Sean Murphy' });
+    var email = h('input', { id: 'email', type: 'email', autocomplete: 'email', placeholder: 'you@example.com' });
+    name.value = localStorage.getItem('pitchup_name') || '';
+
+    function askEmail() {
+      var send = h('button', { class: 'btn', type: 'submit', text: 'Email me a code' });
+      var google = h('button', { class: 'btn quiet', type: 'button', text: 'Continue with Google', onclick: async function () {
+        var back = location.href.split('#')[0];
+        var result = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
+        if (result.error) message(note, words(result.error), true);
+      } });
+      box.textContent = '';
+      box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
+        event.preventDefault();
+        var who = name.value.trim(), to = email.value.trim();
+        if (!who) return message(note, 'Add your name so the others know who’s coming.', true);
+        if (!/^\S+@\S+\.\S+$/.test(to)) return message(note, 'Check your email address.', true);
+        send.disabled = true; message(note, '');
+        localStorage.setItem('pitchup_name', who.slice(0, 50));
+        var result = await sb.auth.signInWithOtp({ email: to, options: { shouldCreateUser: true, data: { display_name: who.slice(0, 50) }, emailRedirectTo: location.href.split('#')[0] } });
+        send.disabled = false;
+        if (result.error) return message(note, words(result.error), true);
+        track('web_code_sent');
+        askCode(to);
+      } },
+        h('h2', { text: game && game.price > 0 ? 'Book your spot · ' + money(game.price) : 'Book your spot' }),
+        h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account.' }),
+        h('label', { for: 'name', text: 'Your name' }), name,
+        h('label', { for: 'email', text: 'Email' }), email,
+        send, google, note));
+    }
+
+    function askCode(to) {
+      var input = h('input', { id: 'code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 10 });
+      var go = h('button', { class: 'btn', type: 'submit', text: 'Confirm' });
+      box.textContent = '';
+      box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
+        event.preventDefault();
+        go.disabled = true; message(note, '');
+        var result = await sb.auth.verifyOtp({ email: to, token: input.value.replace(/\s/g, ''), type: 'email' });
+        if (result.error) { go.disabled = false; return message(note, 'That code didn’t work. Check the newest email.', true); }
+        user = result.data.user;
+        signOutButton.hidden = false;
+        await ensureProfile();
+        await load();
+      } },
+        h('h2', { text: 'Check your email' }),
+        h('p', { class: 'muted', text: 'We sent a code to ' + to + '. Check spam too.' }),
+        h('label', { for: 'code', text: 'Code' }), input,
+        go,
+        h('button', { class: 'link', type: 'button', text: 'Use a different email', onclick: askEmail }),
+        note));
+      input.focus();
+    }
+
+    askEmail();
+    return box;
+  }
+
+  /* ---------- Paying ---------- */
+  function payCard(game) {
+    var free = !(game.price > 0) || details.is_host;
+    var note = h('div', { class: 'msg', hidden: true });
+    var slot = h('div', { style: 'margin-top:8px' });
+    var button = h('button', { class: 'btn', type: 'button', text: free ? 'Book my free place' : 'Book and pay ' + money(game.price) });
+    var stripe = null, elements = null;
+
+    button.addEventListener('click', async function () {
+      button.disabled = true; message(note, '');
+      try {
+        if (free) return await saveBooking(false);
+        if (!elements) {
+          var intent = await sb.functions.invoke('create-payment-intent-v3', { body: { gameId: gameId } });
+          if (intent.error) {
+            var detail = intent.error.context && intent.error.context.json ? await intent.error.context.json().catch(function () { return null; }) : null;
+            throw new Error((detail && detail.error) || 'Payment could not be started.');
+          }
+          stripe = window.Stripe(STRIPE_KEY);
+          elements = stripe.elements({ clientSecret: intent.data.clientSecret, appearance: { variables: { colorPrimary: '#101b33', borderRadius: '14px' } } });
+          elements.create('payment').mount(slot);
+          button.textContent = 'Pay ' + money(intent.data.finalPrice);
+          if (intent.data.promotionApplied) message(note, intent.data.discountPercent + '% off applied.');
+          button.disabled = false;
+          track('web_checkout');
+          return;
+        }
+        var paid = await stripe.confirmPayment({ elements: elements, confirmParams: { return_url: location.href.split('#')[0] }, redirect: 'if_required' });
+        if (paid.error) throw new Error(paid.error.message);
+        if (paid.paymentIntent.status !== 'succeeded') return waiting();
+        await saveBooking(true);
+      } catch (error) {
+        message(note, words(error), true);
+        button.disabled = false;
+      }
+    });
+
+    return h('div', { class: 'card' },
+      h('h2', { text: 'Book your spot' }),
+      h('p', { class: 'muted', text: 'Booking as ' + user.email }),
+      slot, note, button,
+      h('p', { class: 'muted', style: 'margin-top:10px', text: 'Cancel more than 24 hours before kick-off for a full refund.' }));
+  }
+
+  async function saveBooking(paid) {
+    var result = await sb.from('bookings').insert({ user_id: user.id, game_id: gameId });
+    if (result.error && !/already joined|duplicate/i.test(result.error.message)) {
+      if (paid) return waiting();
+      throw result.error;
+    }
+    track('web_booked');
+    emailAbout('send-booking-confirmation', {});
+    notice = '';
+    await load();
+    window.scrollTo(0, 0);
+  }
+
+  // Money has moved but the place isn't showing yet. The payment webhook finishes the job.
+  function waiting() {
+    clearInterval(chatTimer);
+    var mine = ++renderId, tries = 0;
+    show(h('div', { class: 'card', style: 'margin-top:12px' },
+      h('h2', { text: 'Payment received, saving your place' }),
+      h('p', { text: 'Don’t pay again. You’ll get an email within a few minutes, either confirming your place or your refund.' })));
+    var timer = setInterval(async function () {
+      if (mine !== renderId || ++tries > 60) return clearInterval(timer);
+      var check = await sb.rpc('pitchup_game_details', { p_game_id: gameId });
+      if (check.data && check.data.joined) { clearInterval(timer); details = check.data; render(); }
+    }, 5000);
+  }
+
+  // Some banks send the player away and back again.
+  async function finishRedirect() {
+    var intent = (await window.Stripe(STRIPE_KEY).retrievePaymentIntent(returned)).paymentIntent;
+    returned = null;
+    if (!details || details.joined || !intent) return;
+    if (intent.status === 'succeeded') await saveBooking(true);
+    else if (intent.status === 'processing') waiting();
+    else { notice = 'The payment didn’t go through. Nothing was taken.'; render(); }
+  }
+
+  function emailAbout(name, extra) {
+    var game = details.game, at = kickoffOf(game), meta = user.user_metadata || {};
+    var body = Object.assign({
+      email: user.email,
+      playerName: meta.display_name || meta.full_name || String(user.email).split('@')[0],
+      gameTitle: game.title,
+      gameDate: dublin(at, { weekday: 'short', day: 'numeric', month: 'short' }),
+      gameTime: game.time,
+      venue: game.venue,
+    }, extra);
+    sb.functions.invoke(name, { body: body }).catch(function () {});
+  }
+
+  function cancelLink(game, at) {
+    var refund = at - Date.now() > 86400000;
+    var box = h('div', {});
+    function ask() {
+      box.textContent = '';
+      box.appendChild(h('button', { class: 'link', type: 'button', text: 'Can’t make it? Cancel your place', onclick: confirm }));
+    }
+    function confirm() {
+      var note = h('div', { class: 'msg bad', hidden: true });
+      var yes = h('button', { class: 'btn dark', type: 'button', text: 'Yes, cancel', onclick: async function () {
+        yes.disabled = true;
+        var result = await sb.rpc('pitchup_cancel_game_place', { p_game_id: gameId });
+        if (result.error) { yes.disabled = false; return message(note, words(result.error), true); }
+        emailAbout('send-booking-cancellation', { refundEligible: refund });
+        notice = 'Your place has been cancelled.';
+        await load();
+        window.scrollTo(0, 0);
+      } });
+      box.textContent = '';
+      box.appendChild(h('div', { class: 'card' },
+        h('h2', { text: 'Cancel your place?' }),
+        h('p', { class: 'muted', text: !(game.price > 0) ? 'Your place is released straight away.' : refund ? 'You’re due a full refund.' : 'It’s under 24 hours to kick-off, so there’s no refund.' }),
+        note, yes, h('button', { class: 'btn quiet', type: 'button', text: 'Keep my place', onclick: ask })));
+    }
+    ask();
+    return box;
+  }
+
+  /* ---------- Game chat ---------- */
+  var chatList = null;
+  function chatCard() {
+    chatList = h('div', { class: 'chat' }, h('p', { class: 'muted', text: 'Loading chat…' }));
+    var input = h('input', { 'aria-label': 'Message the game', placeholder: 'Message the game', maxlength: 500 });
+    var send = h('button', { class: 'btn', type: 'submit', text: 'Send' });
+    var note = h('div', { class: 'msg bad', hidden: true });
+    return h('div', { class: 'card' },
+      h('h2', { text: 'Game chat' }),
+      chatList,
+      h('form', { class: 'send', onsubmit: async function (event) {
+        event.preventDefault();
+        var text = input.value.trim();
+        if (!text) return;
+        send.disabled = true; message(note, '');
+        var result = await sb.from('game_messages').insert({ game_id: gameId, sender_id: user.id, message: text });
+        send.disabled = false;
+        if (result.error) return message(note, 'Message not sent. Try again.', true);
+        input.value = '';
+        refreshChat(renderId);
+      } }, input, send),
+      note,
+      h('p', { class: 'muted', style: 'margin-top:8px', text: 'Replies show here while this page is open.' }));
+  }
+
+  var chatSeen = '';
+  function startChat(mine) {
+    chatSeen = '';
+    refreshChat(mine);
+    chatTimer = setInterval(function () { if (!document.hidden) refreshChat(mine); }, 4000);
+  }
+
+  async function refreshChat(mine) {
+    var list = chatList;
+    var result = await sb.from('game_messages').select('id,sender_id,message,created_at').eq('game_id', gameId).order('created_at', { ascending: false }).limit(100);
+    if (mine !== renderId || result.error) return;
+    var rows = result.data.slice().reverse();
+    var seen = rows.length + ':' + (rows.length ? rows[rows.length - 1].id : '');
+    if (seen === chatSeen) return;
+    var follow = !chatSeen || list.scrollHeight - list.scrollTop - list.clientHeight < 60;
+    chatSeen = seen;
+    var names = {};
+    (details.roster || []).forEach(function (p) { names[p.user_id] = p.display_name; });
+    list.textContent = '';
+    if (!rows.length) list.appendChild(h('p', { class: 'muted', text: 'Quiet so far. Say hello.' }));
+    rows.forEach(function (row) {
+      var mineToo = row.sender_id === user.id;
+      list.appendChild(h('div', { class: 'bubble' + (mineToo ? ' me' : '') },
+        h('b', { text: (mineToo ? 'You' : names[row.sender_id] || 'PitchUP') + ' · ' + timeText(row.created_at) }),
+        row.message));
+    });
+    if (follow) list.scrollTop = list.scrollHeight;
+  }
+
+  start().catch(function () {
+    show(h('div', { class: 'card', style: 'margin-top:12px', text: 'Something went wrong. Refresh the page to try again.' }));
+  });
+})();
+</script>
+</body>
+</html>
