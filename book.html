@@ -90,6 +90,14 @@
   var gameId = params.get('g') || '';
   var code = (params.get('x') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 12);
   var returned = params.get('payment_intent_client_secret');
+  // Present when someone arrives from an invite. Anyone can edit a link, so these are length-limited and only shown as text.
+  var invited = params.get('i') === '1';
+  function fromLink(key, max) { return invited ? (params.get(key) || '').replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
+  var from = fromLink('f', 20);
+  var AND = 'https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94';
+  var android = /android/i.test(navigator.userAgent);
+  // Google refuses to sign people in inside another app's browser, so the button is left out there.
+  var inApp = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
   // The bank's return details must not stay in the address, where analytics or a copied link would pick them up.
   if (returned) history.replaceState(null, '', 'book.html?g=' + encodeURIComponent(gameId) + (code ? '&x=' + code : ''));
   var user = null, details = null, notice = '', chatTimer = 0, renderId = 0;
@@ -170,6 +178,7 @@
     user = session ? session.user : null;
     signOutButton.hidden = !user;
     analytics();
+    if (invited) track('invite_open');
     if (!gameId) return listGames();
     if (user) await ensureProfile();
     await load();
@@ -205,7 +214,15 @@
   function unavailable() {
     clearInterval(chatTimer);
     var locked = code && !user;
+    // A private game can't be read before sign-in, so the preview comes from the invite itself.
+    var title = locked ? fromLink('t', 50) : '', kick = Number(fromLink('k', 12)) * 1000;
     show([
+      title && kick ? h('div', { class: 'hero' },
+        h('span', { class: 'pill', text: from ? from + ' invited you' : 'You’re invited' }),
+        h('div', { class: 'time', text: timeText(kick) }),
+        h('div', { class: 'day', text: dayText(kick) }),
+        h('h1', { text: title }),
+        h('p', { text: fromLink('v', 60) })) : null,
       h('div', { class: 'card', style: 'margin-top:12px' },
         h('h2', { text: locked ? 'This one is invite only' : 'This game isn’t available' }),
         h('p', { class: 'muted', text: locked ? 'Sign in to open it with your invite.' : 'It may have been removed, or it is private.' }),
@@ -262,6 +279,7 @@
 
     show([
       h('div', { class: 'hero' },
+        from && !joined ? h('p', { text: from + ' invited you', style: 'margin:0 0 8px;font-weight:700' }) : null,
         h('span', { class: 'pill', text: status }),
         h('div', { class: 'time', text: timeText(at) }),
         h('div', { class: 'day', text: dayText(at) }),
@@ -289,7 +307,7 @@
       h('div', { class: 'card navy' },
         h('h2', { text: 'There’s more in the app' }),
         h('p', { class: 'muted', text: 'Friends, player votes, the leaderboard and alerts when a new game opens.' + (joined ? ' Sign in with ' + (user && user.email) + ' and this booking is already there.' : '') }),
-        h('a', { class: 'btn', href: APP_STORE, text: 'Get PitchUP', onclick: function () { track('web_get_app'); } })),
+        h('a', { class: 'btn', href: android ? AND : APP_STORE, text: 'Get PitchUP', onclick: function () { track('web_get_app'); } })),
       joined && !over && !cancelled ? cancelLink(game, at) : null,
     ]);
     if (joined && !cancelled) startChat(mine);
@@ -356,7 +374,7 @@
         h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account.' }),
         h('label', { for: 'name', text: 'Your name' }), name,
         h('label', { for: 'email', text: 'Email' }), email,
-        send, google, note));
+        send, inApp ? null : google, note));
     }
 
     function askCode(to) {

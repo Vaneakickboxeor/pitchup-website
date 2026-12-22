@@ -3,6 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* An invite to a game opens straight on booking that game. */
+(function(){var q=new URLSearchParams(location.search);if(q.get("i")==="1"&&q.get("g"))location.replace("book.html"+location.search)})();
+</script>
 <meta name="theme-color" content="#101b33">
 
 <title>PitchUP — Football in Dublin. No team needed.</title>
