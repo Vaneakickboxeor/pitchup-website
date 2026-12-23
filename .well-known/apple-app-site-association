@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["V2SQ4QZXPP.com.vaniusa4455.pitchup"],
+        "components": [{ "/": "/download.html", "?": { "i": "1", "g": "?*" } }]
+      }
+    ]
+  }
+}
