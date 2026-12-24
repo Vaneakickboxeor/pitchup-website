@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Book a game · PitchUP</title>
-<meta name="description" content="Book your place in a social football game in Dublin. No team needed, no app needed.">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap" rel="stylesheet">
+<title>Play football in Dublin · PitchUP</title>
+<meta name="description" content="Social football in Dublin. Come on your own, get a team, and get 20% off your first game.">
+<link rel="preload" as="image" href="assets/hero-goal.jpg">
 <style>
+  @font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+  @font-face{font-family:Archivo;src:url(assets/archivo-italic.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
   :root{--n:#101b33;--y:#f4f537;--bg:#f3f4f7;--m:#59677d;--line:#eef0f5;--g:#2f6b4f;--r:#b93c50}
   *{box-sizing:border-box;margin:0;padding:0}
   [hidden]{display:none!important}
@@ -64,6 +66,36 @@
   @keyframes breathe{to{opacity:.45}}
   :focus-visible{outline:3px solid #6b7cff;outline-offset:2px}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  /* ---- front page ---- */
+  .front{margin:0 -12px;background:var(--n);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;position:relative}
+  .front .pic{display:block;width:100%;height:min(41vh,330px);object-fit:cover;object-position:50% 12%}
+  .front .in{position:relative;margin-top:-64px;padding:0 20px 24px}
+  .front:before{content:"";position:absolute;left:0;right:0;top:0;height:min(41vh,330px);background:linear-gradient(transparent 52%,var(--n) 97%);z-index:0}
+  .front .pic{position:relative;z-index:-1}.front{isolation:isolate}
+  .front h1 span{display:block}.front h1{font-style:italic;font-stretch:112%;font-size:clamp(32px,9.6vw,48px);line-height:1;margin:0}
+  .front p{color:#dbe2f0;margin:10px 0 0;font-size:16px}
+  .offer{position:absolute;z-index:2;left:14px;top:14px;background:var(--y);color:var(--n);border-radius:18px;padding:9px 13px;rotate:-6deg;text-align:center;font-weight:900;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:pop .5s .25s cubic-bezier(.3,1.6,.5,1) both}
+  .offer b{display:block;font-size:30px;letter-spacing:-.03em}.offer span{font-size:12.5px;display:block;margin-top:3px}
+  .front .btn{margin-top:14px;font-size:18px;min-height:58px;line-height:26px}
+  .front .btn+.btn{margin-top:8px;min-height:50px;font-size:16px;line-height:18px;background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff}
+  .front .tiny{font-size:13.5px;color:#aebad2;margin-top:12px;text-align:center}
+  .sec{font-size:26px;font-weight:900;font-style:italic;letter-spacing:-.02em;line-height:1.05;margin:18px 4px 0}
+  .g{display:block;text-decoration:none;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 2px 12px rgba(16,27,51,.07)}
+  .g .ph{height:132px;background:#1d2b4d center/cover;position:relative}
+  .g .ph:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,27,51,.1),rgba(16,27,51,.72))}
+  .g .ph .pill{position:absolute;z-index:1;left:12px;top:12px}.g .ph strong{position:absolute;z-index:1;left:16px;right:16px;bottom:10px;color:#fff;font-size:21px;font-weight:900;line-height:1.1}
+  .g .bd{padding:12px 16px 16px}.g .pr{white-space:nowrap;font-weight:900;font-size:21px}.g .pr s{font-weight:500;font-size:14px;color:var(--m);margin-right:6px}
+  .g .go{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px}.g .go i{font-style:normal;background:var(--y);font-weight:900;border-radius:13px;padding:11px 18px}
+  .g .in4{font-size:14px;font-weight:700;color:var(--g)}
+  .why{display:grid;grid-template-columns:minmax(0,1fr) 128px;grid-template-rows:100%;gap:16px;align-items:center;background:var(--n);color:#fff;border-radius:22px;padding:0 0 0 20px;overflow:hidden;height:226px}
+  .why h2{font-size:22px;line-height:1.08;margin-bottom:8px}.why p{color:#c3cde2;font-size:15px}
+  .why img{width:128px;height:auto;align-self:start;margin-top:22px;border-radius:14px 0 0 0;display:block}
+  .why.y{background:var(--y);color:var(--n)}.why.y p{color:#3a4152}
+  .steps{list-style:none;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}.steps b{display:block}.steps em{font-style:normal;background:var(--y);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:900}
+  details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{cursor:pointer;font-weight:900;padding:14px 0;min-height:48px}details p{padding:0 0 14px;color:var(--m)}
+  .end{background:var(--n);color:#fff;border-radius:22px;overflow:hidden}.end img{display:block;width:100%;height:280px;object-fit:cover;object-position:50% 30%}.end .in{padding:18px 20px 22px}.end h2{font-size:30px;font-style:italic;line-height:1.02}.end p{color:#c3cde2}
+  .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--n);color:#fff;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
+  .bar.on{transform:none}.bar span{font-weight:700;font-size:14.5px;line-height:1.2}.bar a{background:var(--y);color:var(--n);font-weight:900;text-decoration:none;border-radius:14px;padding:13px 20px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -94,7 +126,6 @@
   var invited = params.get('i') === '1';
   function fromLink(key, max) { return invited ? (params.get(key) || '').replace(/\s+/g, ' ').trim().slice(0, max) : ''; }
   var from = fromLink('f', 20);
-  var AND = 'https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94';
   var android = /android/i.test(navigator.userAgent);
   // Google refuses to sign people in inside another app's browser, so the button is left out there.
   var inApp = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
@@ -181,6 +212,8 @@
     if (invited) track('invite_open');
     if (!gameId) return listGames();
     if (user) await ensureProfile();
+    await loadOffer().catch(function () {});
+    track('game_view');
     await load();
     if (returned && user) await finishRedirect();
   }
@@ -231,23 +264,110 @@
     ]);
   }
 
+  var iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  var off = 0; // First-game discount, read live so the page never promises an offer that has been switched off.
+  async function loadOffer() {
+    var result = await sb.from('promotions').select('title,discount_percent,starts_at,ends_at').eq('is_active', true);
+    var now = Date.now();
+    var offer = (result.data || []).find(function (p) {
+      return p.title === '20% off your first game' && Date.parse(p.starts_at) <= now && (!p.ends_at || Date.parse(p.ends_at) >= now);
+    });
+    off = offer ? Number(offer.discount_percent) || 0 : 0;
+  }
+  function firstPrice(price) { return Math.round(price * (100 - off)) / 100; }
+  function getApp(place, text) {
+    return h('a', { class: 'btn', href: APP_STORE, text: text, onclick: function () { track('list_get_app_' + place); } });
+  }
+  function toGames(place, text) {
+    return h('a', { class: 'btn', href: '#games', text: text, onclick: function () { track('list_see_games_' + place); } });
+  }
+  function faq(q, a) {
+    var d = h('details', {}, h('summary', { text: q }), h('p', { text: a }));
+    d.addEventListener('toggle', function () { if (d.open) track('list_faq'); });
+    return d;
+  }
+
   async function listGames() {
-    var result = await sb.from('games').select('id,title,venue,area,game_date,day_offset,time,price,format,status').eq('status', 'upcoming');
+    var loaded = await Promise.all([
+      sb.from('games').select('id,title,venue,area,game_date,day_offset,time,price,format,status,cover_image_url').eq('status', 'upcoming'),
+      loadOffer().catch(function () {}),
+    ]);
+    var result = loaded[0];
     var games = (result.data || [])
       .map(function (g) { return { game: g, at: kickoffOf(g) }; })
       .filter(function (g) { return g.at > Date.now(); })
       .sort(function (a, b) { return a.at - b.at; });
+    var month = dublin(games.length ? games[0].at : Date.now(), { month: 'long' });
+    var waiting = month !== dublin(Date.now(), { month: 'long' });
+
+    var cards = games.map(function (item, index) {
+      var g = item.game, price = Number(g.price);
+      var spots = h('span', { class: 'in4', text: 'Spots open' });
+      item.spots = spots;
+      var photo = h('div', { class: 'ph' }, index === 0 ? h('span', { class: 'pill', text: 'Next game' }) : null, h('strong', { text: g.title }));
+      if (/^https:\/\/[\w./%-]+$/.test(g.cover_image_url || '')) photo.style.backgroundImage = 'url("' + g.cover_image_url + '")';
+      return h('a', { class: 'g', href: 'book.html?g=' + encodeURIComponent(g.id), onclick: function () { track('list_game_tap'); } },
+        photo,
+        h('div', { class: 'bd' },
+          h('div', { class: 'row' }, h('b', { text: dayText(item.at) + ', ' + timeText(item.at) }),
+            h('span', { class: 'pr' }, off && price > 0 ? h('s', { text: money(price) }) : null, h('span', { text: price > 0 ? money(off ? firstPrice(price) : price) : 'Free' }))),
+          h('p', { class: 'muted', text: [g.venue, g.format].filter(Boolean).join(', ') + (off && price > 0 ? '. First-game price.' : '') }),
+          h('div', { class: 'go' }, spots, h('i', { text: 'Take a spot' }))));
+    });
+
     show([
-      h('div', { class: 'hero' }, h('h1', { text: 'Open games' }), h('p', { text: 'Come on your own. No team needed, no app needed.' })),
+      h('section', { class: 'front' },
+        h('img', { class: 'pic', src: 'assets/hero-goal.jpg', alt: 'A footballer being lifted in the air by a big bearded teammate while everyone watches', width: 900, height: 975 }),
+        off ? h('div', { class: 'offer' }, h('b', { text: off + '% off' }), h('span', { text: 'your first game' })) : null,
+        h('div', { class: 'in' },
+          h('h1', {}, h('span', { text: 'Your mates cancelled.' }), ' ', h('span', { text: 'Play anyway.' })),
+          h('p', { text: 'Football in Dublin. Come on your own and we’ll put you on a team.' }),
+          iphone ? getApp('top', 'Get the free app') : toGames('top', 'Pick your game'),
+          iphone ? toGames('top', 'Or book here') : android ? null : getApp('top', 'Get the iPhone app'),
+          h('p', { class: 'tiny', text: 'Full refund if you cancel more than 24 hours before.' }))),
+      h('h2', { class: 'sec', id: 'games', text: 'Next games' }),
       result.error ? h('div', { class: 'card', text: 'Games could not be loaded. Refresh to try again.' }) : null,
       !result.error && !games.length ? h('div', { class: 'card', text: 'No games open right now. Check back soon.' }) : null,
-    ].concat(games.map(function (item) {
-      var g = item.game;
-      return h('a', { class: 'card games', href: 'book.html?g=' + encodeURIComponent(g.id) },
-        h('div', { class: 'row' }, h('b', { text: dayText(item.at) + ' · ' + timeText(item.at) }), h('span', { class: 'pill', text: g.price > 0 ? money(g.price) : 'Free' })),
-        h('h2', { text: g.title, style: 'margin:8px 0 2px' }),
-        h('p', { class: 'muted', text: [g.venue, g.area, g.format].filter(Boolean).join(' · ') }));
-    })));
+    ].concat(cards, [
+      h('h2', { class: 'sec', text: 'More than a booking' }),
+      h('div', { class: 'why y' }, h('div', {},
+        h('h2', { text: waiting ? month + '’s leaderboard starts from zero' : 'The ' + month + ' leaderboard is open' }),
+        h('p', { text: 'Play one game and you’re on it. Can you finish top?' })),
+        h('img', { src: 'assets/s-4.jpg', alt: 'The monthly leaderboard in the app', loading: 'lazy', width: 420, height: 909 })),
+      h('div', { class: 'why' }, h('div', {},
+        h('h2', { text: 'See who’s playing before you go' }),
+        h('p', { text: 'Then vote for the best player after the final whistle.' })),
+        h('img', { src: 'assets/s-2.jpg', alt: 'A game page in the app, with the players shown on a pitch', loading: 'lazy', width: 420, height: 909 })),
+      h('div', { class: 'card' }, h('h2', { text: 'How it works' }),
+        h('ol', { class: 'steps' },
+          h('li', {}, h('em', { text: '1' }), h('div', {}, h('b', { text: 'Pick a game' }), h('span', { class: 'muted', text: 'Every one shows the pitch, the price and the level.' }))),
+          h('li', {}, h('em', { text: '2' }), h('div', {}, h('b', { text: 'Pay for your spot' }), h('span', { class: 'muted', text: off ? 'Your ' + off + '% comes off by itself on your first one.' : 'Everyone pays up front, so people actually turn up.' }))),
+          h('li', {}, h('em', { text: '3' }), h('div', {}, h('b', { text: 'Turn up' }), h('span', { class: 'muted', text: 'Teams are picked on the night. Bring water and the right boots.' }))))),
+      h('div', { class: 'card' },
+        faq('Can I come on my own?', 'Yes, that’s the whole idea. Bring a mate if you like, but you don’t need one.'),
+        faq('What if I’m not very good?', 'Every game shows its level before you book. Most are mixed.'),
+        faq('What if I can’t make it?', 'Cancel more than 24 hours before kick-off and you get a full refund.'),
+        faq('Is it on Android?', 'Not on Google Play yet. You can book everything right here on the website instead.')),
+      h('div', { class: 'end' }, h('img', { src: 'assets/keeper.jpg', alt: 'Somebody’s mam in goalkeeper gloves and a PitchUP bib', loading: 'lazy', width: 800, height: 833 }),
+        h('div', { class: 'in' }, h('h2', { text: 'Goals are covered. We need you up front.' }),
+          iphone ? getApp('end', off ? 'Get the app, ' + off + '% off' : 'Get the free app') : toGames('end', 'Pick your game'))),
+      h('p', { class: 'foot', text: 'App screens show sample players.' }),
+    ]));
+    track('list_view');
+
+    // Live numbers arrive after the page is up, so a slow connection never holds it back.
+    games.forEach(async function (item) {
+      var live = await sb.rpc('pitchup_game_details', { p_game_id: item.game.id });
+      if (live.error || !live.data) return;
+      var taken = Number(live.data.game.taken), left = Math.max(Number(live.data.game.capacity) - taken, 0);
+      item.spots.textContent = left === 0 ? 'Full' : taken >= 3 ? taken + ' in, ' + left + ' spots left' : 'Be one of the first in';
+    });
+
+    var bar = h('div', { class: 'bar' }, h('span', { text: off ? off + '% off your first game' : 'Football in Dublin' }),
+      iphone ? h('a', { href: APP_STORE, text: 'Get the app', onclick: function () { track('list_get_app_bar'); } }) : h('a', { href: '#games', text: 'Pick a game', onclick: function () { track('list_see_games_bar'); } }));
+    document.body.appendChild(bar);
+    document.body.style.paddingBottom = '110px';
+    if (window.IntersectionObserver) new IntersectionObserver(function (seen) { bar.classList.toggle('on', !seen[0].isIntersecting); }).observe(app.querySelector('.front'));
   }
 
   /* ---------- The game ---------- */
@@ -284,7 +404,8 @@
         h('div', { class: 'time', text: timeText(at) }),
         h('div', { class: 'day', text: dayText(at) }),
         h('h1', { text: game.title }),
-        h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') })),
+        h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') }),
+        off && !joined && !over && !cancelled && left > 0 && game.price > 0 ? h('p', { style: 'margin-top:12px;color:#f4f537;font-weight:900', text: 'First game? You pay ' + money(firstPrice(Number(game.price))) + ' instead of ' + money(game.price) + '. It comes off at checkout.' }) : null),
       notice ? h('div', { class: 'msg', text: notice }) : null,
       cancelled ? h('div', { class: 'card' }, h('h2', { text: 'This game has been cancelled' }), h('p', { class: 'muted', text: game.cancellation_reason || 'This game will not go ahead.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
       joined && !cancelled ? bookedCard(game, at, over) : null,
@@ -307,7 +428,7 @@
       h('div', { class: 'card navy' },
         h('h2', { text: 'There’s more in the app' }),
         h('p', { class: 'muted', text: 'Friends, player votes, the leaderboard and alerts when a new game opens.' + (joined ? ' Sign in with ' + (user && user.email) + ' and this booking is already there.' : '') }),
-        h('a', { class: 'btn', href: android ? AND : APP_STORE, text: 'Get PitchUP', onclick: function () { track('web_get_app'); } })),
+        h('a', { class: 'btn', href: APP_STORE, text: 'Get the iPhone app', onclick: function () { track('web_get_app'); } })),
       joined && !over && !cancelled ? cancelLink(game, at) : null,
     ]);
     if (joined && !cancelled) startChat(mine);
@@ -370,7 +491,7 @@
         track('web_code_sent');
         askCode(to);
       } },
-        h('h2', { text: game && game.price > 0 ? 'Book your spot · ' + money(game.price) : 'Book your spot' }),
+        h('h2', { text: game && game.price > 0 ? 'Book your spot' : 'Book your spot' }),
         h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account.' }),
         h('label', { for: 'name', text: 'Your name' }), name,
         h('label', { for: 'email', text: 'Email' }), email,

@@ -75,6 +75,8 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .a0 h1,.act h2{pointer-events:none}
 .a0 h1{max-width:9.2em}.act h2{max-width:6em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ofr{display:inline-block;background:var(--y);color:var(--n)!important;font-weight:900;border-radius:12px;padding:8px 14px;margin-top:16px;transform:rotate(-1.5deg)}.ofr[hidden]{display:none}
+.a0 .btn.line{background:rgba(16,27,51,.82)}@media(max-width:600px){.ofr:not([hidden])+.next{display:none}}
 .next{margin-top:26px!important;font-weight:600}.next b{font-weight:800;color:#fff}
 .hint{position:absolute;z-index:2;right:var(--gut);bottom:28px;font-weight:700;display:none}.gl .hint{display:block}
 .more-acts{display:grid;gap:48px;padding:72px 0}
@@ -195,6 +197,7 @@ footer small{width:100%;color:var(--md);font-size:14px}
       <div class="act a0 on"><div class="in" style="width:100%">
         <h1>Your mates cancelled. Play anyway.</h1>
         <p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
+        <p class="ofr" id="ofr" hidden></p>
         <p class="next" id="next">New games go up every week.</p>
         <div class="cta"><a class="btn" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div>
       </div></div>
@@ -276,6 +279,10 @@ all("[data-platform]").forEach(function(a){
 });
 if(isI)all('a.btn[href="#download"]').forEach(function(a){a.href=IOS});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.btn");if(a&&a.href===IOS)track("ios_click",{link_url:a.href})});
+/* iPhone: the app is the main button */
+if(isI){$("heroApp").classList.remove("line");$("heroBook").classList.add("line")}
+/* the first-game offer, only while it is switched on */
+fetch(SB+"promotions?select=title,discount_percent,ends_at&is_active=eq.true",{headers:{apikey:SBK}}).then(function(r){return r.ok?r.json():[]}).then(function(r){r.forEach(function(p){if(p.title==="20% off your first game"&&(!p.ends_at||Date.parse(p.ends_at)>Date.now())){$("ofr").textContent=Number(p.discount_percent)+"% off your first game";$("ofr").hidden=false}})}).catch(function(){});
 $("heroApp").addEventListener("click",function(){track("header_cta_click")});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="book.html"]');if(a)track("web_book_click",{link_url:a.href})});
 all("details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{question:x.querySelector("summary").textContent})})});
