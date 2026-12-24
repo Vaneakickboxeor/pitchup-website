@@ -19,6 +19,10 @@
   header a{text-decoration:none;font-weight:900;font-size:20px;letter-spacing:.04em}
   header a span{color:var(--y)}
   header button{background:none;border:0;color:#c3cde2;font:inherit;font-size:14px;min-height:44px;cursor:pointer}
+  .top{display:flex;align-items:center;gap:14px}
+  header a.topapp{background:var(--y);color:var(--n);font-size:15px;letter-spacing:0;border-radius:12px;padding:11px 16px;min-height:44px;line-height:22px}
+  .getapp{border-bottom:1px solid rgba(255,255,255,.18);margin:14px 0 6px;padding-bottom:18px}
+  .getapp h3{font-size:22px;font-weight:900;line-height:1.1;margin-bottom:6px}
   main{max-width:520px;margin:0 auto;display:grid;gap:12px;padding:0 12px}
   .hero{background:var(--n);color:#fff;margin:0 -12px;padding:12px 20px 26px;border-radius:0 0 26px 26px}
   .pill{display:inline-block;background:var(--y);color:var(--n);border-radius:99px;padding:4px 12px;font-weight:900;font-size:13px}
@@ -99,7 +103,7 @@
 </style>
 </head>
 <body>
-<header><a href="book.html">PITCH<span>UP</span></a><button id="signout" type="button" hidden>Sign out</button></header>
+<header><a href="book.html">PITCH<span>UP</span></a><div class="top"><button id="signout" type="button" hidden>Sign out</button><a id="topapp" class="topapp" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144" hidden>Get the app</a></div></header>
 <main id="app" aria-live="polite"><div class="load" style="margin-top:12px"></div><div class="load"></div></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
@@ -115,6 +119,8 @@
 
   var app = document.getElementById('app');
   var signOutButton = document.getElementById('signout');
+  var topApp = document.getElementById('topapp');
+  topApp.addEventListener('click', function () { track('web_get_app_top'); });
   if (!window.supabase) { app.textContent = 'The page could not load. Check your connection and refresh.'; return; }
   var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -383,6 +389,8 @@
     var joined = !!details.joined;
     var roster = details.roster || [];
     document.title = game.title + ' · PitchUP';
+    // Always in sight at the top. After booking, the big button below takes over.
+    topApp.hidden = android || (joined && !cancelled && !over);
 
     var status = cancelled ? 'Cancelled' : over ? 'Kicked off' : joined ? 'You’re in ✓' : left === 0 ? 'Full' : left === 1 ? '1 spot left' : left + ' spots left';
     var spots = [];
@@ -425,7 +433,7 @@
         joined && game.arrival_instructions ? h('p', { class: 'muted', text: game.arrival_instructions }) : null,
         h('p', { class: 'muted', text: 'Arrive 10 minutes early. Bring water and the right boots.' }),
         h('a', { class: 'btn quiet', target: '_blank', rel: 'noopener', href: mapsLink(game), text: 'Directions' })),
-      h('div', { class: 'card navy' },
+      android || (joined && !cancelled && !over) ? null : h('div', { class: 'card navy' },
         h('h2', { text: 'There’s more in the app' }),
         h('p', { class: 'muted', text: 'Friends, player votes, the leaderboard and alerts when a new game opens.' + (joined ? ' Sign in with ' + (user && user.email) + ' and this booking is already there.' : '') }),
         h('a', { class: 'btn', href: APP_STORE, text: 'Get the iPhone app', onclick: function () { track('web_get_app'); } })),
@@ -457,8 +465,12 @@
     return h('div', { class: 'card navy' },
       h('h2', { text: over ? 'You’re on the team sheet' : 'You’re in' }),
       h('p', { class: 'muted', text: 'A confirmation is on its way to ' + (user.email || 'your email') + '.' }),
+      over || android ? null : h('div', { class: 'getapp' },
+        h('h3', { text: 'Now get the app' }),
+        h('p', { class: 'muted', text: 'Game chat, reminders and new games near you. Sign in with ' + (user.email || 'the same email') + ' and your booking is already there.' }),
+        h('a', { class: 'btn', href: APP_STORE, text: 'Download the free app', onclick: function () { track('web_get_app_booked'); } })),
       h('div', { class: 'two' },
-        h('a', { class: 'btn', target: '_blank', rel: 'noopener', href: mapsLink(game), text: 'Directions' }),
+        h('a', { class: over || android ? 'btn' : 'btn quiet', target: '_blank', rel: 'noopener', href: mapsLink(game), text: 'Directions' }),
         h('button', { class: 'btn quiet', type: 'button', onclick: calendar, text: 'Add to calendar' })));
   }
 
