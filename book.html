@@ -46,6 +46,8 @@
   .spot.you{background:var(--y)}
   @keyframes pop{from{transform:scale(.3);opacity:0}}
   .names{margin-top:10px;font-size:14px;color:var(--m)}
+  .names.on{color:var(--n);font-weight:700;font-size:16px}
+  .hero .whoin{color:#fff;font-weight:700;margin-top:12px}
   label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
   input{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1px solid #d9dee8;border-radius:14px;background:#fff;color:var(--n)}
   button.btn,a.btn{display:block;width:100%;text-align:center;text-decoration:none;font:inherit;font-weight:900;font-size:16px;min-height:52px;line-height:22px;padding:15px;border-radius:16px;border:0;background:var(--y);color:var(--n);cursor:pointer;margin-top:12px;transition:transform .12s}
@@ -388,6 +390,8 @@
     var over = game.status === 'finished' || Date.now() > at;
     var joined = !!details.joined;
     var roster = details.roster || [];
+    // First names only: this page is public.
+    var names = roster.length ? roster.map(function (p) { return p.is_you ? 'You' : String(p.display_name).trim().split(/\s+/)[0]; }) : details.names || [];
     document.title = game.title + ' · PitchUP';
     // Always in sight at the top. After booking, the big button below takes over.
     topApp.hidden = android || (joined && !cancelled && !over);
@@ -401,7 +405,7 @@
         class: 'spot' + (on ? ' on' : '') + (player && player.is_you ? ' you' : ''),
         style: on ? 'animation-delay:' + i * 40 + 'ms' : null,
         title: player ? player.display_name : null,
-        text: on ? (player ? initials(player.display_name) : '') : '+',
+        text: on ? (player ? initials(player.display_name) : names[i] ? names[i].charAt(0).toUpperCase() : '') : '+',
       }));
     }
 
@@ -413,6 +417,7 @@
         h('div', { class: 'day', text: dayText(at) }),
         h('h1', { text: game.title }),
         h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') }),
+        !joined && !over && !cancelled && names.length > 1 ? h('p', { class: 'whoin', text: whoIsIn(names) }) : null,
         off && !joined && !over && !cancelled && left > 0 && game.price > 0 ? h('p', { style: 'margin-top:12px;color:#f4f537;font-weight:900', text: 'First game? You pay ' + money(firstPrice(Number(game.price))) + ' instead of ' + money(game.price) + '. It comes off at checkout.' }) : null),
       notice ? h('div', { class: 'msg', text: notice }) : null,
       cancelled ? h('div', { class: 'card' }, h('h2', { text: 'This game has been cancelled' }), h('p', { class: 'muted', text: game.cancellation_reason || 'This game will not go ahead.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
@@ -422,9 +427,8 @@
       h('div', { class: 'card' },
         h('div', { class: 'row' }, h('h2', { text: 'Who’s going' }), h('span', { class: 'muted', text: taken + ' of ' + capacity })),
         h('div', { class: 'pitch' }, h('div', { class: 'spots' }, spots)),
-        roster.length && joined
-          ? h('p', { class: 'names', text: roster.map(function (p) { return p.is_you ? 'You' : p.display_name.split(' ')[0]; }).join(', ') })
-          : h('p', { class: 'names', text: 'Teams are picked on the night.' })),
+        names.length ? h('p', { class: 'names on', text: names.join(', ') }) : null,
+        joined ? null : h('p', { class: 'names', text: (names.length && game.host ? game.host.split(' ')[0] + ' is hosting. ' : '') + 'Teams are picked on the day.' })),
       joined && !cancelled ? chatCard() : null,
       h('div', { class: 'card' },
         h('h2', { text: 'Good to know' }),
@@ -442,6 +446,10 @@
     if (joined && !cancelled) startChat(mine);
   }
 
+  function whoIsIn(names) {
+    var first = names.slice(0, 4), more = names.length - first.length;
+    return (more ? first.join(', ') + ' and ' + more + ' more' : first.slice(0, -1).join(', ') + ' and ' + first[first.length - 1]) + ' are playing';
+  }
   function initials(name) {
     return String(name || 'P').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0).toUpperCase(); }).join('');
   }
@@ -504,7 +512,7 @@
         askCode(to);
       } },
         h('h2', { text: game && game.price > 0 ? 'Book your spot' : 'Book your spot' }),
-        h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account.' }),
+        h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account. Your first name shows on the team list.' }),
         h('label', { for: 'name', text: 'Your name' }), name,
         h('label', { for: 'email', text: 'Email' }), email,
         send, inApp ? null : google, note));
