@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111B32">
+  <meta
+    name="description"
+    content="PitchUP Privacy Policy: information, payments, notifications, and your privacy choices."
+  >
+  <title>Privacy Policy | PitchUP</title>
+
+  <style>
+    :root {
+      --navy: #111b32;
+      --yellow: #f4f537;
+      --blue: #208aef;
+      --background: #f7f8fa;
+      --text: #152039;
+      --muted: #59677d;
+      --line: #e5e9ef;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 24px;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.75;
+    }
+
+    a {
+      color: #0964b9;
+      text-underline-offset: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 5px;
+    }
+
+    .wrap {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 32px 0 76px;
+      background: var(--navy);
+      color: white;
+    }
+
+    .brand {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: -1.2px;
+    }
+
+    .brand span {
+      color: var(--yellow);
+    }
+
+    .eyebrow {
+      margin: 42px 0 10px;
+      color: var(--yellow);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 8vw, 60px);
+      line-height: 1.1;
+      letter-spacing: -2px;
+    }
+
+    .intro {
+      max-width: 650px;
+      margin: 22px 0;
+      color: #c9d3e4;
+      font-size: 17px;
+    }
+
+    .date {
+      display: inline-block;
+      margin: 0;
+      padding: 7px 12px;
+      border: 1px solid #45516a;
+      border-radius: 8px;
+      color: #dce3ef;
+      font-size: 13px;
+    }
+
+    main {
+      position: relative;
+      margin-top: -30px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      padding: clamp(24px, 5vw, 46px);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      box-shadow: 0 12px 35px rgba(17, 27, 50, 0.05);
+    }
+
+    .summary {
+      padding: 20px;
+      background: #eef6ff;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+    }
+
+    .summary p {
+      margin: 0;
+    }
+
+    nav {
+      padding: 28px 0;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    nav li {
+      margin: 0;
+    }
+
+    nav a {
+      display: inline-block;
+      padding: 8px 12px;
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    section {
+      padding: 28px 0;
+    }
+
+    section + section {
+      border-top: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      color: var(--navy);
+      font-size: 23px;
+      letter-spacing: -0.5px;
+      line-height: 1.35;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 12px;
+    }
+
+    .notice {
+      padding: 18px;
+      margin-top: 18px;
+      background: var(--background);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+    }
+
+    .contact {
+      padding: 26px;
+      background: var(--navy);
+      color: white;
+      border-radius: 15px;
+    }
+
+    .contact h2 {
+      color: white;
+    }
+
+    .contact a {
+      color: var(--yellow);
+      font-weight: 700;
+    }
+
+    footer {
+      padding: 0 20px 36px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .wrap {
+        width: calc(100% - 28px);
+      }
+
+      header .wrap {
+        width: calc(100% - 44px);
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      .intro {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    @media print {
+      header {
+        background: white;
+        color: black;
+        padding-bottom: 30px;
+      }
+
+      .intro,
+      .eyebrow,
+      .date {
+        color: black;
+      }
+
+      main {
+        margin-top: 0;
+      }
+
+      .card {
+        box-shadow: none;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="wrap">
+      <div class="brand" aria-label="PitchUP">
+        PITCH<span>UP.</span>
+      </div>
+
+      <p class="eyebrow">Privacy &amp; transparency</p>
+      <h1>Your privacy matters.</h1>
+
+      <p class="intro">
+        This policy explains how PitchUP handles information
+        when you use our football games, bookings, hosting,
+        and community features.
+      </p>
+
+      <p class="date">Last updated: 12 November 2026</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card">
+      <div class="summary">
+        <p>
+          PitchUP uses information to provide accounts, bookings,
+          payments, player profiles, game communication, and
+          notifications. Below, we explain these uses and how
+          to contact us about your privacy.
+        </p>
+      </div>
+
+      <nav aria-label="Privacy policy sections">
+        <ul>
+          <li><a href="#information">Information</a></li>
+          <li><a href="#use">How we use it</a></li>
+          <li><a href="#sharing">Sharing</a></li>
+          <li><a href="#payments">Payments</a></li>
+          <li><a href="#choices">Your choices</a></li>
+          <li><a href="#deletion">Deletion</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <section id="about">
+        <h2>1. About this policy</h2>
+        <p>
+          This policy applies to the PitchUP app and related
+          services. It describes information handled through
+          accounts, profiles, game participation, bookings,
+          payments, and communication.
+        </p>
+        <p>
+          For questions about this policy or how information is
+          handled, contact
+          <a href="mailto:support@pitchup.life">support@pitchup.life</a>.
+        </p>
+      </section>
+
+      <section id="information">
+        <h2>2. Information we handle</h2>
+
+        <ul>
+          <li>
+            <strong>Accounts:</strong>
+            email address, account identifier, authentication
+            information, and account settings.
+          </li>
+          <li>
+            <strong>Profiles:</strong>
+            information you choose to provide, such as a display
+            name, photo, playing position, playing level, city,
+            biography, or social profile handle.
+          </li>
+          <li>
+            <strong>Games and bookings:</strong>
+            games you join or host, booking status, cancellations,
+            invitations, and player awards or nominations.
+          </li>
+          <li>
+            <strong>Communication:</strong>
+            game chat messages, support requests, and information
+            you provide when contacting us.
+          </li>
+          <li>
+            <strong>Transactions:</strong>
+            payment and refund status, transaction references,
+            and information needed to apply promotions.
+          </li>
+          <li>
+            <strong>Notifications:</strong>
+            notification preferences and push tokens used to
+            deliver notifications to your app installation.
+          </li>
+        </ul>
+
+        <p>
+          Technical information may also be processed by the
+          infrastructure used to provide the service, including
+          connection and request information needed to operate
+          and secure that infrastructure.
+        </p>
+      </section>
+
+      <section id="use">
+        <h2>3. How we use information</h2>
+        <ul>
+          <li>To create and manage accounts and sign-in.</li>
+          <li>To provide game listings, bookings, and hosting.</li>
+          <li>To process payments, promotions, and refunds.</li>
+          <li>To provide profiles, invitations, game chat, and awards.</li>
+          <li>To send booking updates and game or host reminders.</li>
+          <li>
+            To send optional promotional updates according to
+            your preferences and applicable requirements.
+          </li>
+          <li>To respond to questions and investigate service problems.</li>
+          <li>
+            To protect the service, address misuse, and meet
+            applicable legal obligations.
+          </li>
+        </ul>
+      </section>
+
+      <section id="sharing">
+        <h2>4. Visibility and sharing</h2>
+        <p>
+          PitchUP includes community features. Information you
+          add to a player profile may be visible to other players.
+          Participation and hosting information may appear in
+          game-related views.
+        </p>
+        <p>
+          Game chat messages are shared with people who have
+          access to that chat. Avoid posting sensitive information
+          in profiles or messages.
+        </p>
+
+        <p>
+          We use service providers to operate PitchUP, including:
+        </p>
+
+        <ul>
+          <li>
+            <strong>Supabase:</strong>
+            authentication, database, and backend services.
+          </li>
+          <li>
+            <strong>Stripe:</strong>
+            payment processing and related transaction services.
+          </li>
+          <li>
+            <strong>Expo, Apple, and Google:</strong>
+            push notification delivery where applicable.
+          </li>
+          <li>
+            <strong>Resend:</strong>
+            delivery of app-related emails.
+          </li>
+        </ul>
+
+        <p>
+          Providers process information necessary for their
+          functions. Their own privacy notices describe
+          processing for which they are independently responsible.
+        </p>
+        <p>
+          Information may also be disclosed when legally required
+          or necessary to investigate misuse, protect people,
+          or establish or defend legal claims.
+        </p>
+      </section>
+
+      <section id="payments">
+        <h2>5. Payments</h2>
+        <p>
+          PitchUP uses Stripe for supported card payment flows.
+          When you use these flows, payment details are handled
+          through Stripe's payment systems.
+        </p>
+        <p>
+          PitchUP uses transaction references and payment status
+          to manage bookings, promotions, refunds, and payment
+          support. Stripe's privacy policy explains its own
+          handling of payment-related information.
+        </p>
+        <p>
+          <a href="https://stripe.com/privacy">
+            Read Stripe's privacy policy
+          </a>
+        </p>
+      </section>
+
+      <section id="choices">
+        <h2>6. Permissions and notification choices</h2>
+        <p>
+          You can manage notification preferences within PitchUP
+          and control app notification permission through your
+          device settings.
+        </p>
+        <p>
+          Where a feature requests access to location, photos,
+          or the camera, you can allow or decline that permission
+          and change it later in device settings. Features that
+          depend on a permission may not be available if it is
+          declined.
+        </p>
+        <p>
+          A device permission is not, by itself, an explanation
+          of whether information is stored or shared. Please
+          contact us if you need clarification about a particular
+          feature.
+        </p>
+      </section>
+
+      <section id="retention">
+        <h2>7. Retention and security</h2>
+        <p>
+          Information is retained for the purposes described in
+          this policy, taking account of whether your account
+          remains active, outstanding bookings or support
+          matters, dispute handling, and legal requirements.
+        </p>
+        <p>
+          Some transaction or dispute-related records may need
+          to be retained after an account is deleted. Backup
+          copies may remain until they expire under the applicable
+          backup lifecycle.
+        </p>
+        <p>
+          We use safeguards intended to protect information.
+          No online service or method of storage can guarantee
+          absolute security.
+        </p>
+      </section>
+
+      <section id="deletion">
+        <h2>8. Account deletion and privacy requests</h2>
+        <p>
+          You can contact
+          <a href="mailto:support@pitchup.life">support@pitchup.life</a>
+          to request account deletion or ask about information
+          associated with your account.
+        </p>
+        <p>
+          We may need to verify that a request comes from the
+          account holder before acting. Where information must
+          be retained for legal obligations or dispute handling,
+          we will explain the applicable limitations.
+        </p>
+
+        <div class="notice">
+          <p>
+            Signing out or uninstalling PitchUP does not
+            automatically delete your account.
+          </p>
+        </div>
+
+        <!--
+          Once in-app deletion is implemented and tested, add:
+          "You can also initiate deletion in PitchUP through
+          Account → Delete account."
+
+          Update this section to describe the actual deletion
+          timeframe, retained data, and backup handling.
+        -->
+      </section>
+
+      <section id="rights">
+        <h2>9. Your privacy rights</h2>
+        <p>
+          Depending on applicable law, you may have rights to
+          access, correct, delete, or obtain a copy of your
+          information; restrict or object to processing; and
+          withdraw consent where processing relies on consent.
+          These rights may be subject to conditions and exceptions.
+        </p>
+        <p>
+          Contact us to exercise your rights. You may also
+          raise a complaint with the data protection authority
+          responsible for your region.
+        </p>
+      </section>
+
+      <section id="international">
+        <h2>10. Processing locations</h2>
+        <p>
+          Providers used by PitchUP may process information
+          in countries other than your own. Applicable protections
+          depend on the service, processing location, and relevant
+          legal requirements.
+        </p>
+        <p>
+          Contact us for information about the providers,
+          processing locations, and transfer safeguards relevant
+          to your request.
+        </p>
+      </section>
+
+      <section id="updates">
+        <h2>11. Policy updates</h2>
+        <p>
+          We may update this policy as PitchUP's features,
+          practices, or legal obligations change. Updates will
+          appear on this page with a revised date.
+          Where required, we will provide additional notice.
+        </p>
+      </section>
+
+      <section id="contact">
+        <div class="contact">
+          <h2>Questions about privacy?</h2>
+          <p>
+            Contact PitchUP support:
+          </p>
+          <p>
+            <a href="mailto:support@pitchup.life">
+              support@pitchup.life
+            </a>
+          </p>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <p>PitchUP · Good football. Great company.</p>
+    <p>Privacy policy</p>
+  </footer>
+</body>
+</html>

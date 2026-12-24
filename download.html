@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="PitchUP">
 <meta property="og:title" content="PitchUP — Your mates cancelled. Play anyway.">
 <meta property="og:description" content="Join a football game in Dublin on your own. No group chat, no chasing, no team needed.">
-<meta property="og:url" content="https://pitchup.life/download.html">
+<meta property="og:url" content="https://pitchup.life/">
 <meta property="og:image" content="https://pitchup.life/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pitchup.life/assets/og.jpg">
@@ -254,7 +254,7 @@ footer small{width:100%;color:var(--md);font-size:14px}
   <section class="last"><div class="in"><h2>Play anyway.</h2><div class="cta"><a class="btn ink" id="lastBook" href="#games">See the games</a><a class="btn line" href="#download">Get the app</a></div></div>
     <svg class="up" viewBox="60 262 960 566" aria-hidden="true"><g fill="currentColor" transform="translate(512 512) skewX(-10) translate(-512 -512)"><path d="M150 272H292V598c0 52 28 82 74 82s74-30 74-82V272H582V598c0 138-84 220-216 220S150 736 150 598Z"/><path fill-rule="evenodd" d="M620 272H756c124 0 200 76 200 188s-76 188-200 188H762V806H620ZM762 390V530h-6c42 0 68-27 68-70s-26-70-68-70Z"/></g></svg></section>
 </main>
-<footer><div class="in"><a class="logo" href="#top">Pitch<i>UP</i></a><a href="mailto:contact@pitchup.life">contact@pitchup.life</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="https://pitchup.life/">Privacy policy</a><small>© 2026 PitchUP. Local football in Dublin, Ireland.</small></div></footer>
+<footer><div class="in"><a class="logo" href="#top">Pitch<i>UP</i></a><a href="mailto:contact@pitchup.life">contact@pitchup.life</a><a href="privacy.html">Privacy policy</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="https://pitchup.life/">Privacy policy</a><small>© 2026 PitchUP. Local football in Dublin, Ireland.</small></div></footer>
 <div class="stk" id="stk"><a class="btn" id="stk-link" href="#games">See the games</a></div>
 
 <script>
@@ -273,7 +273,8 @@ all("[data-platform]").forEach(function(a){
   if((isA&&a.dataset.platform==="ios")||(isI&&a.dataset.platform==="android"))a.parentNode.appendChild(a);
   a.addEventListener("click",function(){track(a.dataset.platform+"_click",{link_url:a.href})});
 });
-if(isI)$("heroApp").href=IOS;
+if(isI)all('a.btn[href="#download"]').forEach(function(a){a.href=IOS});
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.btn");if(a&&a.href===IOS)track("ios_click",{link_url:a.href})});
 $("heroApp").addEventListener("click",function(){track("header_cta_click")});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="book.html"]');if(a)track("web_book_click",{link_url:a.href})});
 all("details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{question:x.querySelector("summary").textContent})})});
@@ -300,11 +301,11 @@ function card(g,solo){
   if(solo){var pic=el("div","pic"),u=/^https:\/\//.test(g.cover_image_url||"")?g.cover_image_url:"assets/coolock.jpg";pic.style.backgroundImage='url("'+encodeURI(u).replace(/"/g,"%22")+'")';r.appendChild(pic);r.appendChild(t)}
   return r;
 }
-function setLinks(href,label){["heroBook","lastBook","stk-link"].forEach(function(i){$(i).href=href;$(i).textContent=label})}
+function setLinks(href,label){if(isI&&href==="#download")href=IOS;["heroBook","lastBook","stk-link"].forEach(function(i){$(i).href=href;$(i).textContent=label})}
 function show(games){
   var box=$("list");box.textContent="";box.className=games.length===1?"solo":"";
   if(!games.length){
-    var n=el("div","none");n.appendChild(el("h3","","No games open right now"));n.appendChild(el("p","","New ones go up every week. Get the app and turn on alerts to hear first."));var a=el("a","btn","Get the app");a.href="#download";n.appendChild(a);box.appendChild(n);
+    var n=el("div","none");n.appendChild(el("h3","","No games open right now"));n.appendChild(el("p","","New ones go up every week. Get the app and turn on alerts to hear first."));var a=el("a","btn","Get the app");a.href=isI?IOS:"#download";n.appendChild(a);box.appendChild(n);
     setLinks("#download","Get the app");$("heroApp").hidden=true;return;
   }
   games.slice(0,8).forEach(function(g){box.appendChild(card(g,games.length===1))});
