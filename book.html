@@ -102,6 +102,21 @@
   .end{background:var(--n);color:#fff;border-radius:22px;overflow:hidden}.end img{display:block;width:100%;height:280px;object-fit:cover;object-position:50% 30%}.end .in{padding:18px 20px 22px}.end h2{font-size:30px;font-style:italic;line-height:1.02}.end p{color:#c3cde2}
   .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--n);color:#fff;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
   .bar.on{transform:none}.bar span{font-weight:700;font-size:14.5px;line-height:1.2}.bar a{background:var(--y);color:var(--n);font-weight:900;text-decoration:none;border-radius:14px;padding:13px 20px;white-space:nowrap}
+  /* ---- game page, before booking ---- */
+  .hero.shot{padding:0 0 24px;overflow:hidden}
+  .shot .cover{height:210px;background:#1d2b4d center/cover;position:relative}
+  .shot .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--n))}
+  .shot .cover .pill{position:absolute;z-index:1;left:20px;top:16px}
+  .shot .in{padding:0 20px;margin-top:-26px;position:relative}
+  .shot h1{margin:0}
+  .facts{margin-top:14px;display:grid;gap:10px}
+  .facts div{display:grid;grid-template-columns:62px 1fr;gap:10px}
+  .facts dt{color:#aebad2;font-size:14px;line-height:23px}
+  .facts dd{font-weight:700}.facts dd small{display:block;font-weight:500;font-size:14px;color:#c3cde2}
+  .shot .btn{font-size:18px;min-height:58px;line-height:28px;margin-top:20px}
+  .shot .btn.quiet{background:transparent;border:2px solid rgba(255,255,255,.45);color:#fff;font-size:16px;min-height:52px;line-height:18px;margin-top:8px}
+  .shot .tiny{font-size:14px;margin-top:12px;text-align:center}
+  #book{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -409,26 +424,28 @@
       }));
     }
 
+    var open = !joined && !cancelled && !over && left > 0;
     show([
-      h('div', { class: 'hero' },
+      open ? openHero(game, at, status, names) : h('div', { class: 'hero' },
         from && !joined ? h('p', { text: from + ' invited you', style: 'margin:0 0 8px;font-weight:700' }) : null,
         h('span', { class: 'pill', text: status }),
         h('div', { class: 'time', text: timeText(at) }),
         h('div', { class: 'day', text: dayText(at) }),
         h('h1', { text: game.title }),
-        h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') }),
-        !joined && !over && !cancelled && names.length > 1 ? h('p', { class: 'whoin', text: whoIsIn(names) }) : null,
-        off && !joined && !over && !cancelled && left > 0 && game.price > 0 ? h('p', { style: 'margin-top:12px;color:#f4f537;font-weight:900', text: 'First game? You pay ' + money(firstPrice(Number(game.price))) + ' instead of ' + money(game.price) + '. It comes off at checkout.' }) : null),
+        h('p', { text: [game.venue, game.area].filter(Boolean).join(' · ') })),
       notice ? h('div', { class: 'msg', text: notice }) : null,
       cancelled ? h('div', { class: 'card' }, h('h2', { text: 'This game has been cancelled' }), h('p', { class: 'muted', text: game.cancellation_reason || 'This game will not go ahead.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
       joined && !cancelled ? bookedCard(game, at, over) : null,
       !joined && !cancelled && (over || left === 0) ? h('div', { class: 'card' }, h('h2', { text: over ? 'This game has started' : 'Every spot is taken' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null,
-      !joined && !cancelled && !over && left > 0 ? (user ? payCard(game) : signInCard(game)) : null,
+      open && user ? payCard(game) : null,
       h('div', { class: 'card' },
         h('div', { class: 'row' }, h('h2', { text: 'Who’s going' }), h('span', { class: 'muted', text: taken + ' of ' + capacity })),
         h('div', { class: 'pitch' }, h('div', { class: 'spots' }, spots)),
         names.length ? h('p', { class: 'names on', text: names.join(', ') }) : null,
         joined ? null : h('p', { class: 'names', text: (names.length && game.host ? game.host.split(' ')[0] + ' is hosting. ' : '') + 'Teams are picked on the day.' })),
+      open && !user ? trustCard(game) : null,
+      open && !user ? signInCard(game) : null,
+      open ? questionsCard(game) : null,
       joined && !cancelled ? chatCard() : null,
       h('div', { class: 'card' },
         h('h2', { text: 'Good to know' }),
@@ -444,6 +461,53 @@
       joined && !over && !cancelled ? cancelLink(game, at) : null,
     ]);
     if (joined && !cancelled) startChat(mine);
+  }
+
+  var ASK = 'https://ig.me/m/pitchup_dublin';
+  function firstName(name) { return String(name || '').trim().split(/\s+/)[0]; }
+  function toBooking() {
+    var card = document.getElementById('book');
+    if (card) card.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  }
+  function askLink(place, text) {
+    return h('a', { class: 'btn quiet', href: ASK, target: '_blank', rel: 'noopener', text: text, onclick: function () { track('web_ask_' + place); } });
+  }
+
+  /* What someone sees before booking: the real pitch, the facts, then who is behind it. The form comes after. */
+  function openHero(game, at, status, names) {
+    var price = Number(game.price), cover = h('div', { class: 'cover' }, h('span', { class: 'pill', text: status }));
+    if (/^https:\/\/[\w./%-]+$/.test(game.cover_image_url || '')) cover.style.backgroundImage = 'url("' + game.cover_image_url + '")';
+    function fact(label, main, small) { return h('div', {}, h('dt', { text: label }), h('dd', {}, main, small ? h('small', { text: small }) : null)); }
+    return h('div', { class: 'hero shot' }, cover, h('div', { class: 'in' },
+      from ? h('p', { text: from + ' invited you', style: 'margin:0 0 6px;font-weight:700' }) : null,
+      h('h1', { text: game.title }),
+      h('dl', { class: 'facts' },
+        fact('When', dayText(at) + ', ' + timeText(at)),
+        fact('Where', game.venue, game.venue_address || game.area),
+        fact('Price', price > 0 ? money(price) : 'Free', off && price > 0 ? money(firstPrice(price)) + ' if it’s your first game' : ''),
+        fact('Level', [game.level, game.format].filter(Boolean).join(', ')),
+        names.length > 1 ? fact('Going', whoIsIn(names).replace(/ are playing$/, '')) : null),
+      h('button', { class: 'btn', type: 'button', text: 'Take a spot', onclick: function () { track('web_take_spot'); toBooking(); } }),
+      askLink('top', 'Ask us something first'),
+      price > 0 ? h('p', { class: 'tiny', text: 'Full refund if you cancel more than 24 hours before.' }) : null));
+  }
+
+  function trustCard(game) {
+    var host = firstName(game.host);
+    return h('div', { class: 'card' },
+      h('h2', { text: 'Coming on your own?' }),
+      h('p', { text: 'That’s what this is for. ' + (host ? 'Ask for ' + host + ' when you get there. ' : '') + 'You’ll be put on a team and you’re playing.' }),
+      h('p', { style: 'margin-top:10px' }, 'We’re a small crowd running games in Dublin. ',
+        h('a', { href: 'https://instagram.com/pitchup_dublin', target: '_blank', rel: 'noopener', style: 'font-weight:700', text: 'See us on Instagram' }), '.'));
+  }
+
+  function questionsCard(game) {
+    return h('div', { class: 'card' },
+      faq('What if I’m not very good?', 'This game is ' + String(game.level || 'mixed').toLowerCase() + ' level. People come for a run around and a laugh.'),
+      game.price > 0 ? faq('Is it safe to pay here?', 'Payment is handled by Stripe. Your card details go to them, and PitchUP never sees them.') : null,
+      faq('What if I can’t make it?', game.price > 0 ? 'Cancel more than 24 hours before kick-off for a full refund. After that there’s no refund.' : 'Cancel on this page so someone else can have your place.'),
+      faq('Do I need the app?', 'No. You can book, get your confirmation and cancel right here.'),
+      askLink('faq', 'Message us on Instagram'));
   }
 
   function whoIsIn(names) {
@@ -484,14 +548,14 @@
 
   /* ---------- Sign in: a code by email, no password ---------- */
   function signInCard(game) {
-    var box = h('div', { class: 'card' });
+    var box = h('div', { class: 'card', id: 'book' });
     var note = h('div', { class: 'msg', hidden: true });
     var name = h('input', { id: 'name', autocomplete: 'name', maxlength: 50, placeholder: 'e.g. Sean Murphy' });
     var email = h('input', { id: 'email', type: 'email', autocomplete: 'email', placeholder: 'you@example.com' });
     name.value = localStorage.getItem('pitchup_name') || '';
 
     function askEmail() {
-      var send = h('button', { class: 'btn', type: 'submit', text: 'Email me a code' });
+      var send = h('button', { class: 'btn', type: 'submit', text: 'Continue' });
       var google = h('button', { class: 'btn quiet', type: 'button', text: 'Continue with Google', onclick: async function () {
         var back = location.href.split('#')[0];
         var result = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
@@ -511,10 +575,10 @@
         track('web_code_sent');
         askCode(to);
       } },
-        h('h2', { text: game && game.price > 0 ? 'Book your spot' : 'Book your spot' }),
-        h('p', { class: 'muted', text: 'No app and no password. Use your app email if you have an account. Your first name shows on the team list.' }),
+        h('h2', { text: game ? 'Take your spot' : 'Sign in' }),
+        h('p', { class: 'muted', text: 'We’ll email you a code to check it’s you, so there’s no password. ' + (game && game.price > 0 ? 'You won’t pay anything on this step. ' : '') + 'Your first name shows on the team list.' }),
         h('label', { for: 'name', text: 'Your name' }), name,
-        h('label', { for: 'email', text: 'Email' }), email,
+        h('label', { for: 'email', text: 'Email (use your app one if you have an account)' }), email,
         send, inApp ? null : google, note));
     }
 
@@ -531,6 +595,7 @@
         signOutButton.hidden = false;
         await ensureProfile();
         await load();
+        toBooking();
       } },
         h('h2', { text: 'Check your email' }),
         h('p', { class: 'muted', text: 'We sent a code to ' + to + '. Check spam too.' }),
@@ -550,7 +615,7 @@
     var free = !(game.price > 0) || details.is_host;
     var note = h('div', { class: 'msg', hidden: true });
     var slot = h('div', { style: 'margin-top:8px' });
-    var button = h('button', { class: 'btn', type: 'button', text: free ? 'Book my free place' : 'Book and pay ' + money(game.price) });
+    var button = h('button', { class: 'btn', type: 'button', text: free ? 'Book my free place' : 'Go to payment' });
     var stripe = null, elements = null;
 
     button.addEventListener('click', async function () {
@@ -582,11 +647,11 @@
       }
     });
 
-    return h('div', { class: 'card' },
-      h('h2', { text: 'Book your spot' }),
-      h('p', { class: 'muted', text: 'Booking as ' + user.email }),
+    return h('div', { class: 'card', id: 'book' },
+      h('h2', { text: free ? 'Take your spot' : 'Last step: pay for your spot' }),
+      h('p', { class: 'muted', text: 'Booking as ' + user.email + (free ? '' : '. You’ll see the final price before you pay.') }),
       slot, note, button,
-      h('p', { class: 'muted', style: 'margin-top:10px', text: 'Cancel more than 24 hours before kick-off for a full refund.' }));
+      h('p', { class: 'muted', style: 'margin-top:10px', text: free ? 'Can’t make it later? You can cancel on this page.' : 'Payment is handled by Stripe, so we never see your card. Cancel more than 24 hours before kick-off for a full refund.' }));
   }
 
   async function saveBooking(paid) {
