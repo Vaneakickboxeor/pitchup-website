@@ -10,7 +10,7 @@
   if (!hero) return;
 
   var IOS = 'https://apps.apple.com/ie/app/pitchup-local-football/id6834001144';
-  var AND = 'https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/aaefbd41-8c69-4873-92ea-29af6858dc94';
+  var AND = 'https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/f57e297e-c914-499d-bf60-692f0acf0e57';
 
   // Anyone can edit a link, so everything from it is length-limited and only ever set as text.
   function text(key, max) { return (q.get(key) || '').replace(/\s+/g, ' ').trim().slice(0, max); }
