@@ -74,14 +74,15 @@
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   /* ---- front page ---- */
   .front{margin:0 -12px;background:var(--n);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;position:relative}
-  .front .pic{display:block;width:100%;height:min(41vh,330px);object-fit:cover;object-position:50% 12%}
-  .front .in{position:relative;margin-top:-64px;padding:0 20px 24px}
-  .front:before{content:"";position:absolute;left:0;right:0;top:0;height:min(41vh,330px);background:linear-gradient(transparent 52%,var(--n) 97%);z-index:0}
+  .front .pic{display:block;width:100%;height:min(34vh,290px);object-fit:cover;object-position:50% 45%}
+  .front>.pill{position:absolute;left:20px;top:14px;font-size:15px;padding:6px 14px}
+  .front .in{position:relative;margin-top:-6px;padding:0 20px 24px}
+  .front:before{content:"";position:absolute;left:0;right:0;top:0;height:min(34vh,290px);background:linear-gradient(transparent 72%,var(--n) 100%);z-index:0}
   .front .pic{position:relative;z-index:-1}.front{isolation:isolate}
-  .front h1 span{display:block}.front h1{font-style:italic;font-stretch:112%;font-size:clamp(32px,9.6vw,48px);line-height:1;margin:0}
+  .front h1 span{display:block}.front h1{font-size:clamp(34px,10.4vw,50px);line-height:1;letter-spacing:-.035em;margin:0}
+  .front .where{color:var(--y);font-weight:800;font-size:19px;line-height:1.25}
+  .ask{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;font-weight:700;font-size:15px}
   .front p{color:#dbe2f0;margin:10px 0 0;font-size:16px}
-  .offer{position:absolute;z-index:2;left:14px;top:14px;background:var(--y);color:var(--n);border-radius:18px;padding:9px 13px;rotate:-6deg;text-align:center;font-weight:900;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.35);animation:pop .5s .25s cubic-bezier(.3,1.6,.5,1) both}
-  .offer b{display:block;font-size:30px;letter-spacing:-.03em}.offer span{font-size:12.5px;display:block;margin-top:3px}
   .front .btn{margin-top:14px;font-size:18px;min-height:58px;line-height:26px}
   .front .btn+.btn{margin-top:8px;min-height:50px;font-size:16px;line-height:18px;background:transparent;border:2px solid rgba(255,255,255,.55);color:#fff}
   .front .tiny{font-size:13.5px;color:#aebad2;margin-top:12px;text-align:center}
@@ -95,11 +96,10 @@
   .g .in4{font-size:14px;font-weight:700;color:var(--g)}
   .why{display:grid;grid-template-columns:minmax(0,1fr) 128px;grid-template-rows:100%;gap:16px;align-items:center;background:var(--n);color:#fff;border-radius:22px;padding:0 0 0 20px;overflow:hidden;height:226px}
   .why h2{font-size:22px;line-height:1.08;margin-bottom:8px}.why p{color:#c3cde2;font-size:15px}
-  .why img{width:128px;height:auto;align-self:start;margin-top:22px;border-radius:14px 0 0 0;display:block}
+  .why .btn{margin-top:14px;min-height:46px;padding:12px 16px;font-size:15px}.why img{width:128px;height:auto;align-self:start;margin-top:22px;border-radius:14px 0 0 0;display:block}
   .why.y{background:var(--y);color:var(--n)}.why.y p{color:#3a4152}
   .steps{list-style:none;display:grid;gap:12px}.steps li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}.steps b{display:block}.steps em{font-style:normal;background:var(--y);border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:900}
   details{border-bottom:1px solid var(--line)}details:last-child{border:0}summary{cursor:pointer;font-weight:900;padding:14px 0;min-height:48px}details p{padding:0 0 14px;color:var(--m)}
-  .end{background:var(--n);color:#fff;border-radius:22px;overflow:hidden}.end img{display:block;width:100%;height:280px;object-fit:cover;object-position:50% 30%}.end .in{padding:18px 20px 22px}.end h2{font-size:30px;font-style:italic;line-height:1.02}.end p{color:#c3cde2}
   .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--n);color:#fff;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s;box-shadow:0 -6px 24px rgba(0,0,0,.2)}
   .bar.on{transform:none}.bar span{font-weight:700;font-size:14.5px;line-height:1.2}.bar a{background:var(--y);color:var(--n);font-weight:900;text-decoration:none;border-radius:14px;padding:13px 20px;white-space:nowrap}
   /* ---- game page, before booking ---- */
@@ -298,18 +298,13 @@
     off = offer ? Number(offer.discount_percent) || 0 : 0;
   }
   function firstPrice(price) { return Math.round(price * (100 - off)) / 100; }
-  function getApp(place, text) {
-    return h('a', { class: 'btn', href: APP_STORE, text: text, onclick: function () { track('list_get_app_' + place); } });
-  }
-  function toGames(place, text) {
-    return h('a', { class: 'btn', href: '#games', text: text, onclick: function () { track('list_see_games_' + place); } });
-  }
   function faq(q, a) {
     var d = h('details', {}, h('summary', { text: q }), h('p', { text: a }));
     d.addEventListener('toggle', function () { if (d.open) track('list_faq'); });
     return d;
   }
 
+  function gameLink(g) { return 'book.html?g=' + encodeURIComponent(g.id); }
   async function listGames() {
     var loaded = await Promise.all([
       sb.from('games').select('id,title,venue,area,game_date,day_offset,time,price,format,status,cover_image_url').eq('status', 'upcoming'),
@@ -320,16 +315,14 @@
       .map(function (g) { return { game: g, at: kickoffOf(g) }; })
       .filter(function (g) { return g.at > Date.now(); })
       .sort(function (a, b) { return a.at - b.at; });
-    var month = dublin(games.length ? games[0].at : Date.now(), { month: 'long' });
-    var waiting = month !== dublin(Date.now(), { month: 'long' });
 
     var cards = games.map(function (item, index) {
       var g = item.game, price = Number(g.price);
       var spots = h('span', { class: 'in4', text: 'Spots open' });
       item.spots = spots;
-      var photo = h('div', { class: 'ph' }, index === 0 ? h('span', { class: 'pill', text: 'Next game' }) : null, h('strong', { text: g.title }));
+      var photo = h('div', { class: 'ph' }, h('strong', { text: g.title }));
       if (/^https:\/\/[\w./%-]+$/.test(g.cover_image_url || '')) photo.style.backgroundImage = 'url("' + g.cover_image_url + '")';
-      return h('a', { class: 'g', href: 'book.html?g=' + encodeURIComponent(g.id), onclick: function () { track('list_game_tap'); } },
+      return h('a', { class: 'g', href: gameLink(g), onclick: function () { track('list_game_tap'); } },
         photo,
         h('div', { class: 'bd' },
           h('div', { class: 'row' }, h('b', { text: dayText(item.at) + ', ' + timeText(item.at) }),
@@ -338,43 +331,40 @@
           h('div', { class: 'go' }, spots, h('i', { text: 'Take a spot' }))));
     });
 
+    var next = games[0], nextPrice = next ? Number(next.game.price) : 0;
+    topApp.hidden = android;
     show([
-      h('section', { class: 'front' },
-        h('img', { class: 'pic', src: 'assets/hero-goal.jpg', alt: 'A footballer being lifted in the air by a big bearded teammate while everyone watches', width: 900, height: 975 }),
-        off ? h('div', { class: 'offer' }, h('b', { text: off + '% off' }), h('span', { text: 'your first game' })) : null,
+      next ? h('section', { class: 'front' },
+        h('img', { class: 'pic', src: 'assets/pitch-ball.jpg', alt: 'A football on the line of an astro pitch', width: 1080, height: 840 }),
+        h('span', { class: 'pill', text: 'Next game' }),
         h('div', { class: 'in' },
-          h('h1', {}, h('span', { text: 'Your mates cancelled.' }), ' ', h('span', { text: 'Play anyway.' })),
-          h('p', { text: 'Football in Dublin. Come on your own and we’ll put you on a team.' }),
-          iphone ? getApp('top', 'Get the free app') : toGames('top', 'Pick your game'),
-          iphone ? toGames('top', 'Or book here') : android ? null : getApp('top', 'Get the iPhone app'),
-          h('p', { class: 'tiny', text: 'Full refund if you cancel more than 24 hours before.' }))),
-      h('h2', { class: 'sec', id: 'games', text: 'Next games' }),
+          h('h1', { text: dublin(next.at, { weekday: 'long' }) + ', ' + timeText(next.at) }),
+          h('p', { class: 'where', text: next.game.venue + (next.game.area ? ', ' + next.game.area : '') }),
+          h('p', { text: dublin(next.at, { day: 'numeric', month: 'long' }) + '. Casual ' + (next.game.format || 'football') + '. Come on your own or bring a mate.' }),
+          h('a', { class: 'btn', href: gameLink(next.game), onclick: function () { track('list_game_tap'); track('list_book_top'); } },
+            'Book my spot, ' + (nextPrice > 0 ? money(off ? firstPrice(nextPrice) : nextPrice) : 'free')),
+          h('p', { class: 'tiny', text: (off && nextPrice > 0 ? 'First-game price, normally ' + money(nextPrice) + '. ' : '') + 'No app needed. Full refund if you cancel more than 24 hours before.' }),
+          h('a', { class: 'ask', target: '_blank', rel: 'noopener', href: 'https://ig.me/m/pitchup_dublin', text: 'Got a question? Message us on Instagram', onclick: function () { track('list_message'); } }))) : null,
+      cards.length > 1 ? h('h2', { class: 'sec', id: 'games', text: 'Other games' }) : null,
       result.error ? h('div', { class: 'card', text: 'Games could not be loaded. Refresh to try again.' }) : null,
       !result.error && !games.length ? h('div', { class: 'card', text: 'No games open right now. Check back soon.' }) : null,
-    ].concat(cards, [
-      h('h2', { class: 'sec', text: 'More than a booking' }),
-      h('div', { class: 'why y' }, h('div', {},
-        h('h2', { text: waiting ? month + '’s leaderboard starts from zero' : 'The ' + month + ' leaderboard is open' }),
-        h('p', { text: 'Play one game and you’re on it. Can you finish top?' })),
-        h('img', { src: 'assets/s-4.jpg', alt: 'The monthly leaderboard in the app', loading: 'lazy', width: 420, height: 909 })),
-      h('div', { class: 'why' }, h('div', {},
-        h('h2', { text: 'See who’s playing before you go' }),
-        h('p', { text: 'Then vote for the best player after the final whistle.' })),
-        h('img', { src: 'assets/s-2.jpg', alt: 'A game page in the app, with the players shown on a pitch', loading: 'lazy', width: 420, height: 909 })),
+    ].concat(cards.slice(1), [
       h('div', { class: 'card' }, h('h2', { text: 'How it works' }),
         h('ol', { class: 'steps' },
           h('li', {}, h('em', { text: '1' }), h('div', {}, h('b', { text: 'Pick a game' }), h('span', { class: 'muted', text: 'Every one shows the pitch, the price and the level.' }))),
           h('li', {}, h('em', { text: '2' }), h('div', {}, h('b', { text: 'Pay for your spot' }), h('span', { class: 'muted', text: off ? 'Your ' + off + '% comes off by itself on your first one.' : 'Everyone pays up front, so people actually turn up.' }))),
-          h('li', {}, h('em', { text: '3' }), h('div', {}, h('b', { text: 'Turn up' }), h('span', { class: 'muted', text: 'Teams are picked on the night. Bring water and the right boots.' }))))),
+          h('li', {}, h('em', { text: '3' }), h('div', {}, h('b', { text: 'Turn up' }), h('span', { class: 'muted', text: 'Teams are picked on the day. Bring water and the right boots.' }))))),
       h('div', { class: 'card' },
         faq('Can I come on my own?', 'Yes, that’s the whole idea. Bring a mate if you like, but you don’t need one.'),
         faq('What if I’m not very good?', 'Every game shows its level before you book. Most are mixed.'),
         faq('What if I can’t make it?', 'Cancel more than 24 hours before kick-off and you get a full refund.'),
         faq('Is it on Android?', 'Not on Google Play yet. You can book everything right here on the website instead.')),
-      h('div', { class: 'end' }, h('img', { src: 'assets/keeper.jpg', alt: 'Somebody’s mam in goalkeeper gloves and a PitchUP bib', loading: 'lazy', width: 800, height: 833 }),
-        h('div', { class: 'in' }, h('h2', { text: 'Goals are covered. We need you up front.' }),
-          iphone ? getApp('end', off ? 'Get the app, ' + off + '% off' : 'Get the free app') : toGames('end', 'Pick your game'))),
-      h('p', { class: 'foot', text: 'App screens show sample players.' }),
+      android ? null : h('div', { class: 'why' }, h('div', {},
+        h('h2', { text: 'Playing often? Get the app' }),
+        h('p', { text: 'Game chat, reminders and new games as they open.' }),
+        h('a', { class: 'btn', href: APP_STORE, text: 'Get the app', onclick: function () { track('list_get_app_end'); } })),
+        h('img', { src: 'assets/s-2.jpg', alt: 'A game page in the app', loading: 'lazy', width: 420, height: 909 })),
+      h('p', { class: 'foot', text: android ? '' : 'App screen shows sample players.' }),
     ]));
     track('list_view');
 
@@ -383,11 +373,13 @@
       var live = await sb.rpc('pitchup_game_details', { p_game_id: item.game.id });
       if (live.error || !live.data) return;
       var taken = Number(live.data.game.taken), left = Math.max(Number(live.data.game.capacity) - taken, 0);
+      if (item === next && left === 0) app.querySelector('.front .pill').textContent = 'Full';
       item.spots.textContent = left === 0 ? 'Full' : taken >= 3 ? taken + ' in, ' + left + ' spots left' : 'Be one of the first in';
     });
 
-    var bar = h('div', { class: 'bar' }, h('span', { text: off ? off + '% off your first game' : 'Football in Dublin' }),
-      iphone ? h('a', { href: APP_STORE, text: 'Get the app', onclick: function () { track('list_get_app_bar'); } }) : h('a', { href: '#games', text: 'Pick a game', onclick: function () { track('list_see_games_bar'); } }));
+    if (!next) return;
+    var bar = h('div', { class: 'bar' }, h('span', { text: dublin(next.at, { weekday: 'long' }) + ' ' + timeText(next.at) + ', ' + (next.game.area || next.game.venue) }),
+      h('a', { href: gameLink(next.game), text: 'Book', onclick: function () { track('list_game_tap'); track('list_book_bar'); } }));
     document.body.appendChild(bar);
     document.body.style.paddingBottom = '110px';
     if (window.IntersectionObserver) new IntersectionObserver(function (seen) { bar.classList.toggle('on', !seen[0].isIntersecting); }).observe(app.querySelector('.front'));
