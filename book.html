@@ -18,6 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="motion.css?v=3">
+<link rel="stylesheet" href="mygames.css?v=1">
 <style>
   :root{--bg:#eef0f5;--m:#4a5674;--g:#1f7049;--r:#b3263d}
   body{background:var(--bg);line-height:1.45}
@@ -116,11 +117,6 @@
   @media(max-width:899px){.site-top nav a:not(.keep){display:none}.site-top .logo{margin-right:auto}}
   /* my games */
   .hero.me{padding-block:26px 30px}.hero.me h1{font-size:clamp(40px,12vw,56px)}
-  .mrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:13px 0;border-top:2px solid var(--rule);text-decoration:none}
-  .mday{text-align:center;font-weight:700;font-size:14px;line-height:1.2;background:var(--bg);border-radius:12px;padding:7px 0}.mday b{display:block;font-size:22px;font-weight:900;line-height:1}
-  .mwhat b{display:block;font-weight:800;line-height:1.25}.mtag{font-size:14px;font-weight:700;color:var(--m)}
-  main .card.ticket{padding:0;overflow:hidden}.ticket .cover{height:170px}.ticket .pad{padding:0 20px 22px;margin-top:-20px;position:relative}main .ticket h2{font-size:30px}.ticket .facts dd{overflow-wrap:anywhere}
-  .ticket .duo .btn{margin-top:8px}
   @media(max-width:379px){.site-top .btn{display:none}}
   /* wider screens: use the width */
   @media(min-width:900px){
@@ -143,8 +139,7 @@
     .list .how{grid-column-start:1}.list .wide,.list .why{grid-column:1/-1}
     .list .why{grid-template-columns:minmax(0,1fr) 220px;height:300px;padding-left:44px}.list .why img{width:200px;margin-top:36px;border-radius:26px 26px 0 0;border-width:5px 5px 0}.list .why h2{font-size:40px}.list .why p{font-size:18px}.list .why .btn{width:auto;display:inline-flex}
     .list .card{padding:28px}.list .card h2{font-size:30px}
-    main.mine .hero.me{border-radius:18px;padding:34px}.ticket .cover{height:240px}.ticket .pad{padding:0 26px 26px}
-    main.one{padding-top:28px;max-width:640px}main.one .hero{border-radius:18px}
+        main.one{padding-top:28px;max-width:640px}main.one .hero{border-radius:18px}
   }
 </style>
 </head>
@@ -608,16 +603,6 @@
   }
 
   /* ---------- My games ---------- */
-  function untilText(at) {
-    function key(ms) { return dublin(ms, { year: 'numeric', month: '2-digit', day: '2-digit' }); }
-    var now = Date.now();
-    if (at < now) return 'On now';
-    if (key(at) === key(now)) return 'Today';
-    if (key(at) === key(now + 86400000)) return 'Tomorrow';
-    for (var days = 2; days < 60; days++) if (key(at) === key(now + days * 86400000)) return 'In ' + days + ' days';
-    return dublin(at, { day: 'numeric', month: 'long' });
-  }
-
   async function myGames() {
     document.title = 'My games · PitchUP';
     topApp.hidden = android;
@@ -632,90 +617,12 @@
     }
     await ensureProfile();
     track('me_view');
-    var loaded = await Promise.all([
-      sb.from('bookings').select('game_id').eq('user_id', user.id),
-      sb.from('pitchup_social_players').select('display_name').eq('id', user.id).maybeSingle(),
-    ]);
-    if (loaded[0].error) return show(h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: 'Your games didn’t load' }), h('p', { class: 'muted', text: 'Check your connection and try again.' }), h('button', { class: 'btn', type: 'button', text: 'Try again', onclick: function () { location.reload(); } })), 'one mine');
-    var ids = loaded[0].data.map(function (row) { return row.game_id; });
-    var found = ids.length ? await sb.from('games').select('*').in('id', ids) : { data: [] };
-    var mine = (found.data || []).map(function (g) { return { game: g, at: kickoffOf(g) }; });
-    // An hour's play, so a game stays at the top while it is on.
-    var next = mine.filter(function (m) { return m.game.status === 'upcoming' && m.at + 3600000 > Date.now(); }).sort(function (a, b) { return a.at - b.at; });
-    var past = mine.filter(function (m) { return next.indexOf(m) < 0; }).sort(function (a, b) { return b.at - a.at; });
-    var played = past.filter(function (m) { return m.game.status !== 'cancelled'; });
-    var name = (loaded[1].data && loaded[1].data.display_name) || (user.user_metadata || {}).display_name || '';
-    var full = next.length ? (await sb.rpc('pitchup_game_details', { p_game_id: next[0].game.id })).data : null;
-
-    show([[
-      at_(1, h('div', { class: 'hero me' },
-        h('h1', { text: name ? 'Hi, ' + firstName(name) : 'My games' }),
-        h('p', { text: next.length ? (next.length === 1 ? '1 game' : next.length + ' games') + ' coming up.' : 'Nothing booked right now.' }))),
-      at_(2, next.length ? nextCard(next[0], full) : h('div', { class: 'card' }, h('h2', { text: 'Fancy a game?' }), h('p', { class: 'muted', text: 'Pick one, take a spot and it’ll show up here.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' }))),
-      at_(3, next.length > 1 ? h('div', { class: 'card' }, h('h2', { text: 'Also booked' }), next.slice(1).map(function (m) { return row(m, untilText(m.at)); })) : null),
-      at_(4, past.length ? h('div', { class: 'card' }, h('div', { class: 'row' }, h('h2', { text: 'Before' }), h('span', { class: 'muted', text: played.length + ' played' })), past.slice(0, 20).map(function (m) { return row(m, m.game.status === 'cancelled' ? 'Cancelled' : 'Played'); })) : null),
-    ], [
-      at_(5, next.length ? h('div', { class: 'card navy' }, h('h2', { text: 'Play again' }), h('p', { class: 'muted', text: 'See what else is on.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null),
-      at_(6, detailsCard(name)),
-      at_(7, h('div', { class: 'card' }, h('h2', { text: 'Need a hand?' }), h('p', { class: 'muted' }, 'A booking, a refund, anything. Email ', h('a', { href: 'mailto:support@pitchup.life', text: 'support@pitchup.life' }), '.'), askLink('me', 'Message us on Instagram'))),
-    ]], 'game mine');
+    // The signed-in part is its own file, so people who only came to book never load it.
+    if (!window.pitchupMyGames) await loadFile('mygames.js?v=1');
+    window.pitchupMyGames({ sb: sb, user: user, h: h, app: app, track: track, words: words, message: message, kickoffOf: kickoffOf, dublin: dublin, timeText: timeText, firstName: firstName, mapsLink: mapsLink, gameLink: gameLink, calendar: calendar, signOut: signOut, ask: ASK, avatars: SUPABASE_URL + '/storage/v1/object/public/pitchup-avatars/' });
   }
-
-  function row(m, label) {
-    return h('a', { class: 'mrow', href: gameLink(m.game) },
-      h('span', { class: 'mday' }, h('b', { text: dublin(m.at, { day: 'numeric' }) }), dublin(m.at, { month: 'short' })),
-      h('span', { class: 'mwhat' }, h('b', { text: m.game.title }), h('span', { class: 'muted', text: dublin(m.at, { weekday: 'short' }) + ' ' + timeText(m.at) + ', ' + m.game.venue })),
-      h('span', { class: 'mtag', text: label }));
-  }
-
-  function nextCard(m, full) {
-    var g = full ? full.game : m.game, names = ((full && full.roster) || []).map(function (p) { return p.is_you ? 'You' : firstName(p.display_name); });
-    var cover = h('div', { class: 'cover' }, h('span', { class: 'pill', text: untilText(m.at) }));
-    if (/^https:\/\/[\w./%-]+$/.test(g.cover_image_url || '')) cover.style.backgroundImage = 'url("' + g.cover_image_url + '")';
-    function fact(label, main, small) { return main ? h('div', {}, h('dt', { text: label }), h('dd', {}, main, small ? h('small', { text: small }) : null)) : null; }
-    return h('div', { class: 'card navy ticket' }, cover, h('div', { class: 'pad' },
-      h('h2', { text: g.title }),
-      h('dl', { class: 'facts' },
-        fact('When', dayText(m.at) + ', ' + timeText(m.at), 'Come ten minutes early'),
-        fact('Where', g.venue, g.venue_address || g.area),
-        fact('Meet', g.arrival_instructions),
-        fact('Host', firstName(g.host)),
-        fact('Going', full ? g.taken + ' of ' + g.capacity : '', names.join(', '))),
-      h('a', { class: 'btn', href: gameLink(g), text: 'Open game and chat', onclick: function () { track('me_open_game'); } }),
-      h('div', { class: 'duo' },
-        h('a', { class: 'btn quiet', target: '_blank', rel: 'noopener', href: mapsLink(g), text: 'Directions' }),
-        h('button', { class: 'btn quiet', type: 'button', text: 'Add to calendar', onclick: function () { calendar(g, m.at); } })),
-      h('p', { class: 'muted', style: 'margin-top:14px', text: 'Can’t make it? You can cancel on the game page.' })));
-  }
-
-  function detailsCard(name) {
-    var box = h('div', { class: 'card' });
-    function view() {
-      box.textContent = '';
-      [h('h2', { text: 'Your details' }),
-        h('p', {}, h('b', { text: name || 'No name yet' })), h('p', { class: 'muted', text: user.email }),
-        h('button', { class: 'btn quiet', type: 'button', text: 'Change name', onclick: edit }),
-        h('button', { class: 'link', type: 'button', text: 'Sign out', onclick: signOut })].forEach(function (n) { box.appendChild(n); });
-    }
-    function edit() {
-      var input = h('input', { id: 'newname', maxlength: 50, autocomplete: 'name' }), note = h('div', { class: 'msg', hidden: true }), save = h('button', { class: 'btn', type: 'submit', text: 'Save' });
-      input.value = name;
-      box.textContent = '';
-      box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
-        event.preventDefault();
-        var to = input.value.trim().slice(0, 50);
-        if (!to) return message(note, 'Add your name so the others know who’s coming.', true);
-        save.disabled = true;
-        var result = await sb.from('pitchup_social_players').upsert({ id: user.id, display_name: to }, { onConflict: 'id' });
-        if (result.error) { save.disabled = false; return message(note, words(result.error), true); }
-        await sb.auth.updateUser({ data: { display_name: to } });
-        localStorage.setItem('pitchup_name', to);
-        myGames();
-      } }, h('h2', { text: 'Change name' }), h('label', { for: 'newname', text: 'Your name' }), input, save, h('button', { class: 'link', type: 'button', text: 'Never mind', onclick: view }), note));
-      input.focus();
-    }
-    view();
-    return box;
+  function loadFile(src) {
+    return new Promise(function (done, failed) { document.head.appendChild(h('script', { src: src, onload: done, onerror: failed })); });
   }
 
   /* ---------- Sign in: a code by email, no password ---------- */
