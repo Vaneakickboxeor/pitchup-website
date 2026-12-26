@@ -5,7 +5,7 @@
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function all(q, el) { return Array.prototype.slice.call((el || d).querySelectorAll(q)); }
 
-  // Someone already signed in on this browser sees "My games" instead of "Sign in".
+  // Someone already signed in on this browser sees "Sign out" beside "My games", everyone else sees "Sign in".
   var KEY = 'sb-serybtndcyzzsfuuzpwn-auth-token';
   // The booking page replaces this with its own. Elsewhere, end the session and forget it on this device.
   window.pitchupSignOut = window.pitchupSignOut || function () {
@@ -17,16 +17,11 @@
   };
   window.pitchupSignedIn = function (yes) {
     root.classList.toggle('me-in', !!yes);
-    all('[data-me]').forEach(function (a) {
-      a.textContent = yes ? 'My games' : 'Sign in';
-      var out = a.parentNode.querySelector('.out');
-      if (yes && !out) {
-        out = d.createElement('button'); out.type = 'button'; out.className = 'out'; out.textContent = 'Sign out';
-        out.addEventListener('click', function () { window.pitchupSignOut(); });
-        a.parentNode.appendChild(out);
-      } else if (!yes && out) out.remove();
-    });
+    all('[data-sign]').forEach(function (a) { a.textContent = yes ? 'Sign out' : 'Sign in'; });
   };
+  all('[data-sign]').forEach(function (a) {
+    a.addEventListener('click', function (e) { if (root.classList.contains('me-in')) { e.preventDefault(); window.pitchupSignOut(); } });
+  });
   try { if (localStorage.getItem(KEY)) window.pitchupSignedIn(true); } catch (e) { /* storage blocked: leave it as Sign in */ }
 
   // Called by the booking page after a place is saved.

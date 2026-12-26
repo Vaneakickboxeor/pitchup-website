@@ -121,12 +121,8 @@ main.fresh>*,main.fresh .col>*{animation:rise .5s calc(var(--i,0)*60ms) cubic-be
 /* Confetti when a place is booked */
 .bits{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.bits i{position:absolute;left:50%;top:34%}
 
-/* Sign out, next to My games on every page. On phones it takes the place of the header's yellow button. */
-header nav button.out{background:none;border:0;padding:0;margin:0;color:inherit;opacity:.8;font:inherit;font-weight:700;white-space:nowrap;cursor:pointer;min-height:44px}
-header nav button.out:hover{opacity:1;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-header nav:has(button.out){align-items:center}
-@media(max-width:899px){.me-in .site-top .btn{display:none}.me-in header nav{gap:22px}}
-header nav a[data-me]{white-space:nowrap}
-.me-in header nav a,.me-in header nav button.out{display:inline-flex;align-items:center;min-height:44px;line-height:1.2;padding-block:0;font-size:inherit}
-@media(max-width:899px){.me-in header nav a:not([data-me]){display:none}}
-@media(max-width:379px){.me-in header .in{gap:12px}.me-in header nav{gap:14px;font-size:15px}}
+/* My games, with Sign in or Sign out beside it, on every page. Phones have no room for the header's yellow button as well; the page has its own. */
+header nav{align-items:center}
+header nav a{display:inline-flex;align-items:center;min-height:44px;line-height:1.2;white-space:nowrap}
+@media(max-width:899px){.site-top .in>.btn{display:none}header nav{gap:22px!important}header .logo{margin-right:auto}}
+@media(max-width:379px){header .in{gap:12px!important}header nav{gap:14px!important;font-size:15px}}
