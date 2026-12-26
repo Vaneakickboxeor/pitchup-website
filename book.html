@@ -99,6 +99,7 @@
   .front .btn{margin-top:18px;font-size:19px;min-height:60px}
   .front .tiny{font-size:15px;color:var(--md);margin-top:12px;text-align:center}
   .ask{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:4px;font-weight:700;font-size:16px;text-underline-offset:4px}
+  .exp{background:var(--n);color:#fff;border-radius:0 0 26px 26px;margin:0 -12px 2px;padding:10px 16px 20px}main .exp h1{font-size:32px;line-height:1.15;font-style:normal;font-stretch:104%;letter-spacing:-.03em}.exp p{color:var(--md);font-size:14px;font-weight:600}
   .sec-h{font-size:34px;margin:28px 4px 4px}
   .g{display:block;text-decoration:none;background:#fff;border-radius:18px;overflow:hidden}
   .g .ph{height:140px;background:#1d2b4d center/cover;position:relative}
@@ -136,6 +137,7 @@
     .list .front .pad{margin:0;align-self:center;padding:56px 24px 56px 0}
     .list .front h1{font-size:clamp(56px,6vw,84px)}.list .front>.pill{left:auto;right:28px;top:24px}
     .list .front .btn{width:auto;display:inline-flex;min-width:280px}.list .front .tiny{text-align:left;max-width:30em}.list .front .ask{justify-content:flex-start}
+    .list .exp{grid-column:1/-1;margin-inline:calc(var(--side)*-1);padding:26px var(--side) 30px}main .exp h1{font-size:46px}.exp p{font-size:17px}
     .list .sec-h{grid-column:1/-1;font-size:52px;margin:44px 0 6px}
     .list .how{grid-column-start:1}.list .wide,.list .why{grid-column:1/-1}
     .list .why{grid-template-columns:minmax(0,1fr) 220px;height:300px;padding-left:44px}.list .why img{width:200px;margin-top:36px;border-radius:26px 26px 0 0;border-width:5px 5px 0}.list .why h2{font-size:40px}.list .why p{font-size:18px}.list .why .btn{width:auto;display:inline-flex}
@@ -382,8 +384,8 @@
         photo,
         h('div', { class: 'bd' },
           h('div', { class: 'row' }, h('b', { text: dayText(item.at) + ', ' + timeText(item.at) }),
-            h('span', { class: 'pr' }, off && price > 0 ? h('s', { text: money(price) }) : null, h('span', { text: price > 0 ? money(off ? firstPrice(price) : price) : 'Free' }))),
-          h('p', { class: 'muted', text: [g.venue, g.format].filter(Boolean).join(', ') + (off && price > 0 ? '. First-game price.' : '') }),
+            h('span', { class: 'pr' }, user ? h('span', { text: price > 0 ? money(price) : 'Free' }) : off && price > 0 ? h('s', { text: money(price) }) : null, user ? null : h('span', { text: price > 0 ? money(off ? firstPrice(price) : price) : 'Free' }))),
+          h('p', { class: 'muted', text: [g.venue, g.format].filter(Boolean).join(', ') + (off && price > 0 ? user ? '. ' + money(firstPrice(price)) + ' if it’s your first game.' : '. First-game price.' : '') }),
           h('div', { class: 'go' }, spots, item.go)));
     });
 
@@ -391,7 +393,14 @@
     var next = games.find(function (item) { return !full[item.game.id]; }) || games[0];
     var nextFull = !!next && !!full[next.game.id], pill = next === games[0] ? 'Next game' : 'Next open game', nextPrice = next ? Number(next.game.price) : 0;
     topApp.hidden = android;
-    show([
+    // Signed in, this is the app's Explore screen: the games and nothing else.
+    if (user) {
+      show([
+        h('div', { class: 'exp' }, h('h1', { text: 'Explore' }), h('p', { text: games.length ? games.length + (games.length === 1 ? ' game' : ' games') + ' coming up' : 'No games up yet' })),
+        result.error ? h('div', { class: 'card wide', text: 'Games could not be loaded. Refresh to try again.' }) : null,
+        !result.error && !games.length ? h('div', { class: 'card wide' }, h('h2', { text: 'No games open right now' }), h('p', { class: 'muted', text: 'New ones go up on Instagram and in the app first.' })) : null,
+      ].concat(cards), 'list explore');
+    } else show([
       next ? h('section', { class: 'front' },
         h('img', { class: 'pic', src: 'assets/pitch-ball.jpg', alt: 'A football on the line of an astro pitch', width: 1080, height: 840 }),
         h('span', { class: 'pill', text: nextFull ? 'Next game, full' : pill }),
@@ -433,12 +442,12 @@
       var live = await sb.rpc('pitchup_game_details', { p_game_id: item.game.id });
       if (live.error || !live.data) return;
       var taken = Number(live.data.game.taken), left = Math.max(Number(live.data.game.capacity) - taken, 0);
-      if (item === next) {
+      if (item === next && !user) {
         app.querySelector('.front .pill').textContent = left === 0 ? 'Next game, full' : left <= 3 ? pill + ', ' + left + (left === 1 ? ' spot left' : ' spots left') : pill;
         if (left === 0) app.querySelector('.front .btn').textContent = 'See the game';
       }
-      item.go.textContent = left === 0 ? 'See the game' : 'Take a spot';
-      item.spots.textContent = left === 0 ? 'Full' : taken >= 3 ? taken + ' going, ' + left + (left === 1 ? ' spot left' : ' spots left') : 'Be one of the first in';
+      item.go.textContent = left === 0 || live.data.joined ? 'See the game' : 'Take a spot';
+      item.spots.textContent = live.data.joined ? 'You’re in ✓' : left === 0 ? 'Full' : taken >= 3 ? taken + ' going, ' + left + (left === 1 ? ' spot left' : ' spots left') : 'Be one of the first in';
     });
 
     if (!next || user) return; // signed in, the app's bar is there instead
