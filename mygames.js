@@ -15,7 +15,7 @@ window.pitchupMyGames = function (P) {
   /* ---------- Small parts ---------- */
   function icon(name) {
     var ns = 'http://www.w3.org/2000/svg', svg = d.createElementNS(ns, 'svg'), use = d.createElementNS(ns, 'use');
-    svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', 'assets/icons.svg#' + name); svg.appendChild(use);
+    svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', 'assets/icons.svg?v=2#' + name); svg.appendChild(use);
     return svg;
   }
   function initials(name) { return String(name || 'P').trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase() || 'P'; }
@@ -146,6 +146,7 @@ window.pitchupMyGames = function (P) {
   function upcoming() {
     var next = S.live[0];
     return [[
+      cameByCode() ? passwordPrompt() : null,
       S.off.map(function (m) { return row('a', { class: 'rw solo off', href: P.gameLink(m.game) }, icon('close-circle'), m.game.title, 'Cancelled, ' + shortDay(m.at) + ', ' + P.timeText(m.at)); }),
       next ? nextCard(next) : prompt('No game booked', S.open ? plural(S.open, 'game is', 'games are') + ' open this week.' : 'Book a spot and it will show up here.'),
     ], [
@@ -359,6 +360,7 @@ window.pitchupMyGames = function (P) {
       h('div', { class: 'box' }, link('person-add-outline', 'Invite a mate', 'Send them PitchUP', function () { invite(null); }, true)),
       h('div', { class: 'stack' }, h('h2', { text: 'Settings' }), h('div', { class: 'box' },
         link('notifications-outline', 'Notifications', 'Choose what the app sends you', notifications),
+        link('lock-closed-outline', 'Password', 'Set one or change it', password),
         link('megaphone-outline', 'Want to host games?', 'Message us on Instagram', P.ask),
         link('help-buoy-outline', 'Help and support', 'Payments, bookings, anything else', 'mailto:support@pitchup.life'),
         link('document-text-outline', 'Privacy policy', '', 'privacy.html'))),
@@ -440,6 +442,39 @@ window.pitchupMyGames = function (P) {
       Object.assign(S.me, next); try { localStorage.setItem('pitchup_name', next.display_name); } catch (e) { /* storage blocked */ }
       before = JSON.stringify(v); track('me_profile_saved'); s.close(); draw(); toast('Profile saved');
     }
+  }
+  function cameByCode() { try { return localStorage.getItem('pitchup_code') === '1'; } catch (e) { return false; } }
+  function forgetCode() { try { localStorage.removeItem('pitchup_code'); } catch (e) { /* storage blocked */ } }
+  function passwordPrompt() {
+    var box = h('div', { class: 'tint' }, h('div', {}, h('b', { text: 'Skip the code next time' }), h('p', { text: 'Set a password and use it here and in the app.' })),
+      h('button', { class: 'dark press', type: 'button', text: 'Set a password', onclick: password }), h('button', { class: 'nah', type: 'button', text: 'No thanks', onclick: function () { forgetCode(); box.remove(); } }));
+    return box;
+  }
+  function password() {
+    var s = sheet('Your password', 'For the website and the app'), needs = false;
+    var one = h('input', { id: 'pw-new', type: 'password', autocomplete: 'new-password', minlength: 8 }), code = h('input', { id: 'pw-code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 10 });
+    var codeRow = h('div', { hidden: true }, h('label', { for: 'pw-code', text: 'Code from your email' }), code), note = h('p', { class: 'hint', style: 'text-align:left;margin-top:10px', role: 'status', text: 'At least 8 characters.' });
+    var show = h('input', { type: 'checkbox', onchange: function () { one.type = show.checked ? 'text' : 'password'; } }), save = h('button', { class: 'yel press', type: 'submit', text: 'Save password' });
+    function say(text, bad) { note.textContent = text; note.className = 'hint' + (bad ? ' bad' : ''); }
+    var form = h('form', { class: 'bx', id: 'pw-form', novalidate: true, onsubmit: async function (e) {
+      e.preventDefault();
+      if (one.value.length < 8) return say('Use at least 8 characters.', true);
+      if (needs && !code.value.trim()) return say('Enter the code we emailed you.', true);
+      save.disabled = true; save.textContent = 'Saving…';
+      var change = { password: one.value }; if (needs) change.nonce = code.value.replace(/\s/g, '');
+      var r = await sb.auth.updateUser(change), err = r.error;
+      // Signed in a while ago: a code proves it is still them before the password changes.
+      if (err && !needs && /reauth/i.test((err.code || '') + err.message)) {
+        var sent = await sb.auth.reauthenticate(); save.disabled = false; save.textContent = 'Save password';
+        if (sent.error) return say(P.words(sent.error), true);
+        needs = true; codeRow.hidden = false; code.focus(); return say('We sent a code to ' + user.email + ' to check it’s you.');
+      }
+      save.disabled = false; save.textContent = 'Save password';
+      if (err) return say(/different/i.test(err.message) ? 'That’s already your password.' : /nonce|reauth/i.test((err.code || '') + err.message) ? 'That code didn’t work. Check the newest email.' : P.words(err), true);
+      forgetCode(); track('me_password_set'); s.close(); draw(); toast('Password saved');
+    } }, h('input', { type: 'email', autocomplete: 'username', value: user.email || '', readonly: true, hidden: true }), h('label', { for: 'pw-new', text: 'New password' }), one, codeRow, note);
+    save.setAttribute('form', 'pw-form');
+    fill(s.body, form, h('label', { class: 'bx sw' }, h('span', {}, h('b', { text: 'Show password' })), show)); s.foot.hidden = false; fill(s.foot, save); one.focus();
   }
   async function notifications() {
     var s = sheet('Notifications', 'What the app sends to your phone'), KEYS = [['booking_confirmations', 'Booking confirmed', 'When you get a spot'], ['booking_cancellations', 'Cancellations', 'If a game or your place is cancelled'], ['game_reminders', 'Game reminders', 'Before you play'], ['new_games', 'New games', 'When one goes up'], ['promotions', 'Offers', 'Discounts and deals']];

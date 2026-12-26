@@ -18,7 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="motion.css?v=3">
-<link rel="stylesheet" href="mygames.css?v=2">
+<link rel="stylesheet" href="mygames.css?v=3">
 <style>
   :root{--bg:#eef0f5;--m:#4a5674;--g:#1f7049;--r:#b3263d}
   body{background:var(--bg);line-height:1.45}
@@ -70,6 +70,7 @@
   label{display:block;font-weight:700;font-size:15px;margin:14px 0 5px}
   input{width:100%;font:inherit;font-size:16px;padding:14px;border:2px solid var(--rule);border-radius:12px;background:#fff;color:var(--n)}
   input:focus{border-color:var(--n);outline:0}
+  .pw{position:relative}.pw input{padding-right:76px}.pw .see{position:absolute;right:4px;top:50%;translate:0 -50%;min-width:64px;min-height:44px;background:none;border:0;font:inherit;font-size:15px;font-weight:700;color:var(--n);text-decoration:underline;cursor:pointer}
   .msg{border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;margin-top:12px;background:#fbfbc8;color:var(--n)}
   .msg.bad{background:#fdecef;color:var(--r)}
   .sure{list-style:none;padding:14px 0 0;margin-top:18px;border-top:2px solid var(--rule);display:grid;gap:9px;font-size:15px;color:var(--m)}
@@ -281,7 +282,7 @@
   function appBar() {
     function tab(icon, label, href, on) {
       var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), use = document.createElementNS(ns, 'use');
-      svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', 'assets/icons.svg#' + icon); svg.appendChild(use);
+      svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', 'assets/icons.svg?v=2#' + icon); svg.appendChild(use);
       return h('a', { href: href, 'aria-current': on ? 'page' : null }, h('span', {}, svg), label);
     }
     if (!user || myView || document.querySelector('.mgbar')) return;
@@ -632,14 +633,14 @@
     await ensureProfile();
     track('me_view');
     // The signed-in part is its own file, so people who only came to book never load it.
-    if (!window.pitchupMyGames) await loadFile('mygames.js?v=1');
+    if (!window.pitchupMyGames) await loadFile('mygames.js?v=2');
     window.pitchupMyGames({ sb: sb, user: user, h: h, app: app, track: track, words: words, message: message, kickoffOf: kickoffOf, dublin: dublin, timeText: timeText, firstName: firstName, mapsLink: mapsLink, gameLink: gameLink, calendar: calendar, signOut: signOut, ask: ASK, avatars: SUPABASE_URL + '/storage/v1/object/public/pitchup-avatars/' });
   }
   function loadFile(src) {
     return new Promise(function (done, failed) { document.head.appendChild(h('script', { src: src, onload: done, onerror: failed })); });
   }
 
-  /* ---------- Sign in: a code by email, no password ---------- */
+  /* ---------- Sign in: a password, a code by email, or Google ---------- */
   function signInCard(game) {
     var box = h('div', { class: 'card', id: 'book' });
     var note = h('div', { class: 'msg', hidden: true });
@@ -648,13 +649,66 @@
     name.value = localStorage.getItem('pitchup_name') || '';
     var askName = !myView; // Signing in needs only an email. The name is asked for if there is no account yet.
 
-    function askEmail() {
-      var send = h('button', { class: 'btn', type: 'submit', text: 'Continue' });
-      var google = h('button', { class: 'btn quiet', type: 'button', text: 'Continue with Google', onclick: async function () {
+    function remember(byCode) { // My games offers a password to anyone who came in with a code
+      try { if (byCode) localStorage.setItem('pitchup_code', '1'); else localStorage.removeItem('pitchup_code'); } catch (e) { /* storage blocked */ }
+    }
+    async function inside(who) {
+      user = who;
+      await ensureProfile();
+      if (window.pitchupSignedIn) window.pitchupSignedIn(true);
+      if (myView) return myGames();
+      appBar();
+      await load();
+      toBooking();
+    }
+    function googleButton() {
+      return inApp ? null : h('button', { class: 'btn quiet', type: 'button', text: 'Continue with Google', onclick: async function () {
         var back = location.href.split('#')[0];
         var result = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back } });
         if (result.error) message(note, words(result.error), true);
       } });
+    }
+
+    function askPassword() {
+      var pass = h('input', { id: 'password', type: 'password', autocomplete: 'current-password' });
+      var go = h('button', { class: 'btn', type: 'submit', text: 'Sign in' });
+      var see = h('button', { class: 'see', type: 'button', text: 'Show', 'aria-label': 'Show password', onclick: function () { var on = pass.type === 'password'; pass.type = on ? 'text' : 'password'; see.textContent = on ? 'Hide' : 'Show'; see.setAttribute('aria-label', see.textContent + ' password'); } });
+      async function code() {
+        message(note, '');
+        askName = !myView;
+        askEmail();
+        if (/^\S+@\S+\.\S+$/.test(email.value.trim()) && !askName) box.querySelector('button[type=submit]').click();
+      }
+      box.textContent = '';
+      box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
+        event.preventDefault();
+        var to = email.value.trim();
+        if (!/^\S+@\S+\.\S+$/.test(to)) return message(note, 'Check your email address.', true);
+        if (!pass.value) return message(note, 'Enter your password, or get a code instead.', true);
+        go.disabled = true; message(note, '');
+        var result = await sb.auth.signInWithPassword({ email: to, password: pass.value });
+        if (result.error) {
+          go.disabled = false;
+          track('web_password_failed');
+          if (/confirm/i.test(result.error.message)) return message(note, 'You haven’t confirmed your email yet. Get a code below and you’re in.', true);
+          return message(note, /invalid/i.test(result.error.message) ? 'That email and password don’t match. If you never set a password, get a code instead.' : words(result.error), true);
+        }
+        track('web_password_in');
+        remember(false);
+        await inside(result.data.user);
+      } },
+        h('h2', { text: 'Sign in' }),
+        h('p', { class: 'muted', text: 'Same email and password as the app.' }),
+        h('label', { for: 'email', text: 'Email' }), email,
+        h('label', { for: 'password', text: 'Password' }), h('div', { class: 'pw' }, pass, see),
+        go, note,
+        h('button', { class: 'btn quiet', type: 'button', text: 'Email me a code instead', onclick: code }), googleButton(),
+        h('p', { class: 'muted', style: 'margin-top:14px', text: 'Booked on the website or forgot your password? Get a code, then set a password in your account.' }),
+        myView ? null : h('button', { class: 'link', type: 'button', text: 'I’m new here', onclick: function () { message(note, ''); askEmail(); } })));
+    }
+
+    function askEmail() {
+      var send = h('button', { class: 'btn', type: 'submit', text: 'Continue' });
       box.textContent = '';
       box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
         event.preventDefault();
@@ -675,10 +729,10 @@
       } },
         h('h2', { text: game ? 'Take your spot' : 'Sign in' }),
         game && game.price > 0 ? h('p', { class: 'price' }, h('b', { text: money(off ? firstPrice(Number(game.price)) : game.price) }), off ? ' if it’s your first game, ' + money(game.price) + ' after that' : '') : null,
-        h('p', { class: 'muted', text: myView && !askName ? 'Use the email you booked with or use in the app. We’ll send you a code, so there’s no password.' : 'We’ll email you a code to check it’s you, so there’s no password. ' + (game && game.price > 0 ? 'You won’t pay anything on this step. ' : '') + 'Your first name shows on the team list.' }),
+        h('p', { class: 'muted', text: myView && !askName ? 'Use the email you booked with or use in the app. We’ll send you a code.' : 'We’ll email you a code to check it’s you. ' + (game && game.price > 0 ? 'You won’t pay anything on this step. ' : '') + 'Your first name shows on the team list.' }),
         askName ? h('label', { for: 'name', text: 'Your name' }) : null, askName ? name : null,
-        h('label', { for: 'email', text: myView ? 'Email' : 'Email (use your app one if you have an account)' }), email,
-        send, inApp ? null : google, note, game ? sure(game) : null));
+        h('label', { for: 'email', text: 'Email' }), email,
+        send, h('button', { class: 'btn quiet', type: 'button', text: myView ? 'Use my password' : 'I have an account', onclick: function () { message(note, ''); askPassword(); } }), googleButton(), note, game ? sure(game) : null));
     }
 
     function askCode(to) {
@@ -690,13 +744,8 @@
         go.disabled = true; message(note, '');
         var result = await sb.auth.verifyOtp({ email: to, token: input.value.replace(/\s/g, ''), type: 'email' });
         if (result.error) { go.disabled = false; return message(note, 'That code didn’t work. Check the newest email.', true); }
-        user = result.data.user;
-        await ensureProfile();
-        if (window.pitchupSignedIn) window.pitchupSignedIn(true);
-        if (myView) return myGames();
-        appBar();
-        await load();
-        toBooking();
+        remember(true);
+        await inside(result.data.user);
       } },
         h('h2', { text: 'Check your email' }),
         h('p', { class: 'muted', text: 'We sent a code to ' + to + '. Check spam too.' }),
@@ -707,7 +756,7 @@
       input.focus();
     }
 
-    askEmail();
+    if (myView) askPassword(); else askEmail();
     return box;
   }
 

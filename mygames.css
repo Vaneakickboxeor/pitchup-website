@@ -172,3 +172,5 @@ body.has-mgbar .site-foot{padding-bottom:110px}
 
 @media(max-width:899px){.mgbar{view-transition-name:tabs}}
 @media(min-width:900px){.mgbar.out{display:none}}
+.mg .nah{min-height:44px;text-align:center!important;text-decoration:underline;text-underline-offset:4px;font-weight:700;font-size:15px;color:#3a475e!important}
+.mgs .sw.bx{padding:8px 16px}
