@@ -335,7 +335,7 @@ function show(games){
   sp.appendChild(el("strong","",main.left?open(main.left):"Full"));if(main.left)sp.appendChild(d.createTextNode(", "+money(main.price)));tm.appendChild(sp);
   if(main.left&&off&&main.price)tm.appendChild(el("span","",money(firstPrice(main.price))+" if it’s your first game"));
   nx.appendChild(td);nx.appendChild(tm);
-  if(main.left)setLinks(link(main),"Book my spot");
+  if(main.left)setLinks(link(main),"Book my spot");else setLinks(BOOK,"See the games");
   if(main.left){
     $("push").textContent=open(main.left)+" "+lower(when)+", "+(main.venue||"Dublin")+".";
   }
