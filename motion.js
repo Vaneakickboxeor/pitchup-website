@@ -5,6 +5,10 @@
   var still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function all(q, el) { return Array.prototype.slice.call((el || d).querySelectorAll(q)); }
 
+  // Someone already signed in on this browser sees "My games" instead of "Sign in".
+  window.pitchupSignedIn = function (yes) { all('[data-me]').forEach(function (a) { a.textContent = yes ? 'My games' : 'Sign in'; }); };
+  try { if (localStorage.getItem('sb-serybtndcyzzsfuuzpwn-auth-token')) window.pitchupSignedIn(true); } catch (e) { /* storage blocked: leave it as Sign in */ }
+
   // Called by the booking page after a place is saved.
   window.pitchupCheer = function () {
     if (still || !d.body.animate) return;

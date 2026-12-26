@@ -22,6 +22,7 @@ h3{font-size:20px;font-weight:800;line-height:1.25}
 .site-top{background:var(--n);color:#fff;padding-top:env(safe-area-inset-top,0px)}
 .site-top .in{display:flex;align-items:center;gap:28px;height:72px}
 .logo{font-weight:900;font-stretch:108%;font-size:25px;letter-spacing:-.03em;margin-right:auto;text-decoration:none}.logo i{color:var(--y);font-size:1.12em}
+.site-top nav a{white-space:nowrap}
 .site-top nav{display:flex;gap:28px;font-weight:700}
 .site-top nav a{text-decoration:none}.site-top nav a:hover,.site-top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .site-top .btn{min-height:44px;padding:10px 18px;font-size:16px}

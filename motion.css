@@ -31,8 +31,8 @@ nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repe
 .hero h1 .ln:nth-child(1)>span{animation-delay:.08s}.hero h1 .ln:nth-child(2)>span{animation-delay:.18s}
 .hero h1 .ln:nth-child(3)>span{animation-delay:.98s;animation-duration:.6s}
 @keyframes line{from{transform:translateY(112%)}}
-.hero p{animation:rise .6s 1.15s cubic-bezier(.2,.8,.2,1) both}
-.hero .cta{animation:rise .5s .35s cubic-bezier(.2,.8,.2,1) both}
+.hero .in p{animation:rise .6s 1.15s cubic-bezier(.2,.8,.2,1) both}
+.hero .in .cta{animation:rise .5s .35s cubic-bezier(.2,.8,.2,1) both}
 .hero .tk:not([hidden]){animation:ticket .7s .5s cubic-bezier(.2,1.1,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes ticket{from{opacity:0;transform:translateX(-46px) rotate(-2.5deg)}}
