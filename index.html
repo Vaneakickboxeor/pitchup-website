@@ -25,6 +25,7 @@
 <meta name="twitter:image" content="https://pitchup.life/assets/og.jpg">
 
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PitchUP","url":"https://pitchup.life/","logo":"https://pitchup.life/assets/icon.png","email":"support@pitchup.life","description":"Football games in Dublin you can join on your own.","areaServed":"Dublin, Ireland","sameAs":["https://www.instagram.com/pitchup_dublin/","https://apps.apple.com/ie/app/pitchup-local-football/id6834001144"]}</script>
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 
@@ -76,9 +77,12 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .a0 h1,.act h2{pointer-events:none}
 .a0 h1{max-width:9.2em}.act h2{max-width:6em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.ofr{display:inline-block;background:var(--y);color:var(--n)!important;font-weight:900;border-radius:12px;padding:8px 14px;margin-top:16px;transform:rotate(-1.5deg)}.ofr[hidden]{display:none}
-.a0 .btn.line{background:rgba(16,27,51,.82)}@media(max-width:600px){.ofr:not([hidden])+.next{display:none}}
-.next{margin-top:26px!important;font-weight:600}.next b{font-weight:800;color:#fff}
+.a0 .btn.line{background:rgba(16,27,51,.82)}
+.tk{display:flex;width:100%;max-width:520px;margin-top:28px;background:#fff;color:var(--n);border-radius:16px;overflow:hidden}
+.tk:active{transform:scale(.99)}
+.tk .td{background:var(--y);padding:16px 18px;font-weight:700;line-height:1.25;flex:none;display:grid;align-content:center}.tk .td b{display:block;font-size:34px;font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:1}
+.tk .tm{padding:14px 18px;line-height:1.35;display:grid;align-content:center}.tk .tm b{font-size:19px;font-weight:900;line-height:1.2}.tk .tm span{font-size:16px;color:var(--soft)}.tk .tm span strong{color:var(--n);font-weight:800}
+.tk+.cta{margin-top:14px}
 .hint{position:absolute;z-index:2;right:var(--gut);bottom:28px;font-weight:700;display:none}.gl .hint{display:block}
 .more-acts{display:grid;gap:48px;padding:72px 0}
 .gl .stage{height:430vh}
@@ -99,7 +103,7 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .g .d{font-size:18px;font-weight:700;line-height:1.3}.g .d b{display:block;font-size:clamp(46px,4.8vw,68px);font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:.95}
 .g h3{font-size:clamp(22px,2vw,28px);font-weight:900}.g .m{font-weight:600;margin-top:2px}
 .pips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}.pips i{width:15px;height:15px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--n)}.pips i.f{background:var(--n)}
-.g .l{font-weight:800}
+.g .l{font-weight:800}.g .f{font-size:15px;font-weight:600;line-height:1.35}.solo .g .f{font-size:16px}
 .solo .g{grid-template-columns:1.15fr 1fr;padding:0;border:0;background:var(--n);color:#fff;border-radius:22px;overflow:hidden;gap:0;align-items:stretch}
 .solo .pic{min-height:420px;background:#1b2747 center/cover;position:relative;order:2}
 .solo .txt{padding:clamp(24px,4vw,56px);display:grid;gap:22px;align-content:center}
@@ -107,6 +111,14 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .solo .pips i{width:20px;height:20px;box-shadow:inset 0 0 0 2px var(--y)}.solo .pips i.f{background:var(--y)}
 .solo .btn{justify-self:start}
 .none{background:var(--n);color:#fff;border-radius:22px;padding:clamp(28px,5vw,64px);display:grid;gap:14px;justify-items:start}.none h3{font-size:clamp(28px,3.4vw,44px);font-weight:900;font-style:italic}
+
+/* Who, and what happens with your money */
+.who{background:var(--n);color:#fff;padding-block:clamp(80px,9vw,140px)}
+.who .two{grid-template-columns:1fr 1.25fr;align-items:start}
+.who h2{font-size:clamp(40px,5vw,76px)}
+.who p.say{font-size:clamp(18px,1.5vw,21px);margin-top:24px;max-width:27em;color:#dfe5f3}
+.ans{border-top:2px solid #fff}.ans div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 28px;padding:20px 0;border-bottom:2px solid var(--line)}
+.ans dt{font-weight:800;font-size:20px;line-height:1.3}.ans dd{color:#dfe5f3}
 
 /* Group chat */
 .chat-s{background:#fff;color:var(--n);padding-block:clamp(80px,10vw,150px)}
@@ -130,10 +142,11 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .stores{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .store{display:flex;align-items:center;gap:13px;min-height:64px;padding:11px 22px 11px 18px;border-radius:12px;background:#fff;color:var(--n);font-weight:800;line-height:1.2;transition:transform .12s}
 .store svg{width:27px;height:27px;flex:none}.store small{display:block;font-weight:500;font-size:14px;color:var(--soft)}
-.andr{font-size:15px!important;margin-top:14px;display:none}.is-android .andr{display:block}
+
 .phones{display:flex;justify-content:center;gap:clamp(10px,1.6vw,24px);margin-top:clamp(48px,6vw,84px)}
-.phones figure{flex:1 1 0;max-width:270px}.phones figure:nth-child(odd){margin-top:52px}
-.smp{font-size:14px;text-align:center;padding:26px 0 34px;color:#d9ecdf}
+.phones figure{flex:1 1 0;max-width:290px}.phones figure:nth-child(odd){margin-top:52px}
+.smp{font-size:15px;text-align:center;padding:26px 0 34px;color:#d9ecdf}
+.nost{font-size:16px!important;margin-top:18px}.nost a{font-weight:800;text-decoration:underline;text-underline-offset:4px}
 .phones figcaption{font-weight:800;font-size:17px;text-align:center;margin-bottom:14px}
 .phones img{width:100%;height:auto;border-radius:clamp(22px,2.6vw,36px);border:clamp(5px,.55vw,8px) solid #0a1020;box-shadow:0 26px 50px rgba(4,30,18,.45)}
 .qr{display:none;align-items:center;gap:18px;margin-top:22px;font-weight:600;max-width:24em}.qr img{width:104px;height:104px;background:#fff;padding:9px;border-radius:10px;flex:none}.desk .qr{display:flex}
@@ -166,12 +179,15 @@ footer small{width:100%;color:var(--md);font-size:14px}
   .cam::after{background:linear-gradient(180deg,rgba(13,22,48,.92),rgba(13,22,48,.6) 38%,transparent 62%)}
   .a0,.gl .act{justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top,0px))}
   h1{font-size:clamp(42px,12.6vw,60px)}.act h2{font-size:clamp(40px,11.6vw,56px)}
-  .act p{margin-top:14px;line-height:1.4}.next{margin-top:14px!important}
+  .act p{margin-top:14px;line-height:1.4}
+  .gl .a0 .tk{position:absolute;left:var(--gut);right:var(--gut);width:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:0}
+  .tk .td{padding:12px 14px}.tk .td b{font-size:28px}.tk .tm{padding:12px 14px}.tk .tm b{font-size:17px}.tk .tm span{font-size:15px}
+  .ans div{grid-template-columns:minmax(0,1fr)}.who .two{grid-template-columns:minmax(0,1fr)}
   .gl .a0 .cta{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
   .a0 .cta .btn{flex:1 1 0;padding-inline:14px;font-size:17px}
   .cam[data-step="1"]::after{background:linear-gradient(180deg,rgba(13,22,48,.92),rgba(13,22,48,.75) 24%,transparent 34%)}
   .desk .qr{display:none}
-  .hint{right:auto;left:0;width:100%;text-align:center;bottom:calc(88px + env(safe-area-inset-bottom,0px));font-size:15px;text-shadow:0 1px 6px #0d1630}
+  .hint{right:auto;left:0;width:100%;text-align:center;bottom:calc(208px + env(safe-area-inset-bottom,0px));font-size:15px;text-shadow:0 1px 6px #0d1630}
   .two,.app-t,.faq .two{grid-template-columns:minmax(0,1fr)}
   .g{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}.g .btn{grid-column:1/-1}.g .d{grid-row:1}.g .w{grid-column:1/-1}.g .s{grid-column:1/-1}
   .solo .g{grid-template-columns:minmax(0,1fr)}.solo .pic{min-height:230px;order:0}.solo .btn{justify-self:stretch}
@@ -180,15 +196,17 @@ footer small{width:100%;color:var(--md);font-size:14px}
   .stores .store{flex:1 1 100%}
   .stk{display:block}.stk.show{transform:none}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
+@media(max-width:800px) and (max-height:700px){.cam[data-step="0"] .hint,.cam:not([data-step]) .hint{display:none}}
+@media(max-width:800px) and (max-height:600px){.cam{min-height:540px}.a0 p{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
 
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ap" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></symbol><symbol id="an" viewBox="0 0 24 24"><path fill="#00C3FF" d="M3.6 1.6c-.3.3-.5.8-.5 1.4v18c0 .6.2 1.1.5 1.4l.1.1L13.8 12.4v-.2L3.7 1.5z"/><path fill="#FFD400" d="m17.2 15.8-3.4-3.4v-.2l3.4-3.4.1.1 4 2.3c1.1.6 1.1 1.7 0 2.4z"/><path fill="#FF3A44" d="M17.3 15.7 13.8 12.3 3.6 22.4c.4.4 1 .4 1.7.1l12-6.8"/><path fill="#00F076" d="M17.3 8.9 5.3 2.1c-.7-.4-1.3-.3-1.7.1l10.2 10.1z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ap" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></symbol><symbol id="an" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 20.500h16"/></symbol></svg>
 <header class="top" id="top-bar"><div class="in">
   <a class="logo" href="#top" aria-label="PitchUP, top of page">Pitch<i>UP</i></a>
-  <nav aria-label="Main"><a href="#games">Games</a><a href="#download">The app</a><a href="#faq">Questions</a><a class="bk" href="book.html">Book online</a></nav>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="#faq">Questions</a><a class="bk" href="book.html">Book online</a></nav>
 </div></header>
 
 <main id="top">
@@ -198,29 +216,40 @@ footer small{width:100%;color:var(--md);font-size:14px}
       <div class="act a0 on"><div class="in" style="width:100%">
         <h1>Your mates cancelled. Play anyway.</h1>
         <p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
-        <p class="ofr" id="ofr" hidden></p>
-        <p class="next" id="next">New games go up every week.</p>
+        <a class="tk" id="next" href="#games" hidden></a>
         <div class="cta"><a class="btn" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div>
       </div></div>
       <div class="hint" id="hint">Tap an open spot</div>
       <div class="more-acts">
         <div class="act a1"><div class="in" style="width:100%"><h2>See who’s in.</h2><p id="t1">Every booking is a player on the pitch. Every marker is a spot you could take.</p></div></div>
-        <div class="act a2"><div class="in" style="width:100%"><h2>Take a spot.</h2><p id="t2">Come on your own or bring a mate. Pay by card, get an email, and the place is yours.</p><div class="cta"><button class="btn" id="takeBtn" type="button">Take this one</button></div></div></div>
-        <div class="act a3"><div class="in" style="width:100%"><h2>Turn up and play.</h2><p>Teams are picked on the night. Come ten minutes early with water and the right boots.</p></div></div>
+        <div class="act a2"><div class="in" style="width:100%"><h2>Take a spot.</h2><p id="t2">Come on your own or bring a mate. Pay by card, get an email, and your place is saved.</p><div class="cta"><button class="btn" id="takeBtn" type="button">Take this one</button></div></div></div>
+        <div class="act a3"><div class="in" style="width:100%"><h2>Turn up and play.</h2><p>Teams are picked when everyone’s there. Come ten minutes early with water and the right boots.</p></div></div>
       </div>
       <div class="yours" id="yours" role="status" hidden><b id="yT">That’s you on the pitch.</b><p id="yP">This is just a try-out. Book a real game to keep the spot.</p><div class="row"><a class="btn" id="yB" href="#games">See the games</a><button class="btn line" id="yX" type="button">Close</button></div></div>
     </div>
   </section>
 
   <section class="fix" id="games"><div class="in">
-    <div class="fix-h"><h2>Next games</h2><p>Straight from the app, with live numbers. Book here or in the app, whichever suits you.</p></div>
+    <div class="fix-h"><h2>Next games</h2><p id="fixP">Live from the app. Book here in a couple of minutes, with nothing to install.</p></div>
     <div id="list"><div class="none"><h3>Loading the fixtures</h3><p>If nothing appears, <a href="book.html" style="text-decoration:underline">see all open games</a>.</p></div></div>
+  </div></section>
+
+  <section class="who" id="who"><div class="in two">
+    <div><h2>You’re booking with Ion.</h2>
+      <p class="say">He lives in Dublin, sets up the games and answers the messages. PitchUP is small and it’s new, so if you’re not sure about something, ask him before you book.</p>
+      <div class="cta"><a class="btn" id="askBtn" href="https://ig.me/m/pitchup_dublin" target="_blank" rel="noopener">Message us on Instagram</a><a class="btn line" href="about.html">Who we are</a></div></div>
+    <dl class="ans">
+      <div><dt>You can’t make it</dt><dd>Cancel more than 24 hours before kick-off and you get a full refund.</dd></div>
+      <div><dt>We call it off</dt><dd>Everyone who paid gets all of it back.</dd></div>
+      <div><dt>Your card</dt><dd>Stripe takes the payment. We never see your card number.</dd></div>
+      <div><dt>On your own</dt><dd>That’s what this is for. You get put on a team when you arrive.</dd></div>
+    </dl>
   </div></section>
 
   <section class="chat-s"><div class="in two">
     <div><h2>Football dies in the group chat.</h2>
       <p class="say">Everyone’s in until it’s time to commit. Then it’s off, and that’s another week without a game.</p>
-      <p class="say"><b>On PitchUP, people book their spot and pay for it.</b> So the number you see is the number who’ve actually signed up.</p></div>
+      <p class="say"><b>On PitchUP you take a spot, and everyone can see who’s in.</b> No chasing, no maybes, and an open spot is open to anyone.</p></div>
     <div><div class="ph" role="img" aria-label="A made-up group chat where everyone drops out, then a PitchUP alert about a game with open spots">
       <div class="h">Tuesday football<small>11 members</small></div>
       <div class="b me">Football Tuesday? Need 10</div><div class="b"><b>Conor</b>Count me in</div><div class="b"><b>Shane</b>Maybe. Depends on work</div><div class="b"><b>Dave</b>Can’t, sorry lads</div><div class="b"><b>Mick</b>Knee’s at me</div><div class="b"><b>Conor</b>Actually it’s my mam’s birthday</div><div class="b off">Game cancelled</div>
@@ -232,39 +261,38 @@ footer small{width:100%;color:var(--md);font-size:14px}
       <div><p>Book in a few taps, chat to everyone in the game, and keep track of the people you like playing with.</p>
         <div class="stores">
           <a class="store" data-platform="ios" href="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144"><svg aria-hidden="true"><use href="#ap"/></svg><span>Download for iPhone<small>App Store, free</small></span></a>
-          <a class="store" data-platform="android" href="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/f57e297e-c914-499d-bf60-692f0acf0e57"><svg aria-hidden="true"><use href="#an"/></svg><span>Download for Android<small>Direct download, free</small></span></a>
+          <a class="store" data-platform="android" href="download.html#android"><svg aria-hidden="true"><use href="#an"/></svg><span>Android<small>Not on Google Play yet. See your options</small></span></a>
         </div>
-        <p class="andr">Android may ask you to allow installs from your browser. That’s normal: it’s a direct download, not a Play Store app. Using Instagram? Open this page in your browser first.</p>
-        <div class="qr"><img src="assets/qr.svg" width="104" height="104" alt="QR code for this page"><span>On a computer? Point your phone camera here.</span></div></div></div>
-    <div class="phones" id="get" tabindex="0" aria-label="Screens from the app">
-      <figure><figcaption>Pick a game</figcaption><img src="assets/new-1.jpg" width="640" height="1385" alt="The explore screen, with games by date" loading="lazy"></figure>
-      <figure><figcaption>See who’s in</figcaption><img src="assets/new-2.jpg" width="640" height="1385" alt="A game page showing who is going, on a pitch" loading="lazy"></figure>
-      <figure><figcaption>Keep track</figcaption><img src="assets/new-5.jpg" width="640" height="1385" alt="The my games screen, with a booked game" loading="lazy"></figure>
-      <figure><figcaption>Talk before kick-off</figcaption><img src="assets/new-3.jpg" width="640" height="1385" alt="The chat screen, with game chats and messages" loading="lazy"></figure>
-      <figure><figcaption>Chase the top spot</figcaption><img src="assets/new-4.jpg" width="640" height="1385" alt="The monthly leaderboard" loading="lazy"></figure>
-    </div><p class="smp">Screens from the app, with sample players.</p></div></section>
+        <p class="nost">Rather not install anything? <a href="book.html">Book on the website</a> instead.</p>
+        <div class="qr"><img src="assets/qr.svg" width="104" height="104" alt="QR code for the PitchUP website"><span>On a computer? Point your phone camera here.</span></div></div></div>
+    <div class="phones" id="get" tabindex="0" aria-label="Example screens from the app">
+      <figure><figcaption>Pick a game</figcaption><img src="assets/ex-1.jpg" width="640" height="1385" alt="The explore screen, with an example game" loading="lazy"></figure>
+      <figure><figcaption>See who’s in</figcaption><img src="assets/ex-2.jpg" width="640" height="1385" alt="An example game page showing who is going, on a pitch" loading="lazy"></figure>
+      <figure><figcaption>Keep track</figcaption><img src="assets/ex-3.jpg" width="640" height="1385" alt="The my games screen, with an example booking" loading="lazy"></figure>
+      <figure><figcaption>Talk before kick-off</figcaption><img src="assets/ex-4.jpg" width="640" height="1385" alt="The chat screen, with example messages" loading="lazy"></figure>
+    </div><p class="smp">Real screens from the app, showing an example game with made-up players.</p></div></section>
 
   <section class="faq" id="faq"><div class="in two"><h2>Before you join</h2><div>
-          <details><summary>What is PitchUP?</summary><p>A football app for Dublin. Find a game, take a spot, turn up and play. You can also host your own.</p></details>
-          <details><summary>Do I need a team?</summary><p>No team, no problem. Join a game on your own. Got mates? Tell them to grab a spot too.</p></details>
-          <details><summary>What if I’m not very good?</summary><p>Every game shows its level before you book. Pick one that suits you.</p></details>
-          <details><summary>What does it cost, and how do I pay?</summary><p>The app is free to download. Each game shows its price on the card before you book. You pay by card in the app or on the booking page, processed through Stripe.</p></details>
-          <details><summary>What happens on the night?</summary><p>Check the game page for the venue and details, and use the game chat to say hello or sort a lift. Then turn up and play.</p></details>
-          <details><summary>Can I run my own game?</summary><p>Yes. Host a game, invite players and keep track of bookings in PitchUP. Short a player? You can recruit people straight from the app.</p></details>
-          <details><summary>Is it on iPhone and Android?</summary><p>iPhone users get it on the App Store. Android users can use the Android APK download link above.</p></details>
-          <details><summary>Is the Android download safe to install?</summary><p>It’s the official PitchUP build, hosted on Expo. Because it isn’t a Play Store app, Android may ask you to allow installs from your browser. Open the link in Chrome, tap Install and accept the prompt.</p></details>
-          <details><summary>How can I contact PitchUP?</summary><p>Email <a href="mailto:contact@pitchup.life">contact@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup_dublin/">@pitchup_dublin</a>.</p></details>
+          <details><summary>Do I need a team?</summary><p>No. Join a game on your own and you’re put on a team when you get there. If you’ve mates who want to play, they can each take a spot too.</p></details>
+          <details><summary>What if I’m not very good?</summary><p>Every game shows its level before you book, and most are mixed. People come for a run around.</p></details>
+          <details><summary>What does it cost, and how do I pay?</summary><p>Each game shows its price before you book. You pay by card on the booking page or in the app, and Stripe handles the payment. Downloading the app is free.</p></details>
+          <details><summary>What if I can’t make it?</summary><p>Cancel from the game page. More than 24 hours before kick-off, you get a full refund. After that there’s no refund.</p></details>
+          <details><summary>What happens when I arrive?</summary><p>Come ten minutes early and ask for the host, who is named on the game page. Teams get picked, and you play. Bring water and boots or runners for astro.</p></details>
+          <details><summary>Do I need the app?</summary><p>No. You can book, get your confirmation, use the game chat and cancel on the website. The app adds alerts, friends and the leaderboard.</p></details>
+          <details><summary>Is it on Android?</summary><p>Not on Google Play yet. The easiest way on Android is to <a href="book.html">book on the website</a>. There’s also an <a href="download.html#android">Android version you can install directly</a>.</p></details>
+          <details><summary>Can I run my own game?</summary><p>Yes. You can host a game in the app, invite players and see who has booked.</p></details>
+          <details><summary>How do I get in touch?</summary><p>Email <a href="mailto:support@pitchup.life">support@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup_dublin/">@pitchup_dublin</a> on Instagram.</p></details>
         </div></div></section>
 
   <section class="last"><div class="in"><h2>Play anyway.</h2><div class="cta"><a class="btn ink" id="lastBook" href="#games">See the games</a><a class="btn line" href="#download">Get the app</a></div></div>
     <svg class="up" viewBox="60 262 960 566" aria-hidden="true"><g fill="currentColor" transform="translate(512 512) skewX(-10) translate(-512 -512)"><path d="M150 272H292V598c0 52 28 82 74 82s74-30 74-82V272H582V598c0 138-84 220-216 220S150 736 150 598Z"/><path fill-rule="evenodd" d="M620 272H756c124 0 200 76 200 188s-76 188-200 188H762V806H620ZM762 390V530h-6c42 0 68-27 68-70s-26-70-68-70Z"/></g></svg></section>
 </main>
-<footer><div class="in"><a class="logo" href="#top">Pitch<i>UP</i></a><a href="mailto:contact@pitchup.life">contact@pitchup.life</a><a href="privacy.html">Privacy policy</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="https://pitchup.life/">Privacy policy</a><small>© 2026 PitchUP. Local football in Dublin, Ireland.</small></div></footer>
+<footer><div class="in"><a class="logo" href="#top">Pitch<i>UP</i></a><a href="book.html">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="mailto:support@pitchup.life">support@pitchup.life</a><small>© 2026 PitchUP. Football in Dublin, Ireland.</small></div></footer>
 <div class="stk" id="stk"><a class="btn" id="stk-link" href="#games">See the games</a></div>
 
 <script>
 (function(){"use strict";
-var IOS="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144",AND="https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/f57e297e-c914-499d-bf60-692f0acf0e57",SB="https://serybtndcyzzsfuuzpwn.supabase.co/rest/v1/",SBK="sb_publishable_-oQfZ2xr3gu1RktoIBJ_Nw_z7oHR8kz",BOOK="book.html";
+var IOS="https://apps.apple.com/ie/app/pitchup-local-football/id6834001144",SB="https://serybtndcyzzsfuuzpwn.supabase.co/rest/v1/",SBK="sb_publishable_-oQfZ2xr3gu1RktoIBJ_Nw_z7oHR8kz",BOOK="book.html";
 var d=document,root=d.documentElement,ua=navigator.userAgent||"",
  isA=/android/i.test(ua),isI=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),
  still=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -280,10 +308,12 @@ all("[data-platform]").forEach(function(a){
 });
 if(isI)all('a.btn[href="#download"]').forEach(function(a){a.href=IOS});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.btn");if(a&&a.href===IOS)track("ios_click",{link_url:a.href})});
-/* iPhone: the app is the main button */
-if(isI){$("heroApp").classList.remove("line");$("heroBook").classList.add("line")}
+/* Booking works on every phone, so it is the main button. The app is offered where there is a proper store for it. */
+if(isA)$("heroApp").hidden=true;
 /* the first-game offer, only while it is switched on */
-fetch(SB+"promotions?select=title,discount_percent,ends_at&is_active=eq.true",{headers:{apikey:SBK}}).then(function(r){return r.ok?r.json():[]}).then(function(r){r.forEach(function(p){if(p.title==="20% off your first game"&&(!p.ends_at||Date.parse(p.ends_at)>Date.now())){$("ofr").textContent=Number(p.discount_percent)+"% off your first game";$("ofr").hidden=false}})}).catch(function(){});
+var off=0,offer=fetch(SB+"promotions?select=title,discount_percent,starts_at,ends_at&is_active=eq.true",{headers:{apikey:SBK}}).then(function(r){return r.ok?r.json():[]}).then(function(r){var n=Date.now();r.forEach(function(p){if(p.title==="20% off your first game"&&Date.parse(p.starts_at)<=n&&(!p.ends_at||Date.parse(p.ends_at)>=n))off=+p.discount_percent||0})}).catch(function(){});
+function firstPrice(n){return Math.round(n*(100-off))/100}
+$("askBtn").addEventListener("click",function(){track("home_ask")});
 $("heroApp").addEventListener("click",function(){track("header_cta_click")});
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="book.html"]');if(a)track("web_book_click",{link_url:a.href})});
 all("details").forEach(function(x){x.addEventListener("toggle",function(){if(x.open)track("faq_open",{question:x.querySelector("summary").textContent})})});
@@ -292,9 +322,10 @@ all("details").forEach(function(x){x.addEventListener("toggle",function(){if(x.o
 function tzOff(ms){try{var o={};new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Dublin",hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(new Date(ms)).forEach(function(x){o[x.type]=x.value});return Date.UTC(+o.year,+o.month-1,+o.day,+o.hour,+o.minute,+o.second)-ms}catch(e){return 0}}
 function kickOf(g){var p=String(g.game_date||"").split("-"),h=String(g.time||"20:00").split(":");if(p.length<3)return NaN;var w=Date.UTC(+p[0],p[1]-1,+p[2],+h[0]||0,+h[1]||0);return w-tzOff(w-tzOff(w))}
 function fmt(ms,o){o.timeZone="Europe/Dublin";return new Intl.DateTimeFormat("en-IE",o).format(new Date(ms)).replace(/,/g,"")}
-function dayWord(ms){var f={year:"numeric",month:"2-digit",day:"2-digit"},k=fmt(ms,Object.assign({},f)),n=Date.now();return k===fmt(n,Object.assign({},f))?"Tonight":k===fmt(n+864e5,Object.assign({},f))?"Tomorrow":fmt(ms,{weekday:"long"})}
+function dayWord(ms){var f={year:"numeric",month:"2-digit",day:"2-digit"},k=fmt(ms,Object.assign({},f)),n=Date.now();return k===fmt(n,Object.assign({},f))?(+fmt(ms,{hour:"2-digit",hourCycle:"h23"}).slice(0,2)>=17?"Tonight":"Today"):k===fmt(n+864e5,Object.assign({},f))?"Tomorrow":fmt(ms,{weekday:"long"})}
 function money(n){n=Number(n)||0;return n?"€"+n.toFixed(2):"Free"}
 function link(g){return BOOK+"?g="+encodeURIComponent(g.id)}
+function lower(w){return /^(Today|Tonight|Tomorrow)/.test(w)?w.charAt(0).toLowerCase()+w.slice(1):w}
 function open(n){return n+(n===1?" spot open":" spots open")}
 
 /* ---- Fixtures ---- */
@@ -304,7 +335,7 @@ function card(g,solo){
   D.appendChild(d.createTextNode(solo?dayWord(g.kick)+" "+fmt(g.kick,{day:"numeric",month:"long"}):fmt(g.kick,{weekday:"long",day:"numeric",month:"short"})));D.appendChild(el("b","",String(g.time||"").slice(0,5)));
   w.appendChild(el("h3","",g.title||"Football"));w.appendChild(el("p","m",[g.venue,g.format,g.level&&g.level+" level",g.surface].filter(Boolean).join(", ")));
   for(var i=0;i<Math.min(g.capacity,24);i++)p.appendChild(el("i",i<g.booked?"f":""));
-  s.appendChild(p);s.appendChild(el("p","l",g.left?open(g.left)+", "+money(g.price):"Full"));
+  s.appendChild(p);s.appendChild(el("p","l",g.left?open(g.left):"Full"));if(g.left&&off&&g.price)s.appendChild(el("p","f",money(firstPrice(g.price))+" if it’s your first game"));
   var b=el("a","btn"+(solo?"":" ink"),g.left?"Book for "+money(g.price):"View game");if(!g.price&&g.left)b.textContent="Book, it’s free";b.href=link(g);
   [D,w,s,b].forEach(function(x){t.appendChild(x)});
   if(solo){var pic=el("div","pic"),u=/^https:\/\//.test(g.cover_image_url||"")?g.cover_image_url:"assets/coolock.jpg";pic.style.backgroundImage='url("'+encodeURI(u).replace(/"/g,"%22")+'")';r.appendChild(pic);r.appendChild(t)}
@@ -319,13 +350,18 @@ function show(games){
   }
   games.slice(0,8).forEach(function(g){box.appendChild(card(g,games.length===1))});
   main=games.filter(function(g){return g.left})[0]||games[0];
-  var when=dayWord(main.kick)+" at "+String(main.time||"").slice(0,5),nx=$("next");
-  nx.textContent="";nx.appendChild(el("b","",when+", "+(main.venue||main.area||"Dublin")+"."));nx.appendChild(d.createTextNode(" "+(main.left?open(main.left)+"."  :"Full, but more games are coming.")));
-  if(main.left)setLinks(link(main),"Book for "+money(main.price));
+  var when=dayWord(main.kick)+" at "+String(main.time||"").slice(0,5),nx=$("next"),td=el("div","td"),tm=el("div","tm"),sp=el("span");
+  nx.textContent="";nx.href=link(main);nx.hidden=false;
+  td.appendChild(d.createTextNode(fmt(main.kick,{weekday:"short",day:"numeric",month:"short"})));td.appendChild(el("b","",String(main.time||"").slice(0,5)));
+  tm.appendChild(el("b","",main.venue||main.area||"Dublin"));
+  sp.appendChild(el("strong","",main.left?open(main.left):"Full"));if(main.left)sp.appendChild(d.createTextNode(", "+money(main.price)));tm.appendChild(sp);
+  if(main.left&&off&&main.price)tm.appendChild(el("span","",money(firstPrice(main.price))+" if it’s your first game"));
+  nx.appendChild(td);nx.appendChild(tm);
+  if(main.left)setLinks(link(main),"Book my spot");
   if(main.left){
-    $("t1").textContent=(main.booked?"This is "+when.charAt(0).toLowerCase()+when.slice(1)+": "+main.booked+" of "+main.capacity+" in so far. ":"")+"Every booking is a player on the pitch. Every marker is a spot you could take.";
-    $("push").textContent=open(main.left)+" "+when.charAt(0).toLowerCase()+when.slice(1)+", "+(main.venue||"Dublin")+".";
-    $("yT").textContent="That’s your spot.";$("yP").textContent="Nobody’s holding it yet. Book "+when.charAt(0).toLowerCase()+when.slice(1)+" to make it yours.";$("yB").textContent="Book for "+money(main.price);$("yB").href=link(main);
+    $("t1").textContent=(main.booked?"This is "+lower(when)+": "+main.booked+" of "+main.capacity+" in so far. ":"")+"Every booking is a player on the pitch. Every marker is a spot you could take.";
+    $("push").textContent=open(main.left)+" "+lower(when)+", "+(main.venue||"Dublin")+".";
+    $("yT").textContent="That’s your spot.";$("yP").textContent="Nobody has booked it yet. Book "+lower(when)+" to make it yours.";$("yB").textContent="Book for "+money(main.price);$("yB").href=link(main);
   }
   if(pitch)pitch.setGame(main.capacity,main.booked);
 }
@@ -335,7 +371,7 @@ function show(games){
   var src=window.PITCHUP_PREVIEW?Promise.resolve(window.PITCHUP_PREVIEW):Promise.all([
     fetch(SB+"games?select=id,title,game_date,time,area,venue,format,level,price,capacity,host,surface,cover_image_url&status=eq.upcoming&game_date=gte."+today+"&order=game_date.asc,time.asc",{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),
     fetch(SB+"rpc/get_game_availability",{method:"POST",headers:H,body:"{}"}).then(function(r){if(!r.ok)throw 0;return r.json()})]);
-  src.then(function(res){
+  Promise.all([src,offer]).then(function(all2){var res=all2[0];
     var av={},now=Date.now();(res[1]||[]).forEach(function(a){av[a.game_id]=+a.booked_count||0});
     var games=(res[0]||[]).filter(function(g){return !/demo/i.test((g.title||"")+(g.venue||""))}).map(function(g){g.kick=kickOf(g);g.capacity=+g.capacity||0;g.price=+g.price||0;g.booked=Math.min(av[g.id]||0,g.capacity);g.left=g.capacity-g.booked;return g}).filter(function(g){return g.kick>now}).sort(function(a,b){return a.kick-b.kick});
     show(games);track("live_games",{count:games.length});

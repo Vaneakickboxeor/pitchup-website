@@ -1,0 +1,61 @@
+/* Shared by book, download, about, privacy and 404. index.html carries its own copy of the basics.
+   --n --y --w --md --line are also used by invite.js */
+@font-face{font-family:Archivo;src:url(assets/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
+@font-face{font-family:Archivo;src:url(assets/archivo-italic.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-style:italic;font-display:swap}
+:root{--n:#111b32;--night:#101b3f;--y:#f4f537;--w:#fff;--md:#c3cce3;--line:rgba(255,255,255,.22);--turf:#1f7049;--soft:#4a5674;--rule:#d9deea;--gut:max(5vw,20px)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:var(--n);scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:90px}
+body{background:#fff;color:var(--n);font:500 17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}img,svg{display:block}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #6b7cff;outline-offset:3px;border-radius:4px}
+h1,h2{font-style:italic;font-weight:900;font-stretch:112%;line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,96px)}
+h2{font-size:clamp(32px,4.4vw,60px)}
+h3{font-size:20px;font-weight:800;line-height:1.25}
+.in{max-width:1200px;margin:0 auto;padding-inline:var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 26px;border-radius:12px;background:var(--y);color:var(--n);font:800 18px/1.15 Archivo,system-ui,sans-serif;text-align:center;text-decoration:none;border:0;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.97)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.ink{background:var(--n);color:#fff}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+.site-top{background:var(--n);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.site-top .in{display:flex;align-items:center;gap:28px;height:72px}
+.logo{font-weight:900;font-stretch:108%;font-size:25px;letter-spacing:-.03em;margin-right:auto;text-decoration:none}.logo i{color:var(--y);font-size:1.12em}
+.site-top nav{display:flex;gap:28px;font-weight:700}
+.site-top nav a{text-decoration:none}.site-top nav a:hover,.site-top nav a[aria-current]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.site-top .btn{min-height:44px;padding:10px 18px;font-size:16px}
+
+.site-foot{background:var(--n);color:#fff;padding-block:40px calc(44px + env(safe-area-inset-bottom,0px))}
+.site-foot .in{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;font-size:16px}
+.site-foot a:not(.logo){text-underline-offset:4px}
+.site-foot small{width:100%;color:var(--md);font-size:14px}
+
+.head{background:var(--n);color:#fff;padding-block:clamp(40px,6vw,88px) clamp(48px,7vw,104px)}
+.head p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:#dfe5f3;max-width:34em;margin-top:22px}
+.sec{padding-block:clamp(56px,7vw,104px)}
+.sec.y{background:var(--y)}.sec.g{background:var(--turf);color:#fff}.sec.n{background:var(--n);color:#fff}
+.split{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(28px,6vw,96px);align-items:start}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:32em}.lead+.lead{margin-top:16px}
+
+/* Question on the left, plain answer on the right */
+.ans{border-top:2px solid currentColor}
+.ans div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:6px 28px;padding:20px 0;border-bottom:2px solid var(--rule)}
+.n .ans div,.g .ans div{border-color:var(--line)}
+.ans dt{font-weight:800;font-size:20px;line-height:1.3}.ans dd{color:var(--soft)}.n .ans dd,.g .ans dd{color:#dfe5f3}
+.ans dd a{color:inherit;font-weight:700}
+
+details{border-bottom:2px solid var(--rule)}
+summary{list-style:none;cursor:pointer;font-weight:800;font-size:19px;line-height:1.3;padding:18px 44px 18px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:8px;top:50%;width:18px;height:3px;margin-top:-1px;background:currentColor;transition:rotate .2s}summary::after{rotate:90deg}details[open] summary::after{rotate:0deg}
+details p{padding:0 44px 20px 0;color:var(--soft);max-width:40em}
+
+@media(max-width:800px){
+  .site-top .in{height:62px;gap:14px}
+  .site-top nav a:not(.keep){display:none}
+  .split{grid-template-columns:minmax(0,1fr)}
+  .ans div{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(max-width:600px){.site-foot .logo{width:100%}}

@@ -1,327 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IE">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111B32">
-  <meta
-    name="description"
-    content="PitchUP Privacy Policy: information, payments, notifications, and your privacy choices."
-  >
-  <title>Privacy Policy | PitchUP</title>
-
-  <style>
-    :root {
-      --navy: #111b32;
-      --yellow: #f4f537;
-      --blue: #208aef;
-      --background: #f7f8fa;
-      --text: #152039;
-      --muted: #59677d;
-      --line: #e5e9ef;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 24px;
-    }
-
-    body {
-      margin: 0;
-      background: var(--background);
-      color: var(--text);
-      font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI",
-        Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.75;
-    }
-
-    a {
-      color: #0964b9;
-      text-underline-offset: 4px;
-      overflow-wrap: anywhere;
-    }
-
-    a:focus-visible {
-      outline: 3px solid var(--blue);
-      outline-offset: 5px;
-    }
-
-    .wrap {
-      width: min(900px, calc(100% - 40px));
-      margin: 0 auto;
-    }
-
-    header {
-      padding: 32px 0 76px;
-      background: var(--navy);
-      color: white;
-    }
-
-    .brand {
-      font-size: 27px;
-      font-weight: 900;
-      letter-spacing: -1.2px;
-    }
-
-    .brand span {
-      color: var(--yellow);
-    }
-
-    .eyebrow {
-      margin: 42px 0 10px;
-      color: var(--yellow);
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: clamp(38px, 8vw, 60px);
-      line-height: 1.1;
-      letter-spacing: -2px;
-    }
-
-    .intro {
-      max-width: 650px;
-      margin: 22px 0;
-      color: #c9d3e4;
-      font-size: 17px;
-    }
-
-    .date {
-      display: inline-block;
-      margin: 0;
-      padding: 7px 12px;
-      border: 1px solid #45516a;
-      border-radius: 8px;
-      color: #dce3ef;
-      font-size: 13px;
-    }
-
-    main {
-      position: relative;
-      margin-top: -30px;
-      margin-bottom: 40px;
-    }
-
-    .card {
-      padding: clamp(24px, 5vw, 46px);
-      background: white;
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      box-shadow: 0 12px 35px rgba(17, 27, 50, 0.05);
-    }
-
-    .summary {
-      padding: 20px;
-      background: #eef6ff;
-      border-left: 4px solid var(--blue);
-      border-radius: 0 12px 12px 0;
-    }
-
-    .summary p {
-      margin: 0;
-    }
-
-    nav {
-      padding: 28px 0;
-      margin-bottom: 8px;
-      border-bottom: 1px solid var(--line);
-    }
-
-    nav ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 0;
-      margin: 0;
-      list-style: none;
-    }
-
-    nav li {
-      margin: 0;
-    }
-
-    nav a {
-      display: inline-block;
-      padding: 8px 12px;
-      background: var(--background);
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 13px;
-      text-decoration: none;
-    }
-
-    section {
-      padding: 28px 0;
-    }
-
-    section + section {
-      border-top: 1px solid var(--line);
-    }
-
-    h2 {
-      margin: 0 0 14px;
-      color: var(--navy);
-      font-size: 23px;
-      letter-spacing: -0.5px;
-      line-height: 1.35;
-    }
-
-    p {
-      margin: 0 0 14px;
-    }
-
-    p:last-child {
-      margin-bottom: 0;
-    }
-
-    ul {
-      padding-left: 22px;
-    }
-
-    li {
-      margin-bottom: 12px;
-    }
-
-    .notice {
-      padding: 18px;
-      margin-top: 18px;
-      background: var(--background);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-    }
-
-    .contact {
-      padding: 26px;
-      background: var(--navy);
-      color: white;
-      border-radius: 15px;
-    }
-
-    .contact h2 {
-      color: white;
-    }
-
-    .contact a {
-      color: var(--yellow);
-      font-weight: 700;
-    }
-
-    footer {
-      padding: 0 20px 36px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-
-    @media (max-width: 600px) {
-      .wrap {
-        width: calc(100% - 28px);
-      }
-
-      header .wrap {
-        width: calc(100% - 44px);
-      }
-
-      h2 {
-        font-size: 21px;
-      }
-
-      .intro {
-        font-size: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-    }
-
-    @media print {
-      header {
-        background: white;
-        color: black;
-        padding-bottom: 30px;
-      }
-
-      .intro,
-      .eyebrow,
-      .date {
-        color: black;
-      }
-
-      main {
-        margin-top: 0;
-      }
-
-      .card {
-        box-shadow: none;
-      }
-
-      nav {
-        display: none;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy policy · PitchUP</title>
+<meta name="description" content="What PitchUP collects when you book and play, who handles it, and how to have it deleted.">
+<link rel="canonical" href="https://pitchup.life/privacy.html">
+<meta name="theme-color" content="#111b32">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PitchUP">
+<meta property="og:title" content="Privacy policy · PitchUP">
+<meta property="og:description" content="What PitchUP collects when you book and play, who handles it, and how to have it deleted.">
+<meta property="og:url" content="https://pitchup.life/privacy.html">
+<meta property="og:image" content="https://pitchup.life/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-1KHSZJMJ2T"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1KHSZJMJ2T');</script>
+<style>
+.head{padding-block:clamp(36px,5vw,72px)}.head h1{font-size:clamp(42px,6vw,80px)}
+.pol{display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(28px,6vw,96px);align-items:start;padding-block:clamp(36px,5vw,72px)}
+.pol nav{position:sticky;top:28px;display:grid;gap:4px}.pol nav a{padding:7px 0;font-weight:700;text-decoration:none}.pol nav a:hover{text-decoration:underline;text-underline-offset:4px}
+article{max-width:44em}article section{padding:30px 0;border-bottom:2px solid var(--rule)}article section:first-child{padding-top:0}article section:last-child{border:0}
+article h2{font-size:clamp(24px,2.4vw,30px);line-height:1.1;margin-bottom:14px}article p,article li{color:#33405e}article p+p{margin-top:12px}article ul{padding-left:20px;margin:14px 0;display:grid;gap:10px}article strong{color:var(--n)}article a{font-weight:700;color:var(--n);overflow-wrap:anywhere}
+.notice{border:2px solid var(--n);border-radius:12px;padding:16px 18px;margin-top:18px}.notice p{color:var(--n);font-weight:700}
+@media(max-width:800px){.pol{grid-template-columns:minmax(0,1fr);gap:20px}.pol nav{position:static;display:flex;flex-wrap:wrap;gap:0 20px}}
+@media print{.site-top,.site-foot,.pol nav{display:none}.head{background:#fff;color:#000}}
+</style>
 </head>
-
 <body>
-  <header>
-    <div class="wrap">
-      <div class="brand" aria-label="PitchUP">
-        PITCH<span>UP.</span>
-      </div>
-
-      <p class="eyebrow">Privacy &amp; transparency</p>
-      <h1>Your privacy matters.</h1>
-
-      <p class="intro">
-        This policy explains how PitchUP handles information
-        when you use our football games, bookings, hosting,
-        and community features.
-      </p>
-
-      <p class="date">Last updated: 12 November 2026</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <article class="card">
-      <div class="summary">
-        <p>
-          PitchUP uses information to provide accounts, bookings,
-          payments, player profiles, game communication, and
-          notifications. Below, we explain these uses and how
-          to contact us about your privacy.
-        </p>
-      </div>
-
-      <nav aria-label="Privacy policy sections">
-        <ul>
-          <li><a href="#information">Information</a></li>
-          <li><a href="#use">How we use it</a></li>
-          <li><a href="#sharing">Sharing</a></li>
-          <li><a href="#payments">Payments</a></li>
-          <li><a href="#choices">Your choices</a></li>
-          <li><a href="#deletion">Deletion</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-
+<header class="site-top"><div class="in"><a class="logo" href="./" aria-label="PitchUP home">Pitch<i>UP</i></a><nav aria-label="Main"><a href="book.html">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a></nav><a class="btn" href="book.html">Book a game</a></div></header>
+<main>
+<section class="head"><div class="in"><h1>Privacy policy</h1><p>What we collect when you book and play, who handles it, and how to have it deleted.</p><p style="font-size:16px;color:var(--md)">Last updated 26 December 2026</p></div></section>
+<div class="in pol"><nav aria-label="Privacy policy sections"><a href="#information">What we handle</a><a href="#use">How we use it</a><a href="#sharing">Who sees it</a><a href="#payments">Payments</a><a href="#choices">Your choices</a><a href="#retention">Keeping it safe</a><a href="#deletion">Deleting it</a><a href="#rights">Your rights</a><a href="#contact">Contact</a></nav>
+<article>
       <section id="about">
         <h2>1. About this policy</h2>
         <p>
-          This policy applies to the PitchUP app and related
-          services. It describes information handled through
+          This policy applies to the PitchUP app and to the pitchup.life website, including booking on the website. It describes information handled through
           accounts, profiles, game participation, bookings,
           payments, and communication.
         </p>
@@ -363,6 +82,11 @@
             and information needed to apply promotions.
           </li>
           <li>
+            <strong>Website use:</strong>
+            pages you visit on pitchup.life, how you arrived, and the
+            type of device and browser, measured with Google Analytics.
+          </li>
+          <li>
             <strong>Notifications:</strong>
             notification preferences and push tokens used to
             deliver notifications to your app installation.
@@ -389,6 +113,7 @@
             To send optional promotional updates according to
             your preferences and applicable requirements.
           </li>
+          <li>To understand how the website is used and improve it.</li>
           <li>To respond to questions and investigate service problems.</li>
           <li>
             To protect the service, address misuse, and meet
@@ -430,7 +155,11 @@
           </li>
           <li>
             <strong>Resend:</strong>
-            delivery of app-related emails.
+            delivery of booking and account emails.
+          </li>
+          <li>
+            <strong>Google Analytics:</strong>
+            measurement of website visits.
           </li>
         </ul>
 
@@ -512,10 +241,7 @@
       <section id="deletion">
         <h2>8. Account deletion and privacy requests</h2>
         <p>
-          You can contact
-          <a href="mailto:support@pitchup.life">support@pitchup.life</a>
-          to request account deletion or ask about information
-          associated with your account.
+          You can delete your account in the app, under Account. You can also email <a href="mailto:support@pitchup.life">support@pitchup.life</a> to ask for it to be deleted, or to ask about information associated with your account.
         </p>
         <p>
           We may need to verify that a request comes from the
@@ -531,14 +257,7 @@
           </p>
         </div>
 
-        <!--
-          Once in-app deletion is implemented and tested, add:
-          "You can also initiate deletion in PitchUP through
-          Account → Delete account."
-
-          Update this section to describe the actual deletion
-          timeframe, retained data, and backup handling.
-        -->
+        
       </section>
 
       <section id="rights">
@@ -583,24 +302,11 @@
       </section>
 
       <section id="contact">
-        <div class="contact">
-          <h2>Questions about privacy?</h2>
-          <p>
-            Contact PitchUP support:
-          </p>
-          <p>
-            <a href="mailto:support@pitchup.life">
-              support@pitchup.life
-            </a>
-          </p>
-        </div>
+        <h2>Contact</h2>
+        <p>Email <a href="mailto:support@pitchup.life">support@pitchup.life</a> with any question about privacy.</p>
       </section>
-    </article>
-  </main>
-
-  <footer>
-    <p>PitchUP · Good football. Great company.</p>
-    <p>Privacy policy</p>
-  </footer>
+</article></div>
+</main>
+<footer class="site-foot"><div class="in"><a class="logo" href="./">Pitch<i>UP</i></a><a href="book.html">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="mailto:support@pitchup.life">support@pitchup.life</a><small>© 2026 PitchUP. Football in Dublin, Ireland.</small></div></footer>
 </body>
 </html>

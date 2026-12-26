@@ -10,7 +10,7 @@
   if (!hero) return;
 
   var IOS = 'https://apps.apple.com/ie/app/pitchup-local-football/id6834001144';
-  var AND = 'https://expo.dev/accounts/vaniusa4455s-team/projects/pitchup/builds/f57e297e-c914-499d-bf60-692f0acf0e57';
+  var AND = 'download.html#android'; // explains the direct install first
 
   // Anyone can edit a link, so everything from it is length-limited and only ever set as text.
   function text(key, max) { return (q.get(key) || '').replace(/\s+/g, ' ').trim().slice(0, max); }
@@ -118,7 +118,7 @@
   var canBook = !!id && !over && left !== 0;
   if (canBook) button('book.html?g=' + encodeURIComponent(id) + (code ? '&x=' + code : ''), 'Book here, no app needed', 'web');
   if (!android) button(IOS, left === 0 || over || !game ? 'Get PitchUP on iPhone' : 'Claim your spot on iPhone', 'ios', canBook);
-  if (!apple) button(AND, 'Download for Android', 'android', canBook || !android);
+  if (!apple) button(AND, 'Android options', 'android', canBook || !android);
   add(box, btns, el('p', 'iv-after', canBook ? 'Come on your own, no team needed. Book on this page, or get the app for chat alerts and friends.'
     : 'Free to download. Come on your own, no team needed.' + (game && !over ? ' Then open the game and book.' : '')));
 
