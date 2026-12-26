@@ -169,3 +169,6 @@ body.has-mgbar .site-foot{padding-bottom:110px}
 .mg .top,main.mg .bn{view-transition-name:none}
 .mgbar a:after,.mgbar a:before{display:none!important}
 .mg .two button:last-child{flex:1 1 auto;font-size:14px;white-space:nowrap}
+
+@media(max-width:899px){.mgbar{view-transition-name:tabs}}
+@media(min-width:900px){.mgbar.out{display:none}}

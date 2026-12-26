@@ -18,7 +18,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
 <link rel="stylesheet" href="site.css?v=3">
 <link rel="stylesheet" href="motion.css?v=3">
-<link rel="stylesheet" href="mygames.css?v=1">
+<link rel="stylesheet" href="mygames.css?v=2">
 <style>
   :root{--bg:#eef0f5;--m:#4a5674;--g:#1f7049;--r:#b3263d}
   body{background:var(--bg);line-height:1.45}
@@ -268,12 +268,26 @@
     analytics();
     if (invited) track('invite_open');
     if (myView) return myGames();
+    appBar();
     if (!gameId) return listGames();
     if (user) await ensureProfile();
     await loadOffer().catch(function () {});
     track('game_view');
     await load();
     if (returned && user) await finishRedirect();
+  }
+
+  // Signed in, the app's bar stays along the bottom of the games pages too, so My games is always one tap away.
+  function appBar() {
+    function tab(icon, label, href, on) {
+      var ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), use = document.createElementNS(ns, 'use');
+      svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', 'assets/icons.svg#' + icon); svg.appendChild(use);
+      return h('a', { href: href, 'aria-current': on ? 'page' : null }, h('span', {}, svg), label);
+    }
+    if (!user || myView || document.querySelector('.mgbar')) return;
+    document.body.appendChild(h('nav', { class: 'mgbar out', 'aria-label': 'My PitchUP' },
+      tab('compass', 'Explore', 'book.html', true), tab('calendar-outline', 'My games', 'book.html?me=1', false), tab('person-circle-outline', 'Account', 'book.html?me=1#account', false)));
+    document.body.classList.add('has-mgbar');
   }
 
   async function signOut() {
@@ -426,7 +440,7 @@
       item.spots.textContent = left === 0 ? 'Full' : taken >= 3 ? taken + ' going, ' + left + (left === 1 ? ' spot left' : ' spots left') : 'Be one of the first in';
     });
 
-    if (!next) return;
+    if (!next || user) return; // signed in, the app's bar is there instead
     var bar = h('div', { class: 'bar' }, h('span', { text: dublin(next.at, { weekday: 'long' }) + ' ' + timeText(next.at) + ', ' + (next.game.area || next.game.venue) }),
       h('a', { href: gameLink(next.game), text: nextFull ? 'See game' : 'Book', onclick: function () { track('list_game_tap'); track('list_book_bar'); } }));
     document.body.appendChild(bar);
@@ -680,6 +694,7 @@
         await ensureProfile();
         if (window.pitchupSignedIn) window.pitchupSignedIn(true);
         if (myView) return myGames();
+        appBar();
         await load();
         toBooking();
       } },
