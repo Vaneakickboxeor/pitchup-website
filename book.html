@@ -271,6 +271,7 @@
     analytics();
     if (invited) track('invite_open');
     if (myView) return myGames();
+    if (params.get('off')) return leaveList(params.get('off'));
     appBar();
     if (!gameId) return listGames();
     if (user) await ensureProfile();
@@ -377,7 +378,7 @@
       var g = item.game, price = Number(g.price);
       var spots = h('span', { class: 'in4' + (full[g.id] ? ' no' : ''), text: full[g.id] ? 'Full' : 'Spots open' });
       item.spots = spots;
-      item.go = h('i', { text: full[g.id] ? 'See the game' : 'Take a spot' });
+      item.go = h('i', { text: full[g.id] ? 'Join waiting list' : 'Take a spot' });
       var photo = h('div', { class: 'ph' }, h('strong', { text: g.title }));
       if (/^https:\/\/[\w./%-]+$/.test(g.cover_image_url || '')) photo.style.backgroundImage = 'url("' + g.cover_image_url + '")';
       return h('a', { class: 'g', href: gameLink(g), onclick: function () { track('list_game_tap'); } },
@@ -409,8 +410,8 @@
           h('p', { class: 'where', text: next.game.venue + (next.game.area ? ', ' + next.game.area : '') }),
           h('p', { text: dublin(next.at, { day: 'numeric', month: 'long' }) + '. Casual ' + (next.game.format || 'football') + '. Come on your own or bring a mate.' }),
           h('a', { class: 'btn', href: gameLink(next.game), onclick: function () { track('list_game_tap'); track('list_book_top'); } },
-            nextFull ? 'See the game' : 'Book my spot, ' + (nextPrice > 0 ? money(off ? firstPrice(nextPrice) : nextPrice) : 'free')),
-          h('p', { class: 'tiny', text: nextFull ? 'Every spot is taken. New games go up every week.' : (off && nextPrice > 0 ? 'First-game price, normally ' + money(nextPrice) + '. ' : '') + 'Nothing to install. Full refund if you cancel more than 24 hours before.' }),
+            nextFull ? 'Join the waiting list' : 'Book my spot, ' + (nextPrice > 0 ? money(off ? firstPrice(nextPrice) : nextPrice) : 'free')),
+          h('p', { class: 'tiny', text: nextFull ? 'Every spot is taken. We’ll email you if one opens.' : (off && nextPrice > 0 ? 'First-game price, normally ' + money(nextPrice) + '. ' : '') + 'Nothing to install. Full refund if you cancel more than 24 hours before.' }),
           h('a', { class: 'ask', target: '_blank', rel: 'noopener', href: 'https://ig.me/m/pitchup_dublin', text: 'Got a question? Message us on Instagram', onclick: function () { track('list_message'); } }))) : null,
       cards.length > 1 ? h('h2', { class: 'sec-h', id: 'games', text: 'More games' }) : null,
       result.error ? h('div', { class: 'card wide', style: 'margin-top:12px', text: 'Games could not be loaded. Refresh to try again.' }) : null,
@@ -445,9 +446,9 @@
       if (item === next && !user) {
         app.querySelector('.front .pill').classList.toggle('no', left === 0);
         app.querySelector('.front .pill').textContent = left === 0 ? 'Next game, full' : left <= 3 ? pill + ', ' + left + (left === 1 ? ' spot left' : ' spots left') : pill;
-        if (left === 0) app.querySelector('.front .btn').textContent = 'See the game';
+        if (left === 0) app.querySelector('.front .btn').textContent = 'Join the waiting list';
       }
-      item.go.textContent = left === 0 || live.data.joined ? 'See the game' : 'Take a spot';
+      item.go.textContent = live.data.joined ? 'See the game' : left === 0 ? 'Join waiting list' : 'Take a spot';
       item.spots.classList.toggle('no', left === 0 && !live.data.joined);
       item.spots.textContent = live.data.joined ? 'You’re in ✓' : left === 0 ? 'Full' : taken >= 3 ? taken + ' going, ' + left + (left === 1 ? ' spot left' : ' spots left') : 'Be one of the first in';
     });
@@ -518,7 +519,8 @@
       at_(2, notice ? h('div', { class: 'msg', style: 'margin:0', text: notice }) : null),
       at_(3, cancelled ? h('div', { class: 'card' }, h('h2', { text: 'This game has been cancelled' }), h('p', { class: 'muted', text: game.cancellation_reason || 'This game will not go ahead.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null),
       at_(3, joined && !cancelled ? bookedCard(game, at, over) : null),
-      at_(3, !joined && !cancelled && (over || left === 0) ? h('div', { class: 'card' }, h('h2', { text: over ? 'This game has started' : 'Every spot is taken' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null),
+      at_(3, !joined && !cancelled && over ? h('div', { class: 'card' }, h('h2', { text: 'This game has started' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null),
+      at_(3, !joined && !cancelled && !over && left === 0 ? waitCard() : null),
       at_(4, open && user ? payCard(game) : null),
       at_(7, open && !user ? signInCard(game) : null),
       at_(6, open ? trustCard(game) : null),
@@ -529,6 +531,52 @@
       at_(11, joined && !over && !cancelled ? cancelLink(game, at) : null),
     ]], 'game');
     if (joined && !cancelled) startChat(mine);
+  }
+
+  /* A full game: leave an email, or one tap when signed in, and hear if someone drops out. */
+  function waitCard() {
+    var box = h('div', { class: 'card', id: 'wait' }), note = h('div', { class: 'msg', hidden: true });
+    var email = h('input', { id: 'wait-email', type: 'email', autocomplete: 'email', placeholder: 'you@example.com' });
+    var others = h('a', { class: 'btn quiet', href: 'book.html', text: 'See open games' });
+    function done(to) {
+      box.textContent = '';
+      [h('h2', { text: 'You’re on the waiting list' }),
+        h('p', { class: 'muted', text: 'If someone drops out we’ll email ' + to + '. Everyone waiting hears at the same time, so book quickly when it comes.' }),
+        others, user ? h('button', { class: 'link', type: 'button', text: 'Take me off the list', onclick: async function () {
+          var gone = await sb.rpc('pitchup_waitlist_leave', { p_game_id: gameId });
+          if (!gone.error) form();
+        } }) : null].forEach(function (n) { if (n) box.appendChild(n); });
+    }
+    function form() {
+      var go = h('button', { class: 'btn', type: 'submit', text: 'Join the waiting list' });
+      box.textContent = '';
+      box.appendChild(h('form', { novalidate: true, onsubmit: async function (event) {
+        event.preventDefault();
+        var to = email.value.trim();
+        if (!user && !/^\S+@\S+\.\S+$/.test(to)) return message(note, 'Check your email address.', true);
+        go.disabled = true; message(note, '');
+        var result = await sb.rpc('pitchup_waitlist_join', user ? { p_game_id: gameId } : { p_game_id: gameId, p_email: to });
+        go.disabled = false;
+        if (result.error) return message(note, words(result.error), true);
+        if (result.data !== 'waiting') return load(); // a place opened, or they are already in
+        track('web_waitlist');
+        done(user ? user.email : to);
+      } },
+        h('h2', { text: 'Every spot is taken' }),
+        h('p', { class: 'muted', text: 'People drop out. Join the waiting list and we’ll email you if a spot opens. It’s free, and you only pay if you book.' }),
+        user ? null : h('label', { for: 'wait-email', text: 'Email' }), user ? null : email,
+        go, others, note));
+    }
+    form();
+    if (user) sb.rpc('pitchup_waitlist_status', { p_game_id: gameId }).then(function (r) { if (r.data === true) done(user.email); });
+    return box;
+  }
+
+  // The "take me off the list" link in the email.
+  async function leaveList(id) {
+    var ok = /^[0-9a-f-]{36}$/i.test(id) && !(await sb.rpc('pitchup_waitlist_leave', { p_id: id })).error;
+    show(h('div', { class: 'card', style: 'margin-top:12px' }, h('h2', { text: ok ? 'You’re off the list' : 'That didn’t work' }),
+      h('p', { class: 'muted', text: ok ? 'We won’t email you about that game again.' : 'Email support@pitchup.life and we’ll take you off.' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })));
   }
 
   var ASK = 'https://ig.me/m/pitchup_dublin';

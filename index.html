@@ -315,7 +315,7 @@ function card(g,solo){
   w.appendChild(el("h3","",g.title||"Football"));w.appendChild(el("p","m",[g.venue,g.format,g.level&&g.level+" level",g.surface].filter(Boolean).join(", ")));
   for(var i=0;i<Math.min(g.capacity,24);i++)p.appendChild(el("i",i<g.booked?"f":""));
   s.appendChild(p);s.appendChild(el("p","l"+(g.left?"":" no"),g.left?open(g.left):"Full"));if(g.left&&off&&g.price)s.appendChild(el("p","f",money(firstPrice(g.price))+" if it’s your first game"));
-  var b=el("a","btn"+(solo?"":" ink"),g.left?"Book for "+money(g.price):"View game");if(!g.price&&g.left)b.textContent="Book, it’s free";b.href=link(g);
+  var b=el("a","btn"+(solo?"":" ink"),g.left?"Book for "+money(g.price):"Join waiting list");if(!g.price&&g.left)b.textContent="Book, it’s free";b.href=link(g);
   [D,w,s,b].forEach(function(x){t.appendChild(x)});
   if(solo){var pic=el("div","pic"),u=/^https:\/\//.test(g.cover_image_url||"")?g.cover_image_url:"assets/coolock.jpg";pic.style.backgroundImage='url("'+encodeURI(u).replace(/"/g,"%22")+'")';r.appendChild(pic);r.appendChild(t)}
   return r;
