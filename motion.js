@@ -6,8 +6,28 @@
   function all(q, el) { return Array.prototype.slice.call((el || d).querySelectorAll(q)); }
 
   // Someone already signed in on this browser sees "My games" instead of "Sign in".
-  window.pitchupSignedIn = function (yes) { all('[data-me]').forEach(function (a) { a.textContent = yes ? 'My games' : 'Sign in'; }); };
-  try { if (localStorage.getItem('sb-serybtndcyzzsfuuzpwn-auth-token')) window.pitchupSignedIn(true); } catch (e) { /* storage blocked: leave it as Sign in */ }
+  var KEY = 'sb-serybtndcyzzsfuuzpwn-auth-token';
+  // The booking page replaces this with its own. Elsewhere, end the session and forget it on this device.
+  window.pitchupSignOut = window.pitchupSignOut || function () {
+    var token = '';
+    try { token = JSON.parse(localStorage.getItem(KEY)).access_token; } catch (e) { /* nothing readable to end */ }
+    if (token) fetch('https://serybtndcyzzsfuuzpwn.supabase.co/auth/v1/logout?scope=local', { method: 'POST', keepalive: true, headers: { apikey: 'sb_publishable_-oQfZ2xr3gu1RktoIBJ_Nw_z7oHR8kz', Authorization: 'Bearer ' + token } }).catch(function () {});
+    try { localStorage.removeItem(KEY); } catch (e) { /* storage blocked */ }
+    window.pitchupSignedIn(false);
+  };
+  window.pitchupSignedIn = function (yes) {
+    root.classList.toggle('me-in', !!yes);
+    all('[data-me]').forEach(function (a) {
+      a.textContent = yes ? 'My games' : 'Sign in';
+      var out = a.parentNode.querySelector('.out');
+      if (yes && !out) {
+        out = d.createElement('button'); out.type = 'button'; out.className = 'out'; out.textContent = 'Sign out';
+        out.addEventListener('click', function () { window.pitchupSignOut(); });
+        a.parentNode.appendChild(out);
+      } else if (!yes && out) out.remove();
+    });
+  };
+  try { if (localStorage.getItem(KEY)) window.pitchupSignedIn(true); } catch (e) { /* storage blocked: leave it as Sign in */ }
 
   // Called by the booking page after a place is saved.
   window.pitchupCheer = function () {
