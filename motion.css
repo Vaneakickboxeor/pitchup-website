@@ -1,0 +1,122 @@
+/* All the movement on the site. Loaded by every page, with motion.js.
+   Everything is visible without it: starting positions only apply once motion.js has said it is running. */
+@media (prefers-reduced-motion:no-preference){
+
+/* Going from page to page: the bar stays put, the page slides up underneath it */
+@view-transition{navigation:auto}
+.top,.site-top{view-transition-name:bar}
+::view-transition-old(root){animation:page-out .16s ease-in both}
+::view-transition-new(root){animation:page-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes page-out{to{opacity:0}}
+@keyframes page-in{from{opacity:0;transform:translateY(22px)}}
+
+/* Buttons */
+.btn,.store,.tk{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s}
+@media(hover:hover){.btn:hover,.store:hover,.tk:hover{transform:translateY(-3px)}}
+.btn:active,.store:active,.tk:active{transform:scale(.97);transition-duration:.08s}
+.glint{position:relative;overflow:hidden}
+.glint::after{content:"";position:absolute;inset:0 auto 0 0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-110%);animation:glint 6s 2.6s ease-in-out infinite}
+@keyframes glint{0%{transform:translateX(-110%)}16%,100%{transform:translateX(330%)}}
+nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .28s cubic-bezier(.2,.8,.2,1);padding-bottom:3px}
+@media(hover:hover){nav a:hover{background-size:100% 2px;text-decoration:none!important}}
+
+/* Home: your mates cancelled in the dark, then the floodlights come on */
+.hero picture{animation:push 9s cubic-bezier(.2,.6,.2,1) both}
+@keyframes push{from{transform:scale(1.09)}}
+.hero picture img{transform:translate3d(0,var(--drift,0px),0)}
+.hero .dark{position:absolute;inset:0;z-index:-2;background:#050a18;pointer-events:none;opacity:0;animation:lights 1.5s linear both}
+@keyframes lights{0%,50%{opacity:.93}52%{opacity:.35}55%{opacity:.9}62%{opacity:.88}64%{opacity:.2}67%{opacity:.6}70%{opacity:.5}100%{opacity:0}}
+.hero h1 .ln{display:block;overflow:clip;overflow-clip-margin:.16em}
+.hero h1 .ln>span{display:inline-block;animation:line .7s cubic-bezier(.15,.85,.25,1) both}
+.hero h1 .ln:nth-child(1)>span{animation-delay:.08s}.hero h1 .ln:nth-child(2)>span{animation-delay:.18s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:.98s;animation-duration:.6s}
+@keyframes line{from{transform:translateY(112%)}}
+.hero p{animation:rise .6s 1.15s cubic-bezier(.2,.8,.2,1) both}
+.hero .cta{animation:rise .5s .35s cubic-bezier(.2,.8,.2,1) both}
+.hero .tk:not([hidden]){animation:ticket .7s .5s cubic-bezier(.2,1.1,.3,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes ticket{from{opacity:0;transform:translateX(-46px) rotate(-2.5deg)}}
+/* Already seen this visit: no waiting for the lights */
+.seen .hero .dark{animation:none}.seen .hero *{animation-delay:0s!important;animation-duration:.35s!important}
+
+/* Things that wait until you reach them */
+.js .m-head{opacity:0;transform:translateX(-34px) skewX(6deg)}
+.js .m-head.m-on{opacity:1;transform:none;transition:opacity .4s,transform .7s cubic-bezier(.15,.9,.25,1)}
+.js .m-up{opacity:0;transform:translateY(34px)}
+.js .m-up.m-on{opacity:1;transform:none;transition:opacity .45s calc(var(--i,0)*70ms),transform .65s calc(var(--i,0)*70ms) cubic-bezier(.2,.85,.25,1)}
+
+/* Fixtures: the players come out one at a time */
+.js #list .pips i{transform:scale(0)}
+.js #list .m-on .pips i{transform:none;transition:transform .42s calc(260ms + var(--i,0)*70ms + var(--p,0)*38ms) cubic-bezier(.3,1.7,.5,1)}
+@media(hover:hover) and (min-width:801px){
+  #list:not(.solo) .g{position:relative;isolation:isolate;transition:color .2s}
+  #list:not(.solo) .g::before{content:"";position:absolute;z-index:-1;inset:0 -22px;background:var(--n);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1);border-radius:10px}
+  #list:not(.solo) .g:hover{color:#fff}#list:not(.solo) .g:hover::before{transform:none}
+  #list:not(.solo) .g .pips i{transition:box-shadow .2s,background .2s}
+  #list:not(.solo) .g:hover .pips i{box-shadow:inset 0 0 0 2px var(--y)}#list:not(.solo) .g:hover .pips i.f{background:var(--y)}
+  #list:not(.solo) .g:hover .btn{background:var(--y);color:var(--n)}
+}
+
+/* Money and refunds: each rule is drawn, then its answer arrives */
+.js .m-ans>div{border-bottom-color:transparent;position:relative}
+.js .m-ans>div::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:currentColor;opacity:.25;transform:scaleX(0);transform-origin:left}
+.js .m-ans>div.m-on::after{transform:none;transition:transform .8s calc(var(--i,0)*90ms) cubic-bezier(.2,.8,.2,1)}
+
+/* The group chat falls apart in front of you */
+.js .ph:not(.done) .b{opacity:0}
+.js .ph .b{transform-origin:0 100%}.js .ph .b.me{transform-origin:100% 100%}
+.js .ph .b.on{opacity:1;animation:bubble .34s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes bubble{from{opacity:0;transform:translateY(12px) scale(.86)}}
+.ph .b{position:relative}
+.ph .b.typing{color:transparent}.ph .b.typing>*{visibility:hidden}
+.ph .b.typing::after{content:"";position:absolute;left:16px;top:50%;width:34px;height:8px;margin-top:-4px;background:radial-gradient(circle,#8b96ad 3.5px,transparent 4px) 0 0/12px 8px;animation:dots .7s steps(1) infinite}
+@keyframes dots{0%{opacity:.35}33%{opacity:.7}66%{opacity:1}}
+.js .ph .b.off.on{animation:stamp .4s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:scale(1.9)}}
+.js .ph .b.push.on{animation:push-in .75s cubic-bezier(.2,1.2,.3,1) both}
+@keyframes push-in{0%{opacity:0;transform:translateY(-34px) scale(.94)}55%{opacity:1;transform:none}65%{transform:rotate(-1.2deg)}75%{transform:rotate(1.2deg)}85%{transform:rotate(-.7deg)}100%{transform:none}}
+
+/* The app: stripes are mown in, phones come up from the pitch */
+.js .app.m-turf::before{clip-path:inset(0 100% 0 0)}
+.js .app.m-turf.m-on::before{clip-path:inset(0);transition:clip-path 1.5s cubic-bezier(.4,.1,.2,1)}
+.js .phones figure.m-phone{opacity:0;transform:translateY(130px) rotate(var(--tilt,0deg))}
+.js .phones figure.m-phone.m-on{opacity:1;transform:translateY(var(--sway,0px));transition:opacity .4s calc(var(--i)*110ms),transform .95s calc(var(--i)*110ms) cubic-bezier(.16,1.05,.3,1)}
+.js .phones figure.m-phone.settled{transition:none}
+
+/* Questions open instead of jumping */
+:root{interpolate-size:allow-keywords}
+details::details-content{height:0;overflow:clip;transition:height .32s cubic-bezier(.2,.8,.2,1),content-visibility .32s allow-discrete}
+details[open]::details-content{height:auto}
+
+/* Booking pages */
+main.fresh>*,main.fresh .col>*{animation:rise .5s calc(var(--i,0)*60ms) cubic-bezier(.2,.8,.2,1) both}
+.g .ph{overflow:hidden}
+@media(hover:hover){.list .g{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}.list .g:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(17,27,50,.16)}.list .g .go i{transition:transform .25s}.list .g:hover .go i{transform:translateX(4px)}}
+#book form>*{animation:step .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes step{from{opacity:0;transform:translateX(20px)}}
+.spot:not(.on){animation:beckon 2.4s ease-in-out infinite}
+@keyframes beckon{50%{transform:scale(1.12);background:rgba(255,255,255,.18)}}
+.load{position:relative;overflow:hidden;animation:none!important}
+.load::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7),transparent 70%);animation:shimmer 1.3s linear infinite}
+@keyframes shimmer{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+
+/* The app page and the who page */
+.head h1{animation:run .7s cubic-bezier(.15,.9,.25,1) both}
+@keyframes run{from{opacity:0;transform:translateX(-46px) skewX(8deg)}}
+.head p{animation:rise .5s .18s cubic-bezier(.2,.8,.2,1) both}.head p~p{animation-delay:.26s}.head .cta{animation:rise .5s .32s cubic-bezier(.2,.8,.2,1) both}
+.head img{animation:phone 1s .2s cubic-bezier(.16,1.05,.3,1) both}
+@keyframes phone{from{transform:translateY(60%) rotate(5deg)}}
+}
+
+/* The ball that rolls under “Play anyway.” Stands still when motion is reduced. */
+.last{position:relative;overflow:hidden}
+.last .roll{--d:clamp(120px,15vw,230px);position:absolute;left:0;bottom:0;width:var(--d);height:var(--d);transform:translate3d(var(--x,calc(100vw - var(--d)*1.15)),0,0);pointer-events:none}
+.last .roll img{width:100%;height:100%;transform:rotate(var(--r,0deg))}
+.last .roll::before{content:"";position:absolute;z-index:0;left:6%;right:6%;bottom:-3%;height:9%;border-radius:50%;background:rgba(17,27,50,.4);filter:blur(5px)}
+.last .roll img{position:relative;z-index:1}
+.last .roll::after{content:"";position:absolute;z-index:2;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 26%,rgba(255,255,255,.35),transparent 38%),radial-gradient(circle at 42% 34%,transparent 48%,rgba(17,27,50,.55) 100%)}
+.last{padding-bottom:calc(clamp(120px,15vw,230px) + 44px)!important}
+@media(min-width:1000px){.last{padding-bottom:clamp(110px,12vw,190px)!important}}
+
+/* Confetti when a place is booked */
+.bits{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}.bits i{position:absolute;left:50%;top:34%}

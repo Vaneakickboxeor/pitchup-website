@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="motion.css">
 <style>
   :root{--bg:#eef0f5;--m:#4a5674;--g:#1f7049;--r:#b3263d}
   body{background:var(--bg);line-height:1.45}
@@ -82,8 +83,7 @@
   .bubble b{display:block;font-size:13px;opacity:.75}
   .send{display:flex;gap:8px;margin-top:12px}main .send .btn{width:auto;margin:0;min-height:50px;padding:12px 20px}
   .getapp{border-bottom:1px solid var(--line);margin:14px 0 6px;padding-bottom:18px}.getapp h3{font-size:22px;font-weight:900;line-height:1.1;margin-bottom:6px}
-  .load{height:180px;border-radius:18px;background:#dfe3ec;animation:breathe 1.2s ease-in-out infinite alternate}
-  @keyframes breathe{to{opacity:.45}}
+  .load{height:180px;border-radius:18px;background:#dfe3ec}
   .card details:last-of-type{border:0}.card summary{font-size:17px;padding:15px 36px 15px 0}.card details p{font-size:16px;padding-right:20px}
   /* list of games */
   .front{margin:0 -12px;background:var(--n);color:#fff;position:relative;isolation:isolate}
@@ -196,16 +196,19 @@
     return node;
   }
   // kind: 'list', 'game' or nothing. A game passes [main column, side column]; phones see one column, ordered by data-o.
+  var shownBefore = false;
   function show(nodes, kind) {
     app.textContent = '';
-    app.className = kind || 'one';
+    // Cards rise in the first time only. Later redraws are someone using the page.
+    app.className = (kind || 'one') + (shownBefore ? '' : ' fresh');
+    shownBefore = true;
     if (kind === 'game') {
       nodes.forEach(function (column, side) {
-        app.appendChild(h('div', { class: 'col' + (side ? ' side' : '') }, column.filter(Boolean).map(function (item) { item[1].style.order = item[0]; return item[1]; })));
+        app.appendChild(h('div', { class: 'col' + (side ? ' side' : '') }, column.filter(Boolean).map(function (item) { item[1].style.order = item[0]; item[1].style.setProperty('--i', Math.min(item[0], 7)); return item[1]; })));
       });
       return;
     }
-    [].concat(nodes).forEach(function (node) { if (node) app.appendChild(node); });
+    [].concat(nodes).filter(Boolean).forEach(function (node, i) { node.style.setProperty('--i', Math.min(i, 7)); app.appendChild(node); });
   }
   function at_(order, node) { return node ? [order, node] : null; }
   function message(node, text, bad) {
@@ -701,6 +704,7 @@
     notice = '';
     await load();
     window.scrollTo(0, 0);
+    if (details && details.joined && window.pitchupCheer) window.pitchupCheer();
   }
 
   // Money has moved but the place isn't showing yet. The payment webhook finishes the job.
@@ -827,5 +831,6 @@
   });
 })();
 </script>
+<script src="motion.js" defer></script>
 </body>
 </html>
