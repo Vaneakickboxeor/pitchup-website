@@ -64,35 +64,24 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .top.on{background:var(--n)}
 
-/* The pitch */
-.stage{position:relative;background:var(--night)}
-.cam{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:var(--night) url(assets/pitch-wide.jpg) center/cover}
-#pitch,#pitch canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
-#pitch{opacity:0;transition:opacity .5s}#pitch.live{opacity:1}
-.cam::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(13,22,48,.86),rgba(13,22,48,.45) 36%,transparent 58%),linear-gradient(180deg,rgba(13,22,48,.55),transparent 24%)}
-.act{position:relative;z-index:2;pointer-events:none}
-.act>*{pointer-events:auto}
-.act p{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:26em;margin-top:20px;color:#e6ebf8}
-.a0{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:72px}
-.a0 h1,.act h2{pointer-events:none}
-.a0 h1{max-width:9.2em}.act h2{max-width:6em}
+/* Opening picture */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:960px;background:#0b1428;overflow:hidden;isolation:isolate}
+.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,17,36,.9),rgba(9,17,36,.62) 34%,transparent 64%),linear-gradient(180deg,rgba(9,17,36,.5),transparent 22%)}
+.hero .in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:72px}
+.hero h1{max-width:9.2em;font-size:clamp(46px,6.9vw,108px)}
+.hero p{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:26em;margin-top:20px;color:#e6ebf8}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.a0 .btn.line{background:rgba(16,27,51,.82)}
+.hero .btn.line{background:rgba(9,17,36,.72)}
 .tk{display:flex;width:100%;max-width:520px;margin-top:28px;background:#fff;color:var(--n);border-radius:16px;overflow:hidden}
 .tk:active{transform:scale(.99)}
 .tk .td{background:var(--y);padding:16px 18px;font-weight:700;line-height:1.25;flex:none;display:grid;align-content:center}.tk .td b{display:block;font-size:34px;font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:1}
 .tk .tm{padding:14px 18px;line-height:1.35;display:grid;align-content:center}.tk .tm b{font-size:19px;font-weight:900;line-height:1.2}.tk .tm span{font-size:16px;color:var(--soft)}.tk .tm span strong{color:var(--n);font-weight:800}
 .tk+.cta{margin-top:14px}
-.hint{position:absolute;z-index:2;right:var(--gut);bottom:28px;font-weight:700;display:none}.gl .hint{display:block}
-.more-acts{display:grid;gap:48px;padding:72px 0}
-.gl .stage{height:430vh}
-.gl .cam{position:sticky;top:0}
-.gl .act{position:absolute;inset:0 0 auto;height:100%;opacity:0;visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:72px}
-.gl .more-acts{display:contents}
-.gl .act.on{opacity:1;visibility:visible}.act{transition:opacity .35s,visibility .35s}
-.yours{position:absolute;z-index:5;left:50%;bottom:26px;width:min(440px,calc(100% - 32px));background:#fff;color:var(--n);border-radius:16px;padding:18px;translate:-50% 0;display:grid;gap:12px;animation:up .4s cubic-bezier(.2,.9,.3,1.2)}
-.yours b{font-size:20px;font-weight:900;line-height:1.2}.yours p{line-height:1.4}.yours .row{display:flex;gap:10px}.yours .btn:first-child{flex:1}
-@keyframes up{from{transform:translateY(130%)}}
+
+/* How it goes */
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);list-style:none;padding:0;margin-top:clamp(56px,7vw,104px)}
+.how li{border-top:3px solid var(--n);padding-top:18px;color:var(--soft)}.how b{display:block;font-size:26px;font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;color:var(--n);margin-bottom:8px}
 
 /* Fixtures */
 .fix{background:var(--y);color:var(--n);padding-block:clamp(72px,9vw,136px)}
@@ -161,10 +150,9 @@ summary::before,summary::after{content:"";position:absolute;right:8px;top:50%;wi
 details p{padding:0 44px 22px 0;color:var(--soft);max-width:40em}details a{text-decoration:underline;color:var(--n);font-weight:700}
 
 /* Last call */
-.last{background:var(--y);color:var(--n);position:relative;overflow:hidden;padding-block:clamp(88px,11vw,170px) 0}
-.last h2{font-size:clamp(54px,11.5vw,184px);max-width:none}
+.last{background:var(--y);color:var(--n);padding-block:clamp(72px,9vw,136px)}
+.last h2{font-size:clamp(54px,10vw,160px);max-width:none}
 .last .cta{margin-top:36px}
-.last .up{width:112%;margin:clamp(20px,3vw,48px) 0 -11% -6%;color:var(--n);display:block}
 footer{background:var(--n);padding-block:36px calc(40px + env(safe-area-inset-bottom,0px));position:relative}
 footer .in{display:flex;flex-wrap:wrap;gap:14px 30px;align-items:center;font-size:16px}footer .logo{margin-right:auto}footer a:not(.logo){text-decoration:underline;text-underline-offset:4px}
 footer small{width:100%;color:var(--md);font-size:14px}
@@ -175,19 +163,14 @@ footer small{width:100%;color:var(--md);font-size:14px}
 
 @media(max-width:800px){
   .top .in{height:62px}.top nav a:not(.bk){display:none}
-  .cam{background-image:url(assets/pitch-tall.jpg)}
-  .cam::after{background:linear-gradient(180deg,rgba(13,22,48,.92),rgba(13,22,48,.6) 38%,transparent 62%)}
-  .a0,.gl .act{justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top,0px))}
-  h1{font-size:clamp(42px,12.6vw,60px)}.act h2{font-size:clamp(40px,11.6vw,56px)}
-  .act p{margin-top:14px;line-height:1.4}
-  .gl .a0 .tk{position:absolute;left:var(--gut);right:var(--gut);width:auto;bottom:calc(88px + env(safe-area-inset-bottom,0px));margin:0}
+  .hero{min-height:560px;max-height:900px}.hero picture img{object-position:50% 60%}
+  .hero::after{background:linear-gradient(180deg,rgba(9,17,36,.94),rgba(9,17,36,.62) 34%,transparent 56%)}
+  .hero .in{justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .hero h1{font-size:clamp(34px,11.3vw,64px)}.hero p{margin-top:14px;line-height:1.4}
+  .tk{margin-top:auto}.tk[hidden]+.cta{margin-top:auto}.tk+.cta{width:100%;margin-top:12px}.hero .cta .btn{flex:1 1 0;padding-inline:14px;font-size:17px}
   .tk .td{padding:12px 14px}.tk .td b{font-size:28px}.tk .tm{padding:12px 14px}.tk .tm b{font-size:17px}.tk .tm span{font-size:15px}
-  .ans div{grid-template-columns:minmax(0,1fr)}.who .two{grid-template-columns:minmax(0,1fr)}
-  .gl .a0 .cta{position:absolute;left:var(--gut);right:var(--gut);bottom:calc(18px + env(safe-area-inset-bottom,0px));margin:0}
-  .a0 .cta .btn{flex:1 1 0;padding-inline:14px;font-size:17px}
-  .cam[data-step="1"]::after{background:linear-gradient(180deg,rgba(13,22,48,.92),rgba(13,22,48,.75) 24%,transparent 34%)}
+  .ans div,.who .two,.how{grid-template-columns:minmax(0,1fr)}
   .desk .qr{display:none}
-  .hint{right:auto;left:0;width:100%;text-align:center;bottom:calc(208px + env(safe-area-inset-bottom,0px));font-size:15px;text-shadow:0 1px 6px #0d1630}
   .two,.app-t,.faq .two{grid-template-columns:minmax(0,1fr)}
   .g{grid-template-columns:minmax(0,1fr) auto;gap:12px 16px}.g .btn{grid-column:1/-1}.g .d{grid-row:1}.g .w{grid-column:1/-1}.g .s{grid-column:1/-1}
   .solo .g{grid-template-columns:minmax(0,1fr)}.solo .pic{min-height:230px;order:0}.solo .btn{justify-self:stretch}
@@ -196,8 +179,7 @@ footer small{width:100%;color:var(--md);font-size:14px}
   .stores .store{flex:1 1 100%}
   .stk{display:block}.stk.show{transform:none}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
-@media(max-width:800px) and (max-height:700px){.cam[data-step="0"] .hint,.cam:not([data-step]) .hint{display:none}}
-@media(max-width:800px) and (max-height:600px){.cam{min-height:540px}.a0 p{display:none}}
+@media(max-width:800px) and (max-height:600px){.hero p{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -210,22 +192,13 @@ footer small{width:100%;color:var(--md);font-size:14px}
 </div></header>
 
 <main id="top">
-  <section class="stage" id="hero">
-    <div class="cam" id="cam">
-      <div id="pitch" role="img" aria-label="A floodlit five-a-side style pitch in Dublin at night, with a player for every booking and a marker on every open spot"></div>
-      <div class="act a0 on"><div class="in" style="width:100%">
-        <h1>Your mates cancelled. Play anyway.</h1>
-        <p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
-        <a class="tk" id="next" href="#games" hidden></a>
-        <div class="cta"><a class="btn" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div>
-      </div></div>
-      <div class="hint" id="hint">Tap an open spot</div>
-      <div class="more-acts">
-        <div class="act a1"><div class="in" style="width:100%"><h2>See who’s in.</h2><p id="t1">Every booking is a player on the pitch. Every marker is a spot you could take.</p></div></div>
-        <div class="act a2"><div class="in" style="width:100%"><h2>Take a spot.</h2><p id="t2">Come on your own or bring a mate. Pay by card, get an email, and your place is saved.</p><div class="cta"><button class="btn" id="takeBtn" type="button">Take this one</button></div></div></div>
-        <div class="act a3"><div class="in" style="width:100%"><h2>Turn up and play.</h2><p>Teams are picked when everyone’s there. Come ten minutes early with water and the right boots.</p></div></div>
-      </div>
-      <div class="yours" id="yours" role="status" hidden><b id="yT">That’s you on the pitch.</b><p id="yP">This is just a try-out. Book a real game to keep the spot.</p><div class="row"><a class="btn" id="yB" href="#games">See the games</a><button class="btn line" id="yX" type="button">Close</button></div></div>
+  <section class="hero" id="hero">
+    <picture><source media="(max-width:800px)" srcset="assets/night-tall.jpg"><img src="assets/night-wide.jpg" width="2200" height="1238" alt="A football on the line of a floodlit astro pitch at night, with players running behind it" fetchpriority="high"></picture>
+    <div class="in" style="width:100%">
+      <h1>Your mates cancelled. Play anyway.</h1>
+      <p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
+      <a class="tk" id="next" href="#games" hidden></a>
+      <div class="cta"><a class="btn" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div>
     </div>
   </section>
 
@@ -254,7 +227,11 @@ footer small{width:100%;color:var(--md);font-size:14px}
       <div class="h">Tuesday football<small>11 members</small></div>
       <div class="b me">Football Tuesday? Need 10</div><div class="b"><b>Conor</b>Count me in</div><div class="b"><b>Shane</b>Maybe. Depends on work</div><div class="b"><b>Dave</b>Can’t, sorry lads</div><div class="b"><b>Mick</b>Knee’s at me</div><div class="b"><b>Conor</b>Actually it’s my mam’s birthday</div><div class="b off">Game cancelled</div>
       <div class="b push"><b>PitchUP</b><span id="push">There’s a game with your name on it.</span></div></div><small>Dramatised, but you’ve been there.</small></div>
-  </div></section>
+  </div><div class="in"><ol class="how">
+    <li><b>See who’s in</b>Every game shows the pitch, the price and the first names of who’s going.</li>
+    <li><b>Take a spot</b>Pay by card and you get an email. Your place is saved.</li>
+    <li><b>Turn up and play</b>Come ten minutes early. Teams are picked when everyone’s there.</li>
+  </ol></div></section>
 
   <section class="app" id="download"><div class="in">
     <div class="app-t"><h2>Your football, in your pocket.</h2>
@@ -284,8 +261,7 @@ footer small{width:100%;color:var(--md);font-size:14px}
           <details><summary>How do I get in touch?</summary><p>Email <a href="mailto:support@pitchup.life">support@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup_dublin/">@pitchup_dublin</a> on Instagram.</p></details>
         </div></div></section>
 
-  <section class="last"><div class="in"><h2>Play anyway.</h2><div class="cta"><a class="btn ink" id="lastBook" href="#games">See the games</a><a class="btn line" href="#download">Get the app</a></div></div>
-    <svg class="up" viewBox="60 262 960 566" aria-hidden="true"><g fill="currentColor" transform="translate(512 512) skewX(-10) translate(-512 -512)"><path d="M150 272H292V598c0 52 28 82 74 82s74-30 74-82V272H582V598c0 138-84 220-216 220S150 736 150 598Z"/><path fill-rule="evenodd" d="M620 272H756c124 0 200 76 200 188s-76 188-200 188H762V806H620ZM762 390V530h-6c42 0 68-27 68-70s-26-70-68-70Z"/></g></svg></section>
+  <section class="last"><div class="in"><h2>Play anyway.</h2><div class="cta"><a class="btn ink" id="lastBook" href="#games">See the games</a><a class="btn line" href="#download">Get the app</a></div></div></section>
 </main>
 <footer><div class="in"><a class="logo" href="#top">Pitch<i>UP</i></a><a href="book.html">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="privacy.html">Privacy</a><a href="https://www.instagram.com/pitchup_dublin/" target="_blank" rel="noopener">Instagram</a><a href="mailto:support@pitchup.life">support@pitchup.life</a><small>© 2026 PitchUP. Football in Dublin, Ireland.</small></div></footer>
 <div class="stk" id="stk"><a class="btn" id="stk-link" href="#games">See the games</a></div>
@@ -329,7 +305,7 @@ function lower(w){return /^(Today|Tonight|Tomorrow)/.test(w)?w.charAt(0).toLower
 function open(n){return n+(n===1?" spot open":" spots open")}
 
 /* ---- Fixtures ---- */
-var main=null,pitch=null,isBig;
+var main=null;
 function card(g,solo){
   var r=el("article","g"),D=el("div","d"),w=el("div","w"),s=el("div","s"),p=el("div","pips"),t=solo?el("div","txt"):r;
   D.appendChild(d.createTextNode(solo?dayWord(g.kick)+" "+fmt(g.kick,{day:"numeric",month:"long"}):fmt(g.kick,{weekday:"long",day:"numeric",month:"short"})));D.appendChild(el("b","",String(g.time||"").slice(0,5)));
@@ -359,11 +335,8 @@ function show(games){
   nx.appendChild(td);nx.appendChild(tm);
   if(main.left)setLinks(link(main),"Book my spot");
   if(main.left){
-    $("t1").textContent=(main.booked?"This is "+lower(when)+": "+main.booked+" of "+main.capacity+" in so far. ":"")+"Every booking is a player on the pitch. Every marker is a spot you could take.";
     $("push").textContent=open(main.left)+" "+lower(when)+", "+(main.venue||"Dublin")+".";
-    $("yT").textContent="That’s your spot.";$("yP").textContent="Nobody has booked it yet. Book "+lower(when)+" to make it yours.";$("yB").textContent="Book for "+money(main.price);$("yB").href=link(main);
   }
-  if(pitch)pitch.setGame(main.capacity,main.booked);
 }
 (function(){
   var today=fmt(Date.now(),{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),H={apikey:SBK,"Content-Type":"application/json"};
@@ -380,34 +353,13 @@ function show(games){
   });
 })();
 
-/* ---- Scroll: header, sticky button, camera ---- */
-var stage=$("hero"),acts=all(".act"),bar=$("top-bar"),stk=$("stk"),cur=0;
+/* ---- Scroll: header and sticky button ---- */
+var hero=$("hero"),bar=$("top-bar"),stk=$("stk");
 function onScroll(){
-  var y=scrollY,h=innerHeight,r=stage.getBoundingClientRect(),end=r.bottom;
-  bar.classList.toggle("on",end<70||(!root.classList.contains("gl")&&y>40));
-  stk.classList.toggle("show",end<h*.4&&$("top").getBoundingClientRect().bottom>h*1.4);
-  if(!root.classList.contains("gl"))return;
-  var p=Math.max(0,Math.min(3,-r.top/(r.height-h)*3.35)),i=Math.min(3,Math.round(p));
-  if(i!==cur){acts[cur].classList.remove("on");acts[i].classList.add("on");cur=i;$("cam").dataset.step=i;if(i>0)track("pitch_step",{step:i})}
-  $("hint").style.visibility=i===3?"hidden":"";
-  if(i===3)$("yours").hidden=true;
-  if(pitch)pitch.setProgress(p);
+  var h=innerHeight;bar.classList.toggle("on",scrollY>40);
+  stk.classList.toggle("show",hero.getBoundingClientRect().bottom<h*.4&&$("top").getBoundingClientRect().bottom>h*1.4);
 }
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
-
-/* ---- The pitch loads after the words, and the page is complete without it ---- */
-function webgl(){try{var c=d.createElement("canvas");return !!(c.getContext("webgl2"))}catch(e){return false}}
-function boot(){
-  if(stage.style.display==="none"||!webgl()||(navigator.connection&&navigator.connection.saveData))return;
-  import("./assets/pitch3d.js").then(function(m){
-    pitch=m.mount($("pitch"),{still:still,onTake:function(){$("yours").hidden=false;$("hint").hidden=true;track("pitch_take")}});
-    if(main)pitch.setGame(main.capacity,main.booked);
-    root.classList.add("gl");onScroll();
-  }).catch(function(){root.classList.remove("gl")});
-}
-if(d.readyState==="complete")setTimeout(boot,60);else addEventListener("load",function(){setTimeout(boot,60)});
-$("takeBtn").addEventListener("click",function(){if(pitch)pitch.takeAny();else location.href=$("heroBook").href});
-$("yX").addEventListener("click",function(){$("yours").hidden=true});
 })();
 </script>
 <script src="invite.js" defer></script>
