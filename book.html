@@ -9,9 +9,9 @@
 <meta name="theme-color" content="#111b32">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PitchUP">
-<meta property="og:title" content="Play football in Dublin. No team needed.">
-<meta property="og:description" content="See the pitch, the price and who’s going, then book your spot.">
-<meta property="og:image" content="https://pitchup.life/assets/og.jpg">
+<meta property="og:title" content="Fancy a game of football?">
+<meta property="og:description" content="Casual games in Dublin. See who’s going and take a spot, on your own or with a mate.">
+<meta property="og:image" content="https://pitchup.life/assets/og-lads.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
@@ -37,34 +37,65 @@
   .hero .time{font-size:60px;font-weight:900;font-style:italic;font-stretch:112%;letter-spacing:-.03em;line-height:1.05;margin-top:10px}
   .hero .day{font-weight:700;color:var(--md)}
   .hero h1{margin-top:12px}.hero p{color:var(--md);margin-top:8px}
-  .hero.shot{padding:0 0 26px}
-  .cover{height:210px;background:#1d2b4d center/cover;position:relative}
-  .cover:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--n))}
-  .cover .pill{position:absolute;z-index:1;left:20px;top:16px}
-  .shot .pad{padding:0 20px;margin-top:-28px;position:relative}.shot h1{margin:0}
-  .facts{margin-top:18px;border-top:2px solid var(--line)}
-  .facts div{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
-  .facts dt{color:var(--md);font-size:15px;line-height:24px}
-  .facts dd{font-weight:700}.facts dd small{display:block;font-weight:500;font-size:15px;color:var(--md)}
-  .shot .tiny{font-size:15px;margin-top:12px;text-align:center}
+  /* open game, top: the lads, the facts, the button */
+  .lads{position:relative;height:min(74vw,380px);background:#1d2b4d url(assets/lads.jpg) 59% 78%/cover}
+  .lads:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,27,50,.55),transparent 26%,transparent 62%,var(--n) 99%)}
+  .lads .pill{position:absolute;z-index:1;left:20px;top:16px;font-size:16px;padding:6px 13px}
+  .hero.open{padding:0 0 24px}.open .pad{padding:0 20px;margin-top:-40px;position:relative;z-index:1}
+  .open .inv{color:var(--y);font-weight:800;margin:0 0 6px;text-shadow:0 1px 12px var(--n)}
+  .open h1{margin:0;font-size:clamp(28px,9.6vw,50px);line-height:.96}
+  .tix{display:grid;grid-template-columns:1.15fr 1fr;margin-top:20px;background:#fff;color:var(--n);border-radius:16px}
+  .tix>div{padding:14px 16px;position:relative}
+  .tix>div+div{border-left:2px dashed var(--rule)}
+  .tix>div+div:before,.tix>div+div:after{content:"";position:absolute;left:-10px;width:18px;height:9px;background:var(--n)}
+  .tix>div+div:before{top:0;border-radius:0 0 9px 9px}.tix>div+div:after{bottom:0;border-radius:9px 9px 0 0}
+  .tix dt{font-size:14px;color:var(--m);font-weight:700;line-height:1.3}
+  .tix dd{font-weight:900;font-size:34px;line-height:1.1;letter-spacing:-.03em;font-stretch:104%}
+  .tix small{display:block;font-size:14px;font-weight:600;color:var(--m);letter-spacing:0;line-height:1.3;margin-top:3px;font-stretch:100%}
+  .where{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:center;margin-top:16px;text-decoration:none;line-height:1.3}
+  .where b{display:block;font-weight:800}.where span span{color:var(--md);font-size:15px}.where u{font-size:15px;font-weight:700;text-underline-offset:4px}
+  .where svg,.stores svg{width:22px;height:22px;fill:currentColor}
+  main .open .cta-b{min-height:62px;font-size:20px;margin-top:18px}
+  .open .tiny{font-size:15px;color:var(--md);margin-top:10px;text-align:center}
+  .stores{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}.stores>p{font-weight:800;font-size:16px;margin:0;text-align:center}
+  .stores .duo{margin-top:10px}main .stores .btn{margin:0;background:#fff;color:var(--n);min-height:58px;gap:9px;padding-inline:8px;font-size:17px}
+  .alt .stores{border:0;padding:0;margin-top:16px}.alt .stores>p{display:none}
+  .appc{display:grid;grid-template-columns:minmax(0,1fr) 136px;gap:16px;overflow:hidden;padding-bottom:0}
+  .appc>div{padding-bottom:22px}.appc>img{width:136px;height:auto;border:4px solid #0a1020;border-bottom:0;border-radius:18px 18px 0 0;margin-top:4px;height:0;min-height:calc(100% - 4px);object-fit:cover;object-position:0 0}
+  .appc .stores .duo{grid-template-columns:1fr}
+  /* how the night goes */
+  .goes{list-style:none;padding:0}.goes li{display:grid;grid-template-columns:52px 16px 1fr;gap:12px;padding-bottom:18px;position:relative}
+  .goes li:last-child{padding-bottom:0}.goes time{font-weight:900;font-size:18px;line-height:24px;font-variant-numeric:tabular-nums}
+  .goes i{width:16px;height:16px;border-radius:50%;background:var(--y);border:3px solid var(--n);margin-top:4px;position:relative;z-index:1}
+  .goes li:not(:last-child):after{content:"";position:absolute;left:71px;top:20px;bottom:-6px;width:2px;background:var(--rule)}
+  .goes b{display:block;font-weight:800;line-height:24px}.goes span{color:var(--m);font-size:16px}
+  .stickbar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--n);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s;border-radius:18px 18px 0 0}
+  .stickbar.on{transform:none;visibility:visible}.stickbar b{display:block;font-weight:900;font-size:19px;line-height:1.2}.stickbar span{font-size:15px;color:var(--md)}
+  .stickbar button{border:0;font:900 18px/1 Archivo,system-ui,sans-serif;background:var(--y);color:var(--n);border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer}
+  @media(min-width:900px){.stickbar{display:none}.lads{height:440px;background-position:50% 62%}.open .pad{padding:0 32px 6px;margin-top:-70px}main .open .cta-b{display:none}main.game .open h1{font-size:46px}.tix dd{font-size:40px}.appc{grid-template-columns:minmax(0,1fr) 180px}.appc>img{width:180px}}
   /* buttons */
   main .btn{display:flex;width:100%;margin-top:12px}
   main .btn[disabled]{opacity:.55;cursor:default}
-  .getapp p{margin:20px 0 0;text-align:center;font-weight:800}
-  main .getapp .btn.store{background:#fff;color:#111b32;min-height:60px;font-size:19px}
   .btn.dark{background:var(--n);color:#fff}
   .btn.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--rule);font-size:17px;min-height:52px}
   .navy .btn.quiet,.hero .btn.quiet{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
   .link{background:none;border:0;font:inherit;font-size:15px;color:var(--m);text-decoration:underline;cursor:pointer;min-height:44px;width:100%}
   .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .btn{padding-inline:10px}
   /* team sheet */
-  .pitch{position:relative;background:var(--g);border-radius:14px;padding:18px 10px;margin-top:4px}
-  .pitch:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:rgba(255,255,255,.4)}
-  .pitch:after{content:"";position:absolute;left:50%;top:50%;width:70px;height:70px;margin:-35px 0 0 -35px;border:2px solid rgba(255,255,255,.4);border-radius:50%}
-  .spots{position:relative;z-index:1;display:grid;grid-template-columns:repeat(6,1fr);gap:14px 6px;justify-items:center}
-  .spot{width:40px;height:40px;border-radius:50%;border:2px dashed #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
-  .spot.on{background:#fff;border:2px solid #fff;color:var(--n);animation:pop .4s cubic-bezier(.3,1.4,.5,1) both}
-  .spot.you{background:var(--y)}
+  .pitch{position:relative;background:repeating-linear-gradient(90deg,#1f7049 0 12.5%,#237a50 12.5% 25%);border-radius:14px;padding:22px 12px 16px;margin-top:4px;overflow:hidden}
+  .pitch:before{content:"";position:absolute;inset:8px;border:2px solid rgba(255,255,255,.35);border-radius:6px;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)) 50% 0/2px 100% no-repeat}
+  .pitch:after{content:"";position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+  .spots{position:relative;z-index:1;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:12px 4px;justify-items:center}
+  .spot{border:0;background:none;padding:0;font:inherit;color:#fff;text-align:center;width:100%;min-width:0}
+  .spot svg{display:block;width:54px;height:50px;margin:0 auto;overflow:visible}
+  .spot path{fill:rgba(12,60,37,.35);stroke:#fff;stroke-width:1.8;stroke-dasharray:4 3.4;stroke-linejoin:round}
+  .spot text{font:900 17px Archivo,system-ui,sans-serif;text-anchor:middle;fill:#fff}
+  .spot span{display:block;font-size:14px;font-weight:800;line-height:1.25;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .spot.on path{fill:#fff;stroke-dasharray:none}.spot.on text{fill:var(--n)}
+  .spot.you path,.spot.next path{fill:var(--y);stroke:var(--y);stroke-dasharray:none}.spot.you text,.spot.next text{fill:var(--n)}
+  .spot:not(.on){animation:none}.spot.next svg{animation:beck 2s ease-in-out infinite}@keyframes beck{50%{transform:scale(1.13)}}
+  .spot.next{cursor:pointer}.spot.next span{color:var(--y)}
+  .spot.on{animation:pop .4s cubic-bezier(.3,1.4,.5,1) both}
   @keyframes pop{from{transform:scale(.3);opacity:0}}
   .price{font-size:16px;color:var(--m);margin-bottom:8px}.price b{font-size:30px;font-weight:900;color:var(--n);letter-spacing:-.02em}
   .names{margin-top:12px;font-size:15px;color:var(--m)}.names.on{color:var(--n);font-weight:700;font-size:17px}
@@ -129,8 +160,8 @@
     .hero,.front{margin:0}
     main.game{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px 28px;align-items:start;padding-top:28px}
     main.game .col{display:grid;gap:20px}main.game .col>*{order:0!important}main.game .col.side{position:sticky;top:24px}
-    main.game .hero{border-radius:18px}.game .cover{height:300px}.game .shot .pad{padding:0 32px 6px}.game .shot .cta-b{display:none}
-    .game h1{font-size:44px}.game .card{padding:26px}.game .card h2{font-size:28px}.game .spot{width:46px;height:46px}
+    main.game .hero{border-radius:18px}
+    .game h1{font-size:44px}.game .card{padding:26px}.game .card h2{font-size:28px}
     main.list{--side:max(var(--gut),calc(50vw - 600px + var(--gut)));max-width:none;padding-inline:var(--side);grid-template-columns:repeat(2,minmax(0,1fr))}
     .list .front{grid-column:1/-1;margin-inline:calc(var(--side)*-1);padding-left:var(--side);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:520px}
     .list .front .pic{order:2;height:100%;max-height:600px;object-position:50% 60%;z-index:0}
@@ -413,7 +444,7 @@
           h('p', { text: dublin(next.at, { day: 'numeric', month: 'long' }) + '. Casual ' + (next.game.format || 'football') + '. Come on your own or bring a mate.' }),
           h('a', { class: 'btn', href: gameLink(next.game), onclick: function () { track('list_game_tap'); track('list_book_top'); } },
             nextFull ? 'Join the waiting list' : 'Book my spot, ' + (nextPrice > 0 ? money(off ? firstPrice(nextPrice) : nextPrice) : 'free')),
-          h('p', { class: 'tiny', text: nextFull ? 'Every spot is taken. We’ll email you if one opens.' : (off && nextPrice > 0 ? 'First-game price, normally ' + money(nextPrice) + '. ' : '') + 'Nothing to install. Full refund if you cancel more than 24 hours before.' }),
+          h('p', { class: 'tiny', text: nextFull ? 'Every spot is taken. We’ll email you if one opens.' : (off && nextPrice > 0 ? 'First-game price, normally ' + money(nextPrice) + '. ' : '') + 'Nothing to install. Full refund up to 24 hours before.' }),
           h('a', { class: 'ask', target: '_blank', rel: 'noopener', href: 'https://ig.me/m/pitchup_dublin', text: 'Got a question? Message us on Instagram', onclick: function () { track('list_message'); } }))) : null,
       cards.length > 1 ? h('h2', { class: 'sec-h', id: 'games', text: 'More games' }) : null,
       result.error ? h('div', { class: 'card wide', style: 'margin-top:12px', text: 'Games could not be loaded. Refresh to try again.' }) : null,
@@ -482,19 +513,21 @@
     topApp.hidden = android || (joined && !cancelled && !over);
 
     var status = cancelled ? 'Cancelled' : over ? 'Kicked off' : joined ? 'You’re in ✓' : left === 0 ? 'Full' : left === 1 ? '1 spot left' : left + ' spots left';
+    var openGame = !joined && !cancelled && !over && left > 0;
     var spots = [];
     for (var i = 0; i < capacity && i < 30; i++) {
-      var player = roster[i];
-      var on = i < taken;
-      spots.push(h('div', {
-        class: 'spot' + (on ? ' on' : '') + (player && player.is_you ? ' you' : ''),
-        style: on ? 'animation-delay:' + i * 40 + 'ms' : null,
+      var player = roster[i], on = i < taken, next = openGame && i === taken;
+      var who = on ? (player ? (player.is_you ? 'You' : firstName(player.display_name)) : names[i] || '') : next ? 'You?' : '';
+      spots.push(h(next ? 'button' : 'div', {
+        class: 'spot' + (on ? ' on' : '') + (next ? ' next' : '') + (player && player.is_you ? ' you' : ''),
+        type: next ? 'button' : null, 'aria-label': next ? 'Take this spot' : null,
+        onclick: next ? function () { track('web_take_spot_shirt'); toBooking(); } : null,
+        style: on ? 'animation-delay:' + i * 60 + 'ms' : null,
         title: player ? player.display_name : null,
-        text: on ? (player ? initials(player.display_name) : names[i] ? names[i].charAt(0).toUpperCase() : '') : '+',
-      }));
+      }, shirt(on ? (who === 'You' ? '★' : who.charAt(0).toUpperCase()) : '+'), h('span', { text: who || '\u00a0' })));
     }
 
-    var open = !joined && !cancelled && !over && left > 0;
+    var open = openGame;
     show([[
       at_(1, open ? openHero(game, at, status, names) : h('div', { class: 'hero' },
         from && !joined ? h('p', { text: from + ' invited you', style: 'margin:0 0 8px;font-weight:700' }) : null,
@@ -503,12 +536,13 @@
         h('div', { class: 'day', text: dayText(at) }),
         h('h1', { text: game.title }),
         h('p', { text: [game.venue, game.area].filter(Boolean).join(', ') }))),
-      at_(5, h('div', { class: 'card' },
+      at_(open ? 2 : 5, h('div', { class: 'card' },
         h('div', { class: 'row' }, h('h2', { text: 'Who’s going' }), h('span', { class: 'muted', text: taken + ' of ' + capacity })),
-        h('div', { class: 'pitch' }, h('div', { class: 'spots' }, spots)),
-        names.length ? h('p', { class: 'names on', text: names.join(', ') }) : null,
-        joined ? null : h('p', { class: 'names', text: 'Teams are picked when everyone’s there.' }))),
-      at_(8, open ? questionsCard(game) : null),
+        h('div', { class: 'pitch' }, h('div', { class: 'spots', style: '--cols:' + (capacity % 4 ? 5 : 4) }, spots)),
+        joined || cancelled || over ? null : h('p', { class: 'names', text: 'Teams are picked when everyone’s there.' }),
+        cancelled || over ? null : shareButton(game, at, left))),
+      at_(8, open ? nightCard(game, at) : null),
+      at_(10, open ? questionsCard(game) : null),
       at_(6, joined && !cancelled ? chatCard() : null),
       at_(9, h('div', { class: 'card' },
         h('h2', { text: 'The pitch' }),
@@ -524,14 +558,14 @@
       at_(3, !joined && !cancelled && over ? h('div', { class: 'card' }, h('h2', { text: 'This game has started' }), h('a', { class: 'btn', href: 'book.html', text: 'See open games' })) : null),
       at_(3, !joined && !cancelled && !over && left === 0 ? waitCard() : null),
       at_(4, open && user ? payCard(game) : null),
-      at_(7, open && !user ? signInCard(game) : null),
-      at_(6, open ? trustCard(game) : null),
-      at_(10, android || (joined && !cancelled && !over) ? null : h('div', { class: 'card navy' },
-        h('h2', { text: 'There’s more in the app' }),
-        h('p', { class: 'muted', text: 'Friends, player votes, the leaderboard and alerts when a new game opens.' + (joined ? ' Sign in with ' + (user && user.email) + ' and this booking is already there.' : '') }),
-        h('a', { class: 'btn quiet', href: APP_STORE, text: 'Get the iPhone app', onclick: function () { track('web_get_app'); } }))),
+      at_(4, open && !user ? signInCard(game) : null),
+      at_(open ? 7 : 10, joined && !cancelled && !over ? null : h('div', { class: 'card navy appc alt' }, h('div', {},
+        h('h2', { text: 'Better in the app' }),
+        h('p', { class: 'muted', text: 'Chat to the lads, vote for player of the match and hear when a new game opens.' }),
+        appButtons('foot')), h('img', { src: 'assets/new-2.jpg', width: 640, height: 1385, alt: 'A game in the PitchUP app', loading: 'lazy' }))),
       at_(11, joined && !over && !cancelled ? cancelLink(game, at) : null),
     ]], 'game');
+    stickBar(game, left);
     if (joined && !cancelled) startChat(mine);
   }
 
@@ -591,43 +625,88 @@
     return h('a', { class: 'btn quiet', href: ASK, target: '_blank', rel: 'noopener', text: text, onclick: function () { track('web_ask_' + place); } });
   }
 
-  // Both stores, with the visitor's own phone first. Android isn't on Google Play, so it goes to the install steps.
-  function appButtons() {
-    function store(href, text, place) { return h('a', { class: 'btn store', href: href, text: text, onclick: function () { track(place); } }); }
-    var ios = store(APP_STORE, 'Get it on the App Store', 'web_get_app_game_ios');
-    var droid = store('download.html#android', 'Get the Android app', 'web_get_app_game_android');
-    return h('div', { class: 'getapp' }, h('p', { text: 'Or get the free app' }), android ? [droid, ios] : [ios, droid]);
+  var MARKS = {
+    ios: 'M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z',
+    phone: 'M7 1.5h10A2.5 2.5 0 0 1 19.500 4v16a2.500 2.500 0 0 1-2.500 2.500H7A2.500 2.500 0 0 1 4.500 20V4A2.500 2.500 0 0 1 7 1.500zM7 4.500v13.500h10V4.500zM10.500 19.500v1.200h3v-1.200z',
+    pin: 'M12 1.500a8 8 0 0 0-8 8c0 5.800 8 13 8 13s8-7.200 8-13a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z',
+    shirt: 'M16 3 3 9.500l4 11 6-2V45h28V18.500l6 2 4-11L38 3c-2 4-6 6-11 6s-9-2-11-6z',
+  };
+  function svg(box, path, label) {
+    var ns = 'http://www.w3.org/2000/svg', node = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+    node.setAttribute('viewBox', box); node.setAttribute('aria-hidden', 'true'); p.setAttribute('d', path); node.appendChild(p);
+    if (label) { var t = document.createElementNS(ns, 'text'); t.setAttribute('x', 27); t.setAttribute('y', 33); t.textContent = label; node.appendChild(t); }
+    return node;
+  }
+  function shirt(label) { return svg('0 0 54 48', MARKS.shirt, label); }
+
+  // Both, with the visitor's own phone first. Android isn't on Google Play, so it goes to the install steps.
+  function appButtons(place) {
+    function store(href, mark, text, name) { return h('a', { class: 'btn', href: href, onclick: function () { track('web_get_app_' + place + '_' + name); } }, svg('0 0 24 24', MARKS[mark]), text); }
+    var ios = store(APP_STORE, 'ios', 'App Store', 'ios');
+    var droid = store('download.html#android', 'phone', 'Android', 'android');
+    return h('div', { class: 'stores' }, h('p', { text: 'Get the free app' }), h('div', { class: 'duo' }, android ? [droid, ios] : [ios, droid]));
   }
 
-  /* What someone sees before booking: the real pitch, the facts, then who is behind it. The form comes after. */
+  // The app's own invite link, so a mate who has the app lands on the game inside it.
+  function shareButton(game, at, left) {
+    var url = 'https://pitchup.life/download.html?i=1&g=' + encodeURIComponent(gameId);
+    var text = 'Football ' + dublin(at, { weekday: 'long' }) + ' ' + timeText(at) + ', ' + game.venue + '. ' + (left > 0 ? left + (left === 1 ? ' spot' : ' spots') + ' left, you in?' : 'It’s full, but there’s a waiting list.');
+    var button = h('button', { class: 'btn quiet', type: 'button', text: 'Send to a mate', onclick: async function () {
+      track('web_share');
+      try {
+        if (navigator.share) return await navigator.share({ text: text, url: url });
+        await navigator.clipboard.writeText(text + ' ' + url);
+        button.textContent = 'Link copied';
+      } catch (e) { /* they closed the share sheet */ }
+    } });
+    return button;
+  }
+
+  /* What someone sees before booking: real people, the facts, then the button. The form comes after the team sheet. */
   function openHero(game, at, status, names) {
-    var price = Number(game.price), cover = h('div', { class: 'cover' }, h('span', { class: 'pill' + (status === 'Full' ? ' no' : ''), text: status }));
-    if (/^https:\/\/[\w./%-]+$/.test(game.cover_image_url || '')) cover.style.backgroundImage = 'url("' + game.cover_image_url + '")';
-    function fact(label, main, small) { return h('div', {}, h('dt', { text: label }), h('dd', {}, main, small ? h('small', { text: small }) : null)); }
-    return h('div', { class: 'hero shot' }, cover, h('div', { class: 'pad' },
-      from ? h('p', { text: from + ' invited you', style: 'margin:0 0 6px;font-weight:700' }) : null,
-      h('h1', { text: game.title }),
-      h('dl', { class: 'facts' },
-        fact('When', dayText(at) + ', ' + timeText(at)),
-        fact('Where', game.venue, game.venue_address || game.area),
-        fact('Price', price > 0 ? money(price) : 'Free', off && price > 0 ? money(firstPrice(price)) + ' if it’s your first game' : ''),
-        fact('Level', [game.level, game.format].filter(Boolean).join(', ')),
-        names.length > 1 ? fact('Going', whoIsIn(names).replace(/ are playing$/, '')) : null),
-      h('button', { class: 'btn cta-b', type: 'button', text: 'Take a spot', onclick: function () { track('web_take_spot'); toBooking(); } }),
-      appButtons(),
-      askLink('top', 'Ask us something first'),
-      price > 0 ? h('p', { class: 'tiny', text: 'Full refund if you cancel more than 24 hours before.' }) : null));
+    var price = Number(game.price), first = off && price > 0;
+    function fact(label, main, small) { return h('div', {}, h('dt', { text: label }), h('dd', {}, main, h('small', { text: small }))); }
+    return h('div', { class: 'hero open' },
+      h('div', { class: 'lads', role: 'img', 'aria-label': 'A group of players after a PitchUP game' }, h('span', { class: 'pill', text: status })),
+      h('div', { class: 'pad' },
+        from ? h('p', { class: 'inv', text: from + ' invited you' }) : null,
+        h('h1', { text: game.title }),
+        h('dl', { class: 'tix' },
+          fact(dublin(at, { weekday: 'short', day: 'numeric', month: 'short' }), timeText(at), [game.format, String(game.level || '').toLowerCase()].filter(Boolean).join(', ') + (game.level ? ' level' : '')),
+          fact(first ? 'First game' : 'Price', price > 0 ? money(first ? firstPrice(price) : price) : 'Free', first ? money(price) + ' after that' : price > 0 ? 'per player' : 'nothing to pay')),
+        h('a', { class: 'where', href: mapsLink(game), target: '_blank', rel: 'noopener', onclick: function () { track('web_map_top'); } },
+          svg('0 0 24 24', MARKS.pin), h('span', {}, h('b', { text: game.venue }), h('span', { text: game.venue_address || game.area || '' })), h('u', { text: 'Map' })),
+        h('button', { class: 'btn cta-b glint', type: 'button', text: 'Take a spot', onclick: function () { track('web_take_spot'); toBooking(); } }),
+        price > 0 ? h('p', { class: 'tiny', text: 'Full refund up to 24 hours before.' }) : null,
+        appButtons('game')));
   }
 
-  function trustCard(game) {
+  // On phones the button follows them down the page, and gets out of the way at the form.
+  function stickBar(game, left) {
+    var old = document.querySelector('.stickbar'); if (old) old.remove();
+    var card = document.getElementById('book'), top = document.querySelector('.open .cta-b');
+    if (!card || !top || user || !window.IntersectionObserver) return;
+    var price = Number(game.price), bar = h('div', { class: 'stickbar' },
+      h('div', {}, h('b', { text: left === 1 ? '1 spot left' : left + ' spots left' }), h('span', { text: price > 0 ? (off ? money(firstPrice(price)) + ' first game' : money(price)) : 'Free' })),
+      h('button', { type: 'button', text: 'Take a spot', onclick: function () { track('web_take_spot_bar'); toBooking(); } }));
+    document.body.appendChild(bar);
+    var seen = new Map([[card, false], [top, true]]);
+    var watch = new IntersectionObserver(function (list) {
+      list.forEach(function (e) { seen.set(e.target, e.isIntersecting); });
+      if (!card.isConnected) { watch.disconnect(); bar.remove(); return; }
+      bar.classList.toggle('on', !seen.get(card) && !seen.get(top));
+    });
+    watch.observe(card); watch.observe(top);
+  }
+
+  function nightCard(game, at) {
     var host = firstName(game.host);
-    return h('div', { class: 'card' },
-      h('h2', { text: host ? 'Your host' : 'Coming on your own?' }),
-      host ? h('div', { class: 'hostrow' }, h('i', { text: host.charAt(0).toUpperCase() }), h('div', {}, h('b', { text: host }), h('span', { class: 'muted', text: 'Ask for ' + host + ' when you get there.' }))) : null,
-      h('p', { text: 'Coming on your own is grand. You’ll be put on a team and you’re playing.' }),
-      h('p', { class: 'muted', style: 'margin-top:8px' }, 'PitchUP is small and runs from Dublin. ',
-        h('a', { href: 'about.html', style: 'font-weight:700', text: 'Who we are' }), ' or ',
-        h('a', { href: 'https://instagram.com/pitchup_dublin', target: '_blank', rel: 'noopener', style: 'font-weight:700', text: 'see our Instagram' }), '.'));
+    function step(ms, title, text) { return h('li', {}, h('time', { text: timeText(ms) }), h('i', {}), h('div', {}, h('b', { text: title }), h('span', { text: text }))); }
+    return h('div', { class: 'card' }, h('h2', { text: 'How it goes' }),
+      h('ol', { class: 'goes' },
+        step(at - 600000, 'Turn up', (host ? 'Ask for ' + host + '. ' : '') + 'Coming on your own is grand.'),
+        step(at, 'Kick-off', 'Teams get picked and you’re playing.'),
+        step(at + 3600000, 'Full time', 'About an hour. Bring water and footwear for astro.')));
   }
   // The three things people ask before they hand over a card.
   function sure(game) {
@@ -646,7 +725,10 @@
       game.price > 0 ? faq('Is it safe to pay here?', 'Payment is handled by Stripe. Your card details go to them, and PitchUP never sees them.') : null,
       faq('What if I can’t make it?', game.price > 0 ? 'Cancel more than 24 hours before kick-off for a full refund. After that there’s no refund.' : 'Cancel on this page so someone else can have your place.'),
       faq('Do I need the app?', 'No. You can book, chat to the others and cancel right here.'),
-      askLink('faq', 'Message us on Instagram'));
+      askLink('faq', 'Ask us something'),
+      h('p', { class: 'muted', style: 'margin-top:14px' }, 'PitchUP is small and runs from Dublin. ',
+        h('a', { href: 'about.html', style: 'font-weight:700', text: 'Who we are' }), ' or ',
+        h('a', { href: 'https://instagram.com/pitchup_dublin', target: '_blank', rel: 'noopener', style: 'font-weight:700', text: 'see our Instagram' }), '.'));
   }
 
   function whoIsIn(names) {
@@ -798,7 +880,7 @@
         askCode(to);
       } },
         h('h2', { text: game ? 'Take your spot' : 'Sign in' }),
-        game && game.price > 0 ? h('p', { class: 'price' }, h('b', { text: money(off ? firstPrice(Number(game.price)) : game.price) }), off ? ' if it’s your first game, ' + money(game.price) + ' after that' : '') : null,
+        game && game.price > 0 ? h('p', { class: 'price' }, h('b', { text: money(off ? firstPrice(Number(game.price)) : game.price) }), off ? ' first game, then ' + money(game.price) : '') : null,
         h('p', { class: 'muted', text: myView && !askName ? 'Use the email you booked with or use in the app. We’ll send you a code.' : 'We’ll email you a code to check it’s you. ' + (game && game.price > 0 ? 'You won’t pay anything on this step. ' : '') + 'Your first name shows on the team list.' }),
         askName ? h('label', { for: 'name', text: 'Your name' }) : null, askName ? name : null,
         h('label', { for: 'email', text: 'Email' }), email,
