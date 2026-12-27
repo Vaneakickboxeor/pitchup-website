@@ -50,6 +50,8 @@
   /* buttons */
   main .btn{display:flex;width:100%;margin-top:12px}
   main .btn[disabled]{opacity:.55;cursor:default}
+  .getapp p{margin:20px 0 0;text-align:center;font-weight:800}
+  main .getapp .btn.store{background:#fff;color:#111b32;min-height:60px;font-size:19px}
   .btn.dark{background:var(--n);color:#fff}
   .btn.quiet{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px var(--rule);font-size:17px;min-height:52px}
   .navy .btn.quiet,.hero .btn.quiet{box-shadow:inset 0 0 0 2px rgba(255,255,255,.45)}
@@ -589,6 +591,14 @@
     return h('a', { class: 'btn quiet', href: ASK, target: '_blank', rel: 'noopener', text: text, onclick: function () { track('web_ask_' + place); } });
   }
 
+  // Both stores, with the visitor's own phone first. Android isn't on Google Play, so it goes to the install steps.
+  function appButtons() {
+    function store(href, text, place) { return h('a', { class: 'btn store', href: href, text: text, onclick: function () { track(place); } }); }
+    var ios = store(APP_STORE, 'Get it on the App Store', 'web_get_app_game_ios');
+    var droid = store('download.html#android', 'Get the Android app', 'web_get_app_game_android');
+    return h('div', { class: 'getapp' }, h('p', { text: 'Or get the free app' }), android ? [droid, ios] : [ios, droid]);
+  }
+
   /* What someone sees before booking: the real pitch, the facts, then who is behind it. The form comes after. */
   function openHero(game, at, status, names) {
     var price = Number(game.price), cover = h('div', { class: 'cover' }, h('span', { class: 'pill' + (status === 'Full' ? ' no' : ''), text: status }));
@@ -604,6 +614,7 @@
         fact('Level', [game.level, game.format].filter(Boolean).join(', ')),
         names.length > 1 ? fact('Going', whoIsIn(names).replace(/ are playing$/, '')) : null),
       h('button', { class: 'btn cta-b', type: 'button', text: 'Take a spot', onclick: function () { track('web_take_spot'); toBooking(); } }),
+      appButtons(),
       askLink('top', 'Ask us something first'),
       price > 0 ? h('p', { class: 'tiny', text: 'Full refund if you cancel more than 24 hours before.' }) : null));
   }
