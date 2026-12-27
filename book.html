@@ -127,7 +127,7 @@
   .front>.pill{position:absolute;left:20px;top:16px;z-index:1}
   .front .pad{position:relative;margin-top:-6px;padding:0 20px 28px}
   .front h1{font-size:clamp(40px,12vw,58px)}
-  .front .where{color:var(--y);font-weight:800;font-size:20px;line-height:1.25;margin-top:12px}
+  .front .where{display:block;color:var(--y);font-weight:800;font-size:20px;line-height:1.25;margin-top:12px}
   .front p{color:#dfe5f3;margin-top:8px}
   .front .btn{margin-top:18px;font-size:19px;min-height:60px}
   .front .tiny{font-size:15px;color:var(--md);margin-top:12px;text-align:center}
@@ -215,6 +215,14 @@
   var inApp = /Instagram|FBAN|FBAV|Snapchat|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
   // The bank's return details must not stay in the address, where analytics or a copied link would pick them up.
   if (returned) history.replaceState(null, '', 'book.html?g=' + encodeURIComponent(gameId) + (code ? '&x=' + code : ''));
+  // Someone sent by a mate's link (?r=code). Kept for 30 days, then credited to that mate once they sign in.
+  var REF = 'pitchup_ref', ref = (params.get('r') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20).toLowerCase(), sentByMate = !!ref;
+  try {
+    var saved = JSON.parse(localStorage.getItem(REF) || 'null');
+    if (saved && Date.now() - saved.at < 30 * 86400000) ref = saved.code;
+    else if (ref) localStorage.setItem(REF, JSON.stringify({ code: ref, at: Date.now() }));
+    else localStorage.removeItem(REF);
+  } catch (e) { /* storage blocked: the code still counts for this visit */ }
   var user = null, details = null, notice = '', chatTimer = 0, renderId = 0;
 
   /* Everything from the server or a link is added as text, never as HTML. */
@@ -303,6 +311,8 @@
     user = session ? session.user : null;
     analytics();
     if (invited) track('invite_open');
+    if (sentByMate) track('referral_open');
+    if (user && ref) await claimReferral();
     if (myView) return myGames();
     if (params.get('off')) return leaveList(params.get('off'));
     appBar();
@@ -312,6 +322,17 @@
     track('game_view');
     await load();
     if (returned && user) await finishRedirect();
+  }
+
+  // The server decides whether it counts. A problem here must never get in the way of booking.
+  async function claimReferral() {
+    try {
+      var result = await sb.rpc('pitchup_claim_referral', { p_code: ref });
+      if (result.error) return;
+      if (result.data) track('referral_joined');
+      localStorage.removeItem(REF);
+    } catch (e) { /* try again next visit */ }
+    ref = '';
   }
 
   // Signed in, the app's bar stays along the bottom of the games pages too, so My games is always one tap away.
@@ -425,7 +446,7 @@
 
     // Lead with a game people can actually book. A full one only leads when everything is full.
     var next = games.find(function (item) { return !full[item.game.id]; }) || games[0];
-    var nextFull = !!next && !!full[next.game.id], pill = next === games[0] ? 'Next game' : 'Next open game', nextPrice = next ? Number(next.game.price) : 0;
+    var nextFull = !!next && !!full[next.game.id], pill = sentByMate ? 'Your mate sent you' : next === games[0] ? 'Next game' : 'Next open game', nextPrice = next ? Number(next.game.price) : 0;
     topApp.hidden = android;
     // Signed in, this is the app's Explore screen: the games and nothing else.
     if (user) {
@@ -806,6 +827,7 @@
     }
     async function inside(who) {
       user = who;
+      if (ref) await claimReferral();
       await ensureProfile();
       if (window.pitchupSignedIn) window.pitchupSignedIn(true);
       if (myView) return myGames();
