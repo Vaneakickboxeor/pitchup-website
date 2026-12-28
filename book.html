@@ -11,7 +11,7 @@
 <meta property="og:site_name" content="PitchUP">
 <meta property="og:title" content="Fancy a game of football?">
 <meta property="og:description" content="Casual games in Dublin. See who’s going and take a spot, on your own or with a mate.">
-<meta property="og:image" content="https://pitchup.life/assets/og-lads.jpg?v=4">
+<meta property="og:image" content="https://pitchup.life/assets/og-lads.jpg?v=5">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
@@ -38,7 +38,7 @@
   .hero .day{font-weight:700;color:var(--md)}
   .hero h1{margin-top:12px}.hero p{color:var(--md);margin-top:8px}
   /* open game, top: the lads, the facts, the button */
-  .lads{position:relative;height:min(74vw,380px);background:#1d2b4d url(assets/lads.jpg?v=4) 50% 25%/cover}
+  .lads{position:relative;height:min(74vw,380px);background:#1d2b4d url(assets/night-wide.jpg) 78% 70%/cover}
   .lads:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,27,50,.55),transparent 26%,transparent 62%,var(--n) 99%)}
   .lads .pill{position:absolute;z-index:1;left:20px;top:16px;font-size:16px;padding:6px 13px}
   .hero.open{padding:0 0 24px}.open .pad{padding:0 20px;margin-top:-40px;position:relative;z-index:1}
@@ -72,7 +72,7 @@
   .stickbar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--n);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;justify-content:space-between;gap:14px;transform:translateY(110%);visibility:hidden;transition:transform .3s,visibility .3s;border-radius:18px 18px 0 0}
   .stickbar.on{transform:none;visibility:visible}.stickbar b{display:block;font-weight:900;font-size:19px;line-height:1.2}.stickbar span{font-size:15px;color:var(--md)}
   .stickbar button{border:0;font:900 18px/1 Archivo,system-ui,sans-serif;background:var(--y);color:var(--n);border-radius:12px;min-height:52px;padding:0 24px;cursor:pointer}
-  @media(min-width:900px){.stickbar{display:none}.lads{height:440px;background-position:50% 25%}.open .pad{padding:0 32px 6px;margin-top:-70px}main .open .cta-b{display:none}main.game .open h1{font-size:46px}.tix dd{font-size:40px}.appc{grid-template-columns:minmax(0,1fr) 180px}.appc>img{width:180px}}
+  @media(min-width:900px){.stickbar{display:none}.lads{height:440px;background-position:78% 70%}.open .pad{padding:0 32px 6px;margin-top:-70px}main .open .cta-b{display:none}main.game .open h1{font-size:46px}.tix dd{font-size:40px}.appc{grid-template-columns:minmax(0,1fr) 180px}.appc>img{width:180px}}
   /* buttons */
   main .btn{display:flex;width:100%;margin-top:12px}
   main .btn[disabled]{opacity:.55;cursor:default}
@@ -696,7 +696,7 @@
     var price = Number(game.price), first = off && price > 0;
     function fact(label, main, small) { return h('div', {}, h('dt', { text: label }), h('dd', {}, main, h('small', { text: small }))); }
     return h('div', { class: 'hero open' },
-      h('div', { class: 'lads', role: 'img', 'aria-label': 'A group of players after a PitchUP game' }, h('span', { class: 'pill', text: status })),
+      h('div', { class: 'lads', role: 'img', 'aria-label': 'A football on a floodlit astro pitch at night' }, h('span', { class: 'pill', text: status })),
       h('div', { class: 'pad' },
         from ? h('p', { class: 'inv', text: from + ' invited you' }) : null,
         h('h1', { text: game.title }),
