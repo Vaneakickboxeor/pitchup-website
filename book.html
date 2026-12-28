@@ -313,6 +313,7 @@
     if (invited) track('invite_open');
     if (sentByMate) track('referral_open');
     if (user && ref) await claimReferral();
+    else if (ref) sawLink();
     if (myView) return myGames();
     if (params.get('off')) return leaveList(params.get('off'));
     appBar();
@@ -323,6 +324,13 @@
     await load();
     if (returned && user) await finishRedirect();
   }
+
+  // If they leave for the app and sign up there, the server matches the new account to this visit.
+  function sawLink() { sb.rpc('pitchup_referral_visit', { p_code: ref }).then(function () {}, function () {}); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="apps.apple.com"],a[href*="download.html"]');
+    if (a && ref && !user) sawLink();
+  }, true);
 
   // The server decides whether it counts. A problem here must never get in the way of booking.
   async function claimReferral() {
