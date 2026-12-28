@@ -17,15 +17,15 @@
 <meta property="og:title" content="Fancy a game of football?">
 <meta property="og:description" content="Casual games in Dublin. See who’s going and take a spot, on your own or with a mate.">
 <meta property="og:url" content="https://pitchup.life/download.html">
-<meta property="og:image" content="https://pitchup.life/assets/og-lads.jpg">
+<meta property="og:image" content="https://pitchup.life/assets/og-lads.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
-<link rel="preload" as="image" href="assets/lads.jpg">
+<link rel="preload" as="image" href="assets/lads.jpg?v=4" media="(max-width:899px)">
 <link rel="preconnect" href="https://serybtndcyzzsfuuzpwn.supabase.co" crossorigin>
-<link rel="stylesheet" href="site.css?v=3">
-<link rel="stylesheet" href="motion.css?v=3">
+<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="motion.css?v=4">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-1KHSZJMJ2T"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-1KHSZJMJ2T');</script>
 <style>
@@ -37,7 +37,7 @@
 .sec .sub{margin-top:12px;color:var(--soft);font-size:clamp(17px,1.4vw,20px);max-width:34em}
 /* top */
 .top1{background:var(--n);color:#fff;position:relative;isolation:isolate}
-.top1 .pic{height:min(80vw,420px);background:#1d2b4d url(assets/lads.jpg) 59% 74%/cover;position:relative}
+.top1 .pic{height:min(80vw,420px);background:#1d2b4d url(assets/lads.jpg?v=4) 50% 30%/cover;position:relative}
 .top1 .pic:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(17,27,50,.5),transparent 24%,transparent 58%,var(--n) 99%)}
 .top1 .txt{padding:0 20px 40px;margin-top:-56px;position:relative}
 .who{display:inline-flex;align-items:center;gap:10px;background:rgba(11,19,38,.72);border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:5px 16px 5px 5px;font-weight:700;margin-bottom:16px}
@@ -95,9 +95,9 @@
 @media(prefers-reduced-motion:no-preference){.top1 .txt>*{animation:up .6s cubic-bezier(.2,.8,.2,1) both}.top1 .txt>:nth-child(2){animation-delay:.07s}.top1 .txt>:nth-child(3){animation-delay:.14s}.top1 .txt>:nth-child(4){animation-delay:.21s}.top1 .txt>:nth-child(5){animation-delay:.28s}@keyframes up{from{opacity:0;transform:translateY(18px)}}.f .m i{animation:bar 1s .15s cubic-bezier(.2,.8,.2,1) both;transform-origin:0 0}@keyframes bar{from{transform:scaleX(0)}}}
 @media(min-width:900px){
  .stick{display:none}
- .top1 .pic{position:absolute;z-index:-1;inset:0 0 0 41%;height:auto;background-position:57% 60%}
- .top1 .pic:after{background:linear-gradient(90deg,var(--n),rgba(17,27,50,.5) 26%,transparent 50%),linear-gradient(transparent 70%,rgba(17,27,50,.75))}
- .top1 .txt{margin:0 auto;max-width:1200px;padding:clamp(48px,4.6vw,84px) var(--gut)}.top1 h1{font-size:clamp(68px,6.8vw,104px)}
+ .top1 .pic{position:absolute;z-index:-1;inset:0 0 0 41%;height:auto;background:url(assets/squad-cut.webp?v=4) 100% 100%/100% auto no-repeat,url(assets/squad-scene.jpg?v=4) 100% 100%/100% auto no-repeat var(--n);max-width:1020px}
+ .top1 .pic:after{display:none}
+ .top1 .txt{margin:0 auto;max-width:1200px;padding:clamp(48px,4.6vw,84px) var(--gut)}.top1 h1{font-size:clamp(60px,6.6vw,104px);max-width:6.2em}
  .top1 .txt>p{font-size:21px;max-width:22em}.cta{display:flex}.cta .btn{padding-inline:30px}.top1 .ok{max-width:30em}
  .qr{display:flex;align-items:center;gap:16px;margin-top:26px;font-weight:700;line-height:1.35;color:var(--md)}.qr img{width:84px;height:84px;background:#fff;padding:8px;border-radius:14px}
  .fx{grid-template-columns:repeat(3,1fr);gap:20px}.f{grid-template-columns:86px minmax(0,1fr)}.more .btn{width:auto}
@@ -166,7 +166,7 @@ function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x!=null)e.text
 var q=new URLSearchParams(location.search),inv=q.get("i")==="1",from=inv?(q.get("f")||"").replace(/\s+/g," ").trim().slice(0,20):"";
 function pass(u){return inv?u+(u.indexOf("?")<0?"?":"&")+"i=1"+(from?"&f="+encodeURIComponent(from):""):u}
 if(inv){var w=$("who");w.querySelector("i").textContent=(from||"P").charAt(0).toUpperCase();w.querySelector("span").textContent=from?from+" invited you":"You’re invited";w.hidden=false;if(from)d.title=from+" invited you to PitchUP";
-  if(q.get("t")&&q.get("k")){var o=el("script");o.src="invite.js?v=3";d.body.appendChild(o)}else gtag("event","invite_open",{has_game:false})}
+  if(q.get("t")&&q.get("k")){var o=el("script");o.src="invite.js?v=4";d.body.appendChild(o)}else gtag("event","invite_open",{has_game:false})}
 if(A){ /* the website comes first where there is no store */
   all("[data-cta]").forEach(function(c){var x=c.querySelector("[data-p=ios]"),y=c.querySelector("[data-p=web]");y.className="btn glint";y.textContent="See the games";x.className="btn ghost";x.href="#android";x.dataset.p="android_info";x.textContent="Get the Android app";c.insertBefore(y,x)});
   $("stick").querySelector("span").textContent="Football around Dublin";var g=$("stick").querySelector("a");g.href="book.html";g.dataset.p="web";g.textContent="See games"}
@@ -203,6 +203,6 @@ get("promotions?select=title,discount_percent,starts_at,ends_at&is_active=eq.tru
 if(window.IntersectionObserver&&(A||I)){var vis=new Map(),io=new IntersectionObserver(function(l){l.forEach(function(e){vis.set(e.target,e.isIntersecting)});var on=true;vis.forEach(function(v){if(v)on=false});$("stick").classList.toggle("on",on)});[d.querySelector(".top1 .cta"),d.querySelector(".end1"),d.querySelector(".site-foot")].forEach(function(x){vis.set(x,true);io.observe(x)})}
 })();
 </script>
-<script src="motion.js?v=3" defer></script>
+<script src="motion.js?v=4" defer></script>
 </body>
 </html>

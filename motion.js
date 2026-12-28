@@ -91,12 +91,12 @@
     });
   }
 
-  /* Scroll: the photo drifts, the phones sway, the ball rolls */
-  var photo = d.querySelector('.hero picture'), last = d.querySelector('.last'), ball = d.querySelector('.last .roll'), queued = false;
+  /* Scroll: the headline sinks behind the players, the phones sway, the ball rolls */
+  var photo = d.querySelector('.hero h1'), last = d.querySelector('.last'), ball = d.querySelector('.last .roll'), queued = false;
   function move() {
     queued = false;
     var h = innerHeight, w = innerWidth;
-    if (photo && scrollY < h * 1.2) photo.style.setProperty('--drift', Math.round(scrollY * .22) + 'px');
+    if (photo && scrollY < h * 1.2) photo.style.setProperty('--drift', Math.round(scrollY * .3) + 'px');
     if (phones.length && w > 800) phones.forEach(function (el, n) {
       if (!el.classList.contains('settled')) return;
       var r = el.parentNode.getBoundingClientRect(); if (r.bottom < 0 || r.top > h) return;

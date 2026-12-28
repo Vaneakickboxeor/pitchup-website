@@ -20,10 +20,11 @@
 <meta property="og:title" content="PitchUP — Your mates cancelled. Play anyway.">
 <meta property="og:description" content="Join a football game in Dublin on your own. No group chat, no chasing, no team needed.">
 <meta property="og:url" content="https://pitchup.life/">
-<meta property="og:image" content="https://pitchup.life/assets/og.jpg">
+<meta property="og:image" content="https://pitchup.life/assets/og.jpg?v=4">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://pitchup.life/assets/og.jpg">
+<meta name="twitter:image" content="https://pitchup.life/assets/og.jpg?v=4">
 
+<link rel="preload" as="image" href="assets/squad-cut.webp?v=4">
 <link rel="preload" as="font" type="font/woff2" href="assets/archivo-italic.woff2" crossorigin>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"PitchUP","url":"https://pitchup.life/","logo":"https://pitchup.life/assets/icon.png","email":"support@pitchup.life","description":"Football games in Dublin you can join on your own.","areaServed":"Dublin, Ireland","sameAs":["https://www.instagram.com/pitchup_dublin/","https://apps.apple.com/ie/app/pitchup-local-football/id6834001144"]}</script>
 <link rel="icon" href="assets/icon.png">
@@ -60,20 +61,24 @@ h3{font-size:22px;font-weight:800;line-height:1.2}
 .top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px)}
 .top .in{display:flex;align-items:center;gap:28px;height:72px}
 .logo{font-weight:900;font-stretch:108%;font-size:25px;letter-spacing:-.03em;margin-right:auto}.logo i{color:var(--y);font-size:1.12em}
-.top nav{display:flex;gap:28px;font-weight:700}
+.top nav{display:flex;gap:28px;font-weight:700}.top .in>.btn{min-height:44px;padding:10px 18px;font-size:16px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .top.on{background:var(--n)}
 
-/* Opening picture */
-.hero{position:relative;height:100vh;height:100svh;min-height:620px;max-height:960px;background:#0b1428;overflow:hidden;isolation:isolate}
-.hero picture,.hero picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 100%;z-index:-2}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,17,36,.9),rgba(9,17,36,.62) 34%,transparent 64%),linear-gradient(180deg,rgba(9,17,36,.5),transparent 22%)}
-.hero .in{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding-top:72px}
-.hero h1{max-width:9.2em;font-size:clamp(46px,6.9vw,108px)}
-.hero p{font-size:clamp(17px,1.5vw,21px);line-height:1.45;max-width:26em;margin-top:20px;color:#e6ebf8}
+/* Opening picture: the scene, then the headline, then the players in front of it.
+   --s is the photo's width. Heads start 11.5% down it and feet end 88% down, so everything hangs off --s. */
+.hero{--h:clamp(640px,100svh,1000px);--s:min(72vw,calc(var(--h)*1.256 - 123px),calc((880px - 2*var(--gut))/.69));--f:min(12vw,calc((1320px - 2*var(--gut))/7.42),calc(var(--h)*.21));position:relative;height:var(--h);background:var(--n);overflow:hidden;isolation:isolate}
+.hero .in{position:relative;height:100%}
+.stage{position:absolute;width:var(--s);aspect-ratio:4/3;right:calc(var(--gut) - var(--s)*.165);bottom:calc(var(--s)*-.045);pointer-events:none}
+.stage img{width:100%;height:100%}
+.stage.scene{z-index:0}.stage.squad{z-index:2}
+.hero h1{position:absolute;z-index:1;left:var(--gut);bottom:calc(var(--s)*.619 - var(--f)*.26);font-size:var(--f);line-height:.9;white-space:nowrap}
+.hero h1 .ln{display:block}.hero h1 .a{font-size:.4em;line-height:1.05;letter-spacing:-.02em}
+.hero .say{position:absolute;z-index:3;left:var(--gut);bottom:clamp(28px,5vh,56px);width:min(31%,430px)}
+.hero .say p{font-size:clamp(17px,1.4vw,20px);line-height:1.45;color:#e6ebf8}
+.hero .cap{position:absolute;z-index:3;right:var(--gut);bottom:12px;font-size:14px;font-weight:600;color:var(--md)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hero .btn.line{background:rgba(9,17,36,.72)}
-.tk{display:flex;width:100%;max-width:520px;margin-top:28px;background:#fff;color:var(--n);border-radius:16px;overflow:hidden}
+.tk{display:flex;width:100%;margin-top:22px;background:#fff;color:var(--n);border-radius:16px;overflow:hidden}
 .tk:active{transform:scale(.99)}
 .tk .td{background:var(--y);padding:16px 18px;font-weight:700;line-height:1.25;flex:none;display:grid;align-content:center}.tk .td b{display:block;font-size:34px;font-style:italic;font-weight:900;font-stretch:112%;letter-spacing:-.03em;line-height:1}
 .tk .tm{padding:14px 18px;line-height:1.35;display:grid;align-content:center}.tk .tm b{font-size:19px;font-weight:900;line-height:1.2}.tk .tm span{font-size:16px;color:var(--soft)}.tk .tm span strong{color:var(--n);font-weight:800}
@@ -161,13 +166,21 @@ footer small{width:100%;color:var(--md);font-size:14px}
 .stk .btn{width:100%;min-height:52px}
 #invite{background:var(--night)}
 
+@media(max-width:1100px){
+  .top nav a:not(.bk){display:none}
+  .hero{--s:min(146vw,calc(100svh*.76));--f:min(12vw,104px);height:auto;min-height:100svh;display:flex}
+  .hero .in{height:auto;display:flex;flex-direction:column;padding-top:calc(78px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+  .hero h1{position:relative;left:auto;bottom:auto;margin-top:auto}
+  .hero h1 .a{font-size:.6em}
+  .squadbox{position:relative;height:calc(var(--s)*.6);margin-top:calc(var(--f)*-.27);flex:none}
+  .stage{right:auto;bottom:auto;left:calc(50% - var(--s)*.488);top:calc(var(--s)*-.086)}
+  .hero .say{position:relative;left:auto;bottom:auto;width:100%;margin-top:auto}
+  .hero .say p{line-height:1.4}.hero .cap{position:static;order:1;align-self:center;margin:4px 0 12px}.hero .say{order:2}
+  .tk{margin-top:14px}.tk+.cta{width:100%;margin-top:12px}.hero .cta .btn{flex:1 1 0;padding-inline:14px;font-size:17px}
+}
 @media(max-width:800px){
-  .top .in{height:62px}.top nav a:not(.bk){display:none}
-  .hero{min-height:560px;max-height:900px}.hero picture img{object-position:50% 60%}
-  .hero::after{background:linear-gradient(180deg,rgba(9,17,36,.94),rgba(9,17,36,.62) 34%,transparent 56%)}
-  .hero .in{justify-content:flex-start;padding-top:calc(84px + env(safe-area-inset-top,0px));padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
-  .hero h1{font-size:clamp(34px,11.3vw,64px)}.hero p{margin-top:14px;line-height:1.4}
-  .tk{margin-top:auto}.tk[hidden]+.cta{margin-top:auto}.tk+.cta{width:100%;margin-top:12px}.hero .cta .btn{flex:1 1 0;padding-inline:14px;font-size:17px}
+  .top .in{height:62px}
+  .top .in>.btn{display:none}
   .tk .td{padding:12px 14px}.tk .td b{font-size:28px}.tk .tm{padding:12px 14px}.tk .tm b{font-size:17px}.tk .tm span{font-size:15px}
   .ans div,.who .two,.how{grid-template-columns:minmax(0,1fr)}
   .desk .qr{display:none}
@@ -179,11 +192,20 @@ footer small{width:100%;color:var(--md);font-size:14px}
   .stores .store{flex:1 1 100%}
   .stk{display:block}.stk.show{transform:none}footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
-@media(max-width:800px) and (max-height:600px){.hero p{display:none}}
+/* The next game is the big one */
+.first.g{background:var(--n);color:#fff;border:0;border-radius:20px;padding:clamp(24px,3vw,44px);grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp(28px,4vw,64px);margin-bottom:18px}
+.first+.g{border-top:0}
+.first .d b{color:var(--y);font-size:clamp(76px,10vw,150px);line-height:.88}
+.first .d{font-size:clamp(18px,1.5vw,22px)}.first h3{font-size:clamp(28px,3vw,46px);line-height:1.05}.first .m{color:#dfe5f3;margin-top:8px}
+.first .w{align-self:end}.first .s{grid-column:2;grid-row:2;align-self:start}.first .d{grid-row:1/3}.first .btn{grid-column:3;grid-row:1/3;min-height:68px;font-size:20px;padding-inline:32px}
+.first .pips i{width:20px;height:20px;box-shadow:inset 0 0 0 2px var(--y)}.first .pips i.f{background:var(--y)}.first .l{font-size:19px}
+.every{margin-top:30px}
+@media(max-width:1000px){.first.g{grid-template-columns:minmax(0,1fr)}.first .d,.first .w,.first .s,.first .btn{grid-area:auto;grid-column:1}.first .btn{justify-self:stretch}}
+@media(max-width:800px) and (max-height:700px){.hero .say p{display:none}}
 .g .l.no,.tm strong.no{color:#b3263d!important}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style>
-<link rel="stylesheet" href="motion.css?v=3">
+<link rel="stylesheet" href="motion.css?v=4">
 <script>try{if(sessionStorage.lights)document.documentElement.classList.add("seen");sessionStorage.lights=1}catch(e){}</script>
 </head>
 
@@ -191,23 +213,26 @@ footer small{width:100%;color:var(--md);font-size:14px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ap" viewBox="0 0 24 24"><path fill="currentColor" d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.9.94-1.99 1.49-3.17 1.4-.02-1.1.44-2.2 1.25-3.04.9-.93 2.07-1.46 3.17-1.42zM20.5 17.1c-.55 1.27-.82 1.84-1.52 2.96-.99 1.57-2.38 3.52-4.1 3.54-1.53.02-1.93-1-4.01-.99-2.08.01-2.52 1.01-4.05.99-1.72-.02-3.04-1.78-4.03-3.35C-.13 15.83-.42 10.9 1.3 8.3c1.22-1.85 3.15-2.93 4.97-2.93 1.85 0 3.01 1.01 4.54 1.01 1.48 0 2.38-1.01 4.52-1.01 1.62 0 3.34.88 4.56 2.4-4.01 2.2-3.36 7.93-.39 9.33z"/></symbol><symbol id="an" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m-5-5 5 5 5-5M4 20.500h16"/></symbol></svg>
 <header class="top" id="top-bar"><div class="in">
   <a class="logo" href="#top" aria-label="PitchUP, top of page">Pitch<i>UP</i></a>
-  <nav aria-label="Main"><a href="#games">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="#faq">Questions</a><a class="bk" data-me href="book.html?me=1">My games</a><a class="bk" data-sign href="book.html?me=1">Sign in</a></nav>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="download.html">The app</a><a href="about.html">Who we are</a><a href="#faq">Questions</a><a class="bk" data-me href="book.html?me=1">My games</a><a class="bk" data-sign href="book.html?me=1">Sign in</a></nav><a class="btn" href="book.html">Book a game</a>
 </div></header>
 
 <main id="top">
   <section class="hero" id="hero">
-    <picture><source media="(max-width:800px)" srcset="assets/night-tall.jpg"><img src="assets/night-wide.jpg" width="2200" height="1238" alt="A football on the line of a floodlit astro pitch at night, with players running behind it" fetchpriority="high"></picture><div class="dark"></div>
-    <div class="in" style="width:100%">
-      <h1><span class="ln"><span>Your mates</span></span> <span class="ln"><span>cancelled.</span></span> <span class="ln"><span>Play anyway.</span></span></h1>
-      <p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
-      <a class="tk" id="next" href="#games" hidden></a>
-      <div class="cta"><a class="btn glint" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div>
+    <div class="in">
+      <h1><span class="ln a"><span>Your mates cancelled.</span></span> <span class="ln"><span>Play anyway.</span></span></h1>
+      <div class="squadbox"><div class="stage scene"><img src="assets/squad-scene.jpg?v=4" width="1600" height="1200" alt=""></div>
+      <div class="stage squad"><img src="assets/squad-cut.webp?v=4" width="1800" height="1350" alt="Eight players in two rows after a PitchUP game, two in yellow bibs with their thumbs up" fetchpriority="high"></div></div>
+      <div class="say"><p>Pick a football game in Dublin, take a spot and turn up. You don’t need a team.</p>
+        <a class="tk" id="next" href="#games" hidden></a>
+        <div class="cta"><a class="btn glint" id="heroBook" href="#games">See the games</a><a class="btn line" id="heroApp" href="#download">Get the app</a></div></div>
+      <span class="cap">After our game in Coolmine, 28 December</span>
     </div>
   </section>
 
   <section class="fix" id="games"><div class="in">
     <div class="fix-h"><h2>Next games</h2><p id="fixP">Live from the app. Book here in a couple of minutes, with nothing to install.</p></div>
     <div id="list"><div class="none"><h3>Loading the fixtures</h3><p>If nothing appears, <a href="book.html" style="text-decoration:underline">see all open games</a>.</p></div></div>
+    <p class="every" id="every" hidden><a class="btn line" href="book.html">See every game</a></p>
   </div></section>
 
   <section class="who" id="who"><div class="in two">
@@ -260,7 +285,7 @@ footer small{width:100%;color:var(--md);font-size:14px}
           <details><summary>What happens when I arrive?</summary><p>Come ten minutes early and ask for the host, who is named on the game page. Teams get picked, and you play. Bring water and boots or runners for astro.</p></details>
           <details><summary>Do I need the app?</summary><p>No. You can book, get your confirmation, use the game chat and cancel on the website. <a href="book.html?me=1">Sign in</a> any time to see your games. The app adds alerts, friends and the leaderboard.</p></details>
           <details><summary>Is it on Android?</summary><p>Not on Google Play yet. The easiest way on Android is to <a href="book.html">book on the website</a>. There’s also an <a href="download.html#android">Android version you can install directly</a>.</p></details>
-          <details><summary>Can I run my own game?</summary><p>Yes. You can host a game in the app, invite players and see who has booked.</p></details>
+          <details><summary>Can I host a game?</summary><p>We book the pitches and pick the hosts. If you’d like to host one, <a href="https://ig.me/m/pitchup_dublin" target="_blank" rel="noopener">message us on Instagram</a>.</p></details>
           <details><summary>How do I get in touch?</summary><p>Email <a href="mailto:support@pitchup.life">support@pitchup.life</a> or message <a href="https://www.instagram.com/pitchup_dublin/">@pitchup_dublin</a> on Instagram.</p></details>
         </div></div></section>
 
@@ -327,7 +352,8 @@ function show(games){
     var n=el("div","none");n.appendChild(el("h3","","No games open right now"));n.appendChild(el("p","","New ones go up every week. Get the app and turn on alerts to hear first."));var a=el("a","btn","Get the app");a.href=isI?IOS:"#download";n.appendChild(a);box.appendChild(n);
     setLinks("#download","Get the app");$("heroApp").hidden=true;return;
   }
-  games.slice(0,8).forEach(function(g){box.appendChild(card(g,games.length===1))});
+  games.slice(0,4).forEach(function(g,n){var c=card(g,games.length===1);if(!n&&games.length>1){c.classList.add("first");c.querySelector(".btn").classList.remove("ink")}box.appendChild(c)});
+  $("every").hidden=games.length<5;
   main=games.filter(function(g){return g.left})[0]||games[0];
   var when=dayWord(main.kick)+" at "+String(main.time||"").slice(0,5),nx=$("next"),td=el("div","td"),tm=el("div","tm"),sp=el("span");
   nx.textContent="";nx.href=link(main);nx.hidden=false;
@@ -345,7 +371,7 @@ function show(games){
   var today=fmt(Date.now(),{year:"numeric",month:"2-digit",day:"2-digit"}).split("/").reverse().join("-"),H={apikey:SBK,"Content-Type":"application/json"};
   if(!/^\d{4}-\d{2}-\d{2}$/.test(today))today=new Date().toISOString().slice(0,10);
   var src=window.PITCHUP_PREVIEW?Promise.resolve(window.PITCHUP_PREVIEW):Promise.all([
-    fetch(SB+"games?select=id,title,game_date,time,area,venue,format,level,price,capacity,host,surface,cover_image_url&status=eq.upcoming&game_date=gte."+today+"&order=game_date.asc,time.asc",{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),
+    fetch(SB+"games?select=id,title,game_date,time,area,venue,format,level,price,capacity,host,surface,cover_image_url&status=eq.upcoming&invite_only=eq.false&game_date=gte."+today+"&order=game_date.asc,time.asc",{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),
     fetch(SB+"rpc/get_game_availability",{method:"POST",headers:H,body:"{}"}).then(function(r){if(!r.ok)throw 0;return r.json()})]);
   Promise.all([src,offer]).then(function(all2){var res=all2[0];
     var av={},now=Date.now();(res[1]||[]).forEach(function(a){av[a.game_id]=+a.booked_count||0});
@@ -365,7 +391,7 @@ function onScroll(){
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
 })();
 </script>
-<script src="motion.js?v=3" defer></script>
-<script src="invite.js?v=3" defer></script>
+<script src="motion.js?v=4" defer></script>
+<script src="invite.js?v=4" defer></script>
 </body>
 </html>

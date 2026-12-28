@@ -21,23 +21,22 @@ nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repe
 @media(hover:hover){nav a:hover{background-size:100% 2px;text-decoration:none!important}}
 
 /* Home: your mates cancelled in the dark, then the floodlights come on */
-.hero picture{animation:push 9s cubic-bezier(.2,.6,.2,1) both}
-@keyframes push{from{transform:scale(1.09)}}
-.hero picture img{transform:translate3d(0,var(--drift,0px),0)}
-.hero .dark{position:absolute;inset:0;z-index:-2;background:#050a18;pointer-events:none;opacity:0;animation:lights 1.5s linear both}
-@keyframes lights{0%,50%{opacity:.93}52%{opacity:.35}55%{opacity:.9}62%{opacity:.88}64%{opacity:.2}67%{opacity:.6}70%{opacity:.5}100%{opacity:0}}
+.hero .squad img{animation:lights 1.5s linear both}.hero .scene img{animation:glow 1.5s linear both}
+@keyframes glow{0%,50%{opacity:0}52%{opacity:.6}55%,62%{opacity:.03}64%{opacity:.8}67%{opacity:.35}70%{opacity:.45}100%{opacity:1}}
+.hero h1{transform:translate3d(0,var(--drift,0px),0)}
+@keyframes lights{0%,50%{filter:brightness(.12)}52%{filter:brightness(.7)}55%{filter:brightness(.15)}62%{filter:brightness(.16)}64%{filter:brightness(.85)}67%{filter:brightness(.45)}70%{filter:brightness(.55)}100%{filter:none}}
 .hero h1 .ln{display:block;overflow:clip;overflow-clip-margin:.16em}
 .hero h1 .ln>span{display:inline-block;animation:line .7s cubic-bezier(.15,.85,.25,1) both}
-.hero h1 .ln:nth-child(1)>span{animation-delay:.08s}.hero h1 .ln:nth-child(2)>span{animation-delay:.18s}
-.hero h1 .ln:nth-child(3)>span{animation-delay:.98s;animation-duration:.6s}
+.hero h1 .ln:nth-child(1)>span{animation-delay:.08s}
+.hero h1 .ln:nth-child(2)>span{animation-delay:.82s;animation-duration:.6s}
 @keyframes line{from{transform:translateY(112%)}}
-.hero .in p{animation:rise .6s 1.15s cubic-bezier(.2,.8,.2,1) both}
+.hero .say p{animation:rise .6s 1.15s cubic-bezier(.2,.8,.2,1) both}
 .hero .in .cta{animation:rise .5s .35s cubic-bezier(.2,.8,.2,1) both}
 .hero .tk:not([hidden]){animation:ticket .7s .5s cubic-bezier(.2,1.1,.3,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 @keyframes ticket{from{opacity:0;transform:translateX(-46px) rotate(-2.5deg)}}
 /* Already seen this visit: no waiting for the lights */
-.seen .hero .dark{animation:none}.seen .hero *{animation-delay:0s!important;animation-duration:.35s!important}
+.seen .hero .stage img{animation:none}.seen .hero *{animation-delay:0s!important;animation-duration:.35s!important}
 
 /* Things that wait until you reach them */
 .js .m-head{opacity:0;transform:translateX(-34px) skewX(6deg)}
@@ -49,12 +48,12 @@ nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repe
 .js #list .pips i{transform:scale(0)}
 .js #list .m-on .pips i{transform:none;transition:transform .42s calc(260ms + var(--i,0)*70ms + var(--p,0)*38ms) cubic-bezier(.3,1.7,.5,1)}
 @media(hover:hover) and (min-width:801px){
-  #list:not(.solo) .g{position:relative;isolation:isolate;transition:color .2s}
-  #list:not(.solo) .g::before{content:"";position:absolute;z-index:-1;inset:0 -22px;background:var(--n);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1);border-radius:10px}
-  #list:not(.solo) .g:hover{color:#fff}#list:not(.solo) .g:hover::before{transform:none}
-  #list:not(.solo) .g .pips i{transition:box-shadow .2s,background .2s}
-  #list:not(.solo) .g:hover .pips i{box-shadow:inset 0 0 0 2px var(--y)}#list:not(.solo) .g:hover .pips i.f{background:var(--y)}
-  #list:not(.solo) .g:hover .btn{background:var(--y);color:var(--n)}
+  #list:not(.solo) .g:not(.first){position:relative;isolation:isolate;transition:color .2s}
+  #list:not(.solo) .g:not(.first)::before{content:"";position:absolute;z-index:-1;inset:0 -22px;background:var(--n);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1);border-radius:10px}
+  #list:not(.solo) .g:not(.first):hover{color:#fff}#list:not(.solo) .g:not(.first):hover::before{transform:none}
+  #list:not(.solo) .g:not(.first) .pips i{transition:box-shadow .2s,background .2s}
+  #list:not(.solo) .g:not(.first):hover .pips i{box-shadow:inset 0 0 0 2px var(--y)}#list:not(.solo) .g:not(.first):hover .pips i.f{background:var(--y)}
+  #list:not(.solo) .g:not(.first):hover .btn{background:var(--y);color:var(--n)}
 }
 
 /* Money and refunds: each rule is drawn, then its answer arrives */
