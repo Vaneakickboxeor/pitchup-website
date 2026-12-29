@@ -274,7 +274,10 @@
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', id, { page_location: location.origin + location.pathname + (gameId ? '?g=' + encodeURIComponent(gameId) : '') });
+    var config = { page_location: location.origin + location.pathname + (gameId ? '?g=' + encodeURIComponent(gameId) : '') };
+    // Opened from a mate's link: Analytics shows it as "mate / referral" with the mate's code as the campaign.
+    if (sentByMate && ref) { config.campaign_source = 'mate'; config.campaign_medium = 'referral'; config.campaign_name = ref; }
+    window.gtag('config', id, config);
     document.head.appendChild(h('script', { async: true, src: 'https://www.googletagmanager.com/gtag/js?id=' + id }));
   }
   function track(name) {
@@ -309,6 +312,7 @@
   async function start() {
     var session = (await sb.auth.getSession()).data.session;
     user = session ? session.user : null;
+    if (!ref && from) await refFromInvite();
     analytics();
     if (invited) track('invite_open');
     if (sentByMate) track('referral_open');
@@ -323,6 +327,17 @@
     track('game_view');
     await load();
     if (returned && user) await finishRedirect();
+  }
+
+  // Links shared from inside the app carry the sender's first name, not a code. The server turns it into their code.
+  async function refFromInvite() {
+    try {
+      var result = await Promise.race([sb.rpc('pitchup_referrer_from_invite', { p_name: from }), new Promise(function (done) { setTimeout(done, 2500, {}); })]);
+      if (!result.data) return;
+      ref = result.data;
+      sentByMate = true;
+      localStorage.setItem(REF, JSON.stringify({ code: ref, at: Date.now() }));
+    } catch (e) { /* storage blocked or offline: never hold up booking */ }
   }
 
   // If they leave for the app and sign up there, the server matches the new account to this visit.
